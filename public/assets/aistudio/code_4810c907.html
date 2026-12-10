@@ -1,0 +1,484 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Categories - YOUR STORE</title>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d8dadd",
+            "on-secondary-container": "#007153",
+            "tertiary-fixed-dim": "#ffb869",
+            "inverse-on-surface": "#eff1f4",
+            "surface-bright": "#f7f9fc",
+            "surface": "#f7f9fc",
+            "tertiary": "#1c0d00",
+            "surface-container-high": "#e6e8eb",
+            "on-surface-variant": "#44474d",
+            "surface-variant": "#e0e3e6",
+            "on-surface": "#191c1e",
+            "on-primary-fixed-variant": "#374860",
+            "primary-fixed-dim": "#b6c8e5",
+            "secondary-fixed": "#8bf7cc",
+            "on-primary-fixed": "#091c33",
+            "secondary-fixed-dim": "#6edab1",
+            "on-background": "#191c1e",
+            "primary-container": "#14263d",
+            "on-tertiary-fixed": "#2b1700",
+            "tertiary-container": "#391f00",
+            "secondary": "#006c4f",
+            "on-secondary-fixed-variant": "#00513b",
+            "surface-tint": "#4e5f79",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f2f4f7",
+            "on-tertiary-fixed-variant": "#673d00",
+            "secondary-container": "#88f4c9",
+            "primary": "#001126",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e0e3e6",
+            "inverse-primary": "#b6c8e5",
+            "on-secondary": "#ffffff",
+            "outline": "#74777e",
+            "on-primary-container": "#7c8da9",
+            "surface-container": "#eceef1",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002116",
+            "inverse-surface": "#2d3133",
+            "outline-variant": "#c4c6cd",
+            "background": "#f7f9fc",
+            "tertiary-fixed": "#ffdcbb",
+            "on-error": "#ffffff",
+            "primary-fixed": "#d4e3ff",
+            "on-tertiary-container": "#c57c18"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "margin": "32px",
+            "space-md": "16px",
+            "gutter": "24px",
+            "space-sm": "8px",
+            "space-xs": "4px",
+            "space-xl": "32px"
+          },
+          "fontFamily": {
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar Component (Adapted from JSON) -->
+<header class="sticky top-0 z-40 bg-surface dark:bg-surface shadow-sm w-full">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto h-16 flex-row items-center">
+<div class="flex items-center space-x-space-md">
+<button class="md:hidden text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">YOUR STORE</span>
+<span class="hidden md:inline-block px-2.5 py-0.5 bg-primary-container text-on-primary-container text-label-sm font-label-sm rounded-full">Admin Workspace</span>
+</div>
+<div class="flex items-center space-x-space-md">
+<div class="relative hidden sm:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg pl-9 pr-4 py-1.5 text-body-sm focus:outline-none focus:border-primary w-64" placeholder="Search catalog..." type="text"/>
+</div>
+<button aria-label="Wishlist" class="relative text-on-surface-variant hover:text-primary transition-colors p-2">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center space-x-2 border-l border-outline-variant pl-4">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="Professional studio portrait of a Pakistani male administrator with neatly trimmed beard, wearing a crisp modern button-down shirt, smiling warmly against a neutral corporate office background with soft daylight lighting, corporate aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsYJhmSx4dehTN7KhkM9czqrX65M0mw9y8WwJu_zz5QMj6EdEUsWimRoXvVfB-TDMfO4NYH82hjvTw5LyIUOCuC2tcceG6knYXNTZG-YLyXKgjVoIvKE04Fdfw_WHswzdw7S_XX_myzmh1_66k5YIUki3lV408oQxDJRWuvRwdqUKGpslON9DR2KNuPc9LSC3JEk5sGDgUUH-LaEcvK7xcSunH5kRTUKGA0uPkgWc8"/>
+<span class="hidden md:inline text-label-md font-label-md text-on-surface">Ali Khan</span>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 max-w-7xl w-full mx-auto">
+<!-- Persistent Admin Sidebar -->
+<aside class="hidden md:flex flex-col w-64 border-r border-outline-variant bg-surface-container-lowest p-space-lg space-y-space-lg">
+<div class="space-y-1">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider px-3 mb-2">Main Menu</p>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-bold transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">category</span>
+<span class="text-label-md font-label-md">Categories</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-label-md font-label-md">Products</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-label-md font-label-md">Orders</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-md font-label-md">Customers</span>
+</a>
+</div>
+<div class="space-y-1 pt-4 border-t border-outline-variant">
+<p class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider px-3 mb-2">System</p>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-label-md font-label-md">Shipping Zones</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Store Settings</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-gutter md:p-margin space-y-space-lg overflow-y-auto">
+<!-- Page Header & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-space-md">
+<div>
+<h1 class="text-headline-md font-headline-md text-on-surface">Product Categories</h1>
+<p class="text-body-md text-on-surface-variant">Manage hierarchical product taxonomy, SEO tags, and store visibility.</p>
+</div>
+<div class="flex items-center space-x-space-sm">
+<button class="inline-flex items-center justify-center space-x-2 bg-secondary hover:bg-[#087456] text-on-secondary px-4 py-2.5 rounded-lg text-label-md font-label-md shadow-sm transition-all duration-200 active:scale-98" onclick="toggleModal('categoryModal')">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>Add Category</span>
+</button>
+</div>
+</div>
+<!-- Filters & Search Toolbar -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center space-x-3 w-full md:w-auto">
+<div class="relative w-full md:w-80">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg pl-9 pr-4 py-2 text-body-sm focus:outline-none focus:border-primary w-full" placeholder="Filter categories by name..." type="text"/>
+</div>
+<select class="bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 text-body-sm text-on-surface focus:outline-none focus:border-primary">
+<option>All Statuses</option>
+<option>Visible</option>
+<option>Hidden</option>
+</select>
+</div>
+<div class="text-body-sm text-on-surface-variant self-end md:self-center">
+          Showing <span class="font-bold text-on-surface">6</span> categories
+        </div>
+</div>
+<!-- Hierarchical Category Table -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-label-sm font-label-sm text-on-surface-variant">
+<th class="py-3.5 px-4 font-medium">Category Name</th>
+<th class="py-3.5 px-4 font-medium">Slug</th>
+<th class="py-3.5 px-4 font-medium">Parent Category</th>
+<th class="py-3.5 px-4 font-medium text-center">Products</th>
+<th class="py-3.5 px-4 font-medium text-center">Visibility</th>
+<th class="py-3.5 px-4 font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-md">
+<!-- Row 1: Parent -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="py-3 px-4 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-outline-variant flex-shrink-0" data-alt="A curated flat lay product photograph of traditional Pakistani embroidered formal wear and luxury lawn suits neatly arranged on a clean white marble background with warm studio lighting, professional e-commerce style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRkwaSXCyJjqi4yMcIyklELoUcwikj_ZHuB9Sgr7SqhJ5rruaZHRCpYv0Z-CLo_ddXZcjw-mSGLoTAg9r1_nf9nuDhHzK0_Aqn3F5Jpubnmyl5m_njUTynRrQ389jPIcZAEWQHHys_lK0TBQSH19H7f4qdJhXblGVlzeYkxfx1Ph_E7j-rV96G6yqgz8icS7TYnwy-Pp9j3YNKwdnkJDtfKADR2AvoLNV4E8WnVPdy"/>
+<div>
+<span class="font-semibold text-on-surface block">Women's Fashion</span>
+<span class="text-body-sm text-on-surface-variant">Lawn, Shalwar Kameez, Formals</span>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant font-mono text-body-sm">womens-fashion</td>
+<td class="py-3 px-4 text-on-surface-variant">None (Root)</td>
+<td class="py-3 px-4 text-center font-medium">342</td>
+<td class="py-3 px-4 text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-dim peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</td>
+<td class="py-3 px-4 text-right space-x-1">
+<button class="p-1.5 hover:bg-surface-container rounded-lg text-on-surface-variant hover:text-primary transition-colors" onclick="toggleModal('categoryModal')" title="Edit">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 hover:bg-error-container rounded-lg text-on-surface-variant hover:text-error transition-colors" onclick="toggleModal('deleteModal')" title="Delete">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Sub-category -->
+<tr class="hover:bg-surface-bright transition-colors bg-surface-container-low/40">
+<td class="py-3 px-4 pl-10 flex items-center space-x-3">
+<span class="text-outline-variant material-symbols-outlined text-sm">subdirectory_arrow_right</span>
+<img class="w-9 h-9 rounded-lg object-cover border border-outline-variant flex-shrink-0" data-alt="Close-up photograph of Pakistani designer unstitched lawn fabric featuring intricate colorful digital floral prints, exhibited against a soft grey studio surface with bright, even illumination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXgEEpo1uoVpwg8E8FvjIHQnlzO_VhX9pPiS9leAM1OWu3P5E8DsxTt4VbHP6RC5OPURaG9Aco9fPpDxl8Zryd71DHu2dXZBQDxfMRK75WSwf1oek-bndoFx1k9ZZbrVgJFItLfLmm4f0HU4rde6Q_wN9yUg_oxFFVX5891s78IG7AxYNmf5W927Y5Vj2mmDFsucvn7B_iiQwp9DT1YJ5xgRFffG9WwYGnOX7Souzr"/>
+<div>
+<span class="font-medium text-on-surface block">Unstitched Lawn</span>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant font-mono text-body-sm">unstitched-lawn</td>
+<td class="py-3 px-4 text-on-surface-variant">Women's Fashion</td>
+<td class="py-3 px-4 text-center font-medium">185</td>
+<td class="py-3 px-4 text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-dim peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</td>
+<td class="py-3 px-4 text-right space-x-1">
+<button class="p-1.5 hover:bg-surface-container rounded-lg text-on-surface-variant hover:text-primary transition-colors" onclick="toggleModal('categoryModal')" title="Edit">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 hover:bg-error-container rounded-lg text-on-surface-variant hover:text-error transition-colors" onclick="toggleModal('deleteModal')" title="Delete">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Sub-category -->
+<tr class="hover:bg-surface-bright transition-colors bg-surface-container-low/40">
+<td class="py-3 px-4 pl-10 flex items-center space-x-3">
+<span class="text-outline-variant material-symbols-outlined text-sm">subdirectory_arrow_right</span>
+<img class="w-9 h-9 rounded-lg object-cover border border-outline-variant flex-shrink-0" data-alt="Exquisite Pakistani ready-to-wear formal kurti with intricate gold zari embroidery displayed on a clean minimalist mannequin against a soft warm studio backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0IOIZJBxHGCkAN7lm4WWRFJFOdYtUZIX-MOPH-8ks1iTRjPkm-nXP5a2t4HwpU9rKfgo9hrV1R0VAczd9BVczsQMEtOuB0mS34oTBozlAFP2027R4_sEi_n-ecO2HBgX6DO9qk7N-E27JrtF72Aa-_nZlC_uh6cuA2d1A-nDIKkktgthZl6UIBpJhYv7rzOkpTRHtHvR8m6vd09RZpbVzv02IzV04f7ibUZPmr_fH"/>
+<div>
+<span class="font-medium text-on-surface block">Ready to Wear</span>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant font-mono text-body-sm">ready-to-wear</td>
+<td class="py-3 px-4 text-on-surface-variant">Women's Fashion</td>
+<td class="py-3 px-4 text-center font-medium">157</td>
+<td class="py-3 px-4 text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-dim peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</td>
+<td class="py-3 px-4 text-right space-x-1">
+<button class="p-1.5 hover:bg-surface-container rounded-lg text-on-surface-variant hover:text-primary transition-colors" onclick="toggleModal('categoryModal')" title="Edit">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 hover:bg-error-container rounded-lg text-on-surface-variant hover:text-error transition-colors" onclick="toggleModal('deleteModal')" title="Delete">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Parent -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="py-3 px-4 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-outline-variant flex-shrink-0" data-alt="Stylish arrangement of modern consumer electronics including smartphones, wireless earbuds, and smartwatches on an industrial concrete tabletop under clean overhead lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqRhrVY4D9ccWhNh0dpo8voDinroojJSePjk1sYSoXQTXfIEiKHT1e9AND6AZiskRGvqCHA_wvnfSDzklk1emnknUtBr7EjNJd7thpi89yIpdE1jWQ21RPC0n4V81juyayz-GSQSbkvkggxV0KNpENt1RYl4inCye2phtwYlUAqBGlG2UaOv3bFZZ-5k9r_qnsCWKyktxrCTTrs1pZWPma8Vk92DDbqHTHPpyPpm_g"/>
+<div>
+<span class="font-semibold text-on-surface block">Electronics & Gadgets</span>
+<span class="text-body-sm text-on-surface-variant">Mobiles, Audio, Smart Home</span>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant font-mono text-body-sm">electronics-gadgets</td>
+<td class="py-3 px-4 text-on-surface-variant">None (Root)</td>
+<td class="py-3 px-4 text-center font-medium">94</td>
+<td class="py-3 px-4 text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-dim peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</td>
+<td class="py-3 px-4 text-right space-x-1">
+<button class="p-1.5 hover:bg-surface-container rounded-lg text-on-surface-variant hover:text-primary transition-colors" onclick="toggleModal('categoryModal')" title="Edit">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 hover:bg-error-container rounded-lg text-on-surface-variant hover:text-error transition-colors" onclick="toggleModal('deleteModal')" title="Delete">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Parent -->
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="py-3 px-4 flex items-center space-x-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-outline-variant flex-shrink-0" data-alt="Cozy home decor arrangement featuring handcrafted traditional Pakistani brass tableware and geometric textured cushions on a neutral linen sofa, brightly lit with natural daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBISjUb19HLozApCauL70N6t-9mNsohUEmucgQWzqaUh_ujsg1jTqjXPkpX9ChbbRBl7ZJhTE-Y8r4BHpHY40mg1CodUskYPgdMYrySN_3t7UMcOcKLHNfaXOc2RunOPfbe2yYpgmFA-H2tj55qu8rh2ra84rcHWgRsiJpPbYKB0D8GkvhhNL4rfeW3dMOQTM2tzNup8pTB7rHNn0c7Xlx7X07KZP__-cUWEnBmOzMO"/>
+<div>
+<span class="font-semibold text-on-surface block">Home & Living</span>
+<span class="text-body-sm text-on-surface-variant">Kitchenware, Bedding, Decor</span>
+</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant font-mono text-body-sm">home-living</td>
+<td class="py-3 px-4 text-on-surface-variant">None (Root)</td>
+<td class="py-3 px-4 text-center font-medium">210</td>
+<td class="py-3 px-4 text-center">
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-9 h-5 bg-surface-dim peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</td>
+<td class="py-3 px-4 text-right space-x-1">
+<button class="p-1.5 hover:bg-surface-container rounded-lg text-on-surface-variant hover:text-primary transition-colors" onclick="toggleModal('categoryModal')" title="Edit">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-1.5 hover:bg-error-container rounded-lg text-on-surface-variant hover:text-error transition-colors" onclick="toggleModal('deleteModal')" title="Delete">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="bg-surface-container-low px-4 py-3 border-t border-outline-variant flex items-center justify-between text-body-sm text-on-surface-variant">
+<div>Page 1 of 1</div>
+<div class="flex space-x-2">
+<button class="px-3 py-1 bg-surface-container-lowest border border-outline-variant rounded-md opacity-50 cursor-not-allowed">Previous</button>
+<button class="px-3 py-1 bg-surface-container-lowest border border-outline-variant rounded-md hover:bg-surface-container">Next</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Add/Edit Category Drawer/Modal Concept -->
+<div class="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm hidden flex items-center justify-end" id="categoryModal">
+<div class="bg-surface-container-lowest w-full max-w-xl h-full shadow-2xl flex flex-col justify-between transform transition-transform duration-300">
+<!-- Modal Header -->
+<div class="p-space-lg border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Add New Category</h2>
+<button class="text-on-surface-variant hover:text-primary p-2" onclick="toggleModal('categoryModal')">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Modal Body (Form Fields) -->
+<div class="p-space-lg flex-1 overflow-y-auto space-y-space-md">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">Category Name *</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 text-body-md focus:outline-none focus:border-primary" placeholder="e.g., Men's Formal Wear" type="text"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">Slug *</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 text-body-md font-mono text-body-sm focus:outline-none focus:border-primary" placeholder="e.g., mens-formal-wear" type="text"/>
+<p class="text-body-sm text-on-surface-variant mt-1">The URL-friendly version of the name. All lowercase and hyphens.</p>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">Parent Category</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary">
+<option>None (Root Category)</option>
+<option>Women's Fashion</option>
+<option>Electronics & Gadgets</option>
+<option>Home & Living</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">Description</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 text-body-md focus:outline-none focus:border-primary" placeholder="Brief description for category archive pages..." rows="3"></textarea>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">Category Thumbnail</label>
+<div class="border-2 border-dashed border-outline-variant rounded-lg p-6 text-center hover:border-primary transition-colors cursor-pointer bg-surface-container-low">
+<span class="material-symbols-outlined text-3xl text-on-surface-variant mb-2">cloud_upload</span>
+<p class="text-body-md font-medium text-on-surface">Click to upload or drag and drop</p>
+<p class="text-body-sm text-on-surface-variant mt-1">SVG, PNG, JPG or WEBP (max. 800x800px)</p>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-space-md space-y-space-md">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">SEO Settings</h3>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">Meta Title</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 text-body-md focus:outline-none focus:border-primary" placeholder="Shop luxury Pakistani apparel..." type="text"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1.5">Meta Description</label>
+<textarea class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-4 py-2.5 text-body-md focus:outline-none focus:border-primary" placeholder="Discover the latest collection..." rows="2"></textarea>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-space-lg border-t border-outline-variant flex items-center justify-end space-x-space-sm bg-surface-container-low">
+<button class="px-5 py-2.5 border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container transition-colors" onclick="toggleModal('categoryModal')">
+          Cancel
+        </button>
+<button class="px-5 py-2.5 bg-secondary hover:bg-[#087456] text-on-secondary rounded-lg text-label-md font-label-md shadow-sm transition-all" onclick="toggleModal('categoryModal')">
+          Save Category
+        </button>
+</div>
+</div>
+</div>
+<!-- Delete Confirmation Modal -->
+<div class="fixed inset-0 z-50 overflow-y-auto bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4" id="deleteModal">
+<div class="bg-surface-container-lowest w-full max-w-md rounded-xl shadow-2xl p-space-lg space-y-space-md border border-outline-variant">
+<div class="flex items-center space-x-3 text-error">
+<span class="material-symbols-outlined text-3xl p-2 bg-error-container rounded-full">warning</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Delete Category?</h3>
+</div>
+<p class="text-body-md text-on-surface-variant">
+        Are you sure you want to delete this category? Associated products will be unassigned from this taxonomy node. This action cannot be undone.
+      </p>
+<div class="flex items-center justify-end space-x-space-sm pt-4 border-t border-outline-variant">
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container transition-colors" onclick="toggleModal('deleteModal')">
+          Cancel
+        </button>
+<button class="px-4 py-2 bg-error hover:bg-red-700 text-on-error rounded-lg text-label-md font-label-md shadow-sm transition-all" onclick="toggleModal('deleteModal')">
+          Yes, Delete
+        </button>
+</div>
+</div>
+</div>
+<!-- Footer Component (Adapted from JSON) -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant mt-auto">
+<div class="flex flex-col justify-between w-full px-gutter py-margin max-w-7xl mx-auto md:flex-row items-center gap-4">
+<div class="flex items-center space-x-2">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">YOUR STORE</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">© 2023 YOUR STORE. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-label-sm font-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">FAQ</a>
+<a class="hover:text-primary transition-colors" href="#">Store Locator</a>
+</div>
+</div>
+</footer>
+<script>
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+  </script>
+</body></html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YOUR STORE - Admin Coupons & Promotions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#8bf7cc",
+            "primary": "#001126",
+            "primary-container": "#14263d",
+            "on-primary-fixed-variant": "#374860",
+            "surface-container-high": "#e6e8eb",
+            "tertiary-fixed": "#ffdcbb",
+            "outline-variant": "#c4c6cd",
+            "error-container": "#ffdad6",
+            "surface": "#f7f9fc",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#f7f9fc",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed-variant": "#00513b",
+            "surface-dim": "#d8dadd",
+            "on-tertiary-fixed-variant": "#673d00",
+            "on-background": "#191c1e",
+            "secondary-fixed-dim": "#6edab1",
+            "on-tertiary-container": "#c57c18",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002116",
+            "on-tertiary-fixed": "#2b1700",
+            "outline": "#74777e",
+            "surface-container": "#eceef1",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#d4e3ff",
+            "on-surface": "#191c1e",
+            "secondary-container": "#88f4c9",
+            "surface-tint": "#4e5f79",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-primary-fixed": "#091c33",
+            "on-error": "#ffffff",
+            "inverse-primary": "#b6c8e5",
+            "on-error-container": "#93000a",
+            "secondary": "#006c4f",
+            "surface-container-highest": "#e0e3e6",
+            "on-surface-variant": "#44474d",
+            "surface-container-low": "#f2f4f7",
+            "tertiary-fixed-dim": "#ffb869",
+            "inverse-surface": "#2d3133",
+            "surface-variant": "#e0e3e6",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#7c8da9",
+            "on-secondary-container": "#007153",
+            "tertiary": "#1c0d00",
+            "inverse-on-surface": "#eff1f4",
+            "tertiary-container": "#391f00",
+            "background": "#f7f9fc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "32px",
+            "space-xl": "32px",
+            "space-lg": "24px",
+            "gutter": "24px",
+            "space-sm": "8px",
+            "space-md": "16px",
+            "space-xs": "4px"
+          },
+          "fontFamily": {
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col justify-between">
+<!-- TopAppBar Shell (Mapped from JSON) -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-inverse-primary shadow-sm w-full sticky top-0 z-40">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto py-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">YOUR STORE</span>
+<span class="bg-surface-container-high text-on-surface-variant text-label-sm px-2 py-1 rounded">Admin Workspace</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="pl-9 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded text-sm focus:outline-none focus:border-primary w-64" placeholder="Search coupons, orders, SKU..." type="text"/>
+</div>
+<button aria-label="Wishlist" class="flex items-center gap-2 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="hidden lg:inline text-label-sm font-label-sm">Wishlist</span>
+</button>
+<button aria-label="Account" class="flex items-center gap-2 hover:text-primary transition-colors">
+<img class="w-8 h-8 rounded-full object-cover border border-outline-variant" data-alt="A professional studio portrait of a corporate store administrator smiling softly, dressed in a sleek dark blazer, set against a blurred modern enterprise office background with soft neutral lighting and corporate aesthetics." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPglWe-ECyqig5GLMd7P50YUDGtLyh9j_yatPv_tPQgXgm2MJxhMS3GuIrtiGrUmOJ44RhH4UKzlYH4HHjNaOfCjgkzih4Cc00rcUiu3iNvk7Y-TuUMI6fEUXGil7Xr08iw1VbuWLbziS1BRhr1l3k5TUKOaJVLi6i4izva69CfASy3AnMG5XVhDla5faMR--HuKIS5cZsDrNh7k0-0RhblQhyuEu8ptytm6v-qu7E"/>
+<span class="hidden lg:inline text-label-sm font-label-sm font-bold">Admin User</span>
+</button>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-6 mt-3 pt-2 border-t border-outline-variant text-on-surface-variant text-label-sm font-label-sm">
+<a class="hover:text-primary transition-colors" href="#">Electronics</a>
+<a class="hover:text-primary transition-colors" href="#">Fashion</a>
+<a class="hover:text-primary transition-colors" href="#">Groceries</a>
+<a class="hover:text-primary transition-colors" href="#">Home & Living</a>
+<a class="hover:text-primary transition-colors" href="#">Beauty</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">Marketing & Coupons</a>
+</nav>
+</div>
+</header>
+<!-- Main Content Layout with Admin Sidebar -->
+<div class="flex-1 max-w-7xl w-full mx-auto flex flex-col md:flex-row px-gutter py-margin gap-8">
+<!-- Admin Sidebar Navigation -->
+<aside class="w-full md:w-64 shrink-0 space-y-1">
+<div class="text-label-sm font-label-sm text-on-surface-variant px-3 py-2 uppercase tracking-wider">Catalog Management</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-label-md font-label-md">Products & Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="orders">orders</span>
+<span class="text-label-md font-label-md">Orders & Fulfillment</span>
+</a>
+<div class="text-label-sm font-label-sm text-on-surface-variant px-3 pt-6 pb-2 uppercase tracking-wider">Promotions & Growth</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-on-primary shadow-sm" href="#">
+<span class="material-symbols-outlined font-variation-settings: 'FILL' 1;" data-icon="local_offer" style="font-variation-settings: 'FILL' 1;">local_offer</span>
+<span class="text-label-md font-label-md font-bold">Coupons & Promos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span class="text-label-md font-label-md">Campaign Manager</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="redeem">redeem</span>
+<span class="text-label-md font-label-md">Gift Cards</span>
+</a>
+<div class="text-label-sm font-label-sm text-on-surface-variant px-3 pt-6 pb-2 uppercase tracking-wider">System Settings</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-label-md font-label-md">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-label-md font-label-md">Store Configurations</span>
+</a>
+</aside>
+<!-- Content Canvas -->
+<main class="flex-1 space-y-6">
+<!-- Page Header & Action Bar -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<div>
+<h1 class="text-headline-md font-headline-md text-primary">Coupons & Promotions</h1>
+<p class="text-body-md text-on-surface-variant mt-1">Manage active discount codes, monitor usage caps, and configure promotional rules.</p>
+</div>
+<button class="bg-secondary hover:bg-[#087456] text-on-secondary px-5 py-2.5 rounded-lg font-label-md text-label-md flex items-center gap-2 shadow transition-all duration-200 active:scale-98" onclick="toggleModal('couponModal')">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+          Create New Coupon
+        </button>
+</div>
+<!-- Quick Metrics Overview -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant">
+<div class="text-label-sm text-on-surface-variant uppercase font-label-sm">Active Coupons</div>
+<div class="text-headline-lg font-headline-lg text-primary mt-1">12</div>
+<div class="text-body-sm text-secondary mt-1 flex items-center gap-1 font-medium">
+<span class="material-symbols-outlined text-xs" data-icon="trending_up">trending_up</span> +3 added this month
+          </div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant">
+<div class="text-label-sm text-on-surface-variant uppercase font-label-sm">Total Redemptions</div>
+<div class="text-headline-lg font-headline-lg text-primary mt-1">3,842</div>
+<div class="text-body-sm text-on-surface-variant mt-1">Across all live campaigns</div>
+</div>
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant">
+<div class="text-label-sm text-on-surface-variant uppercase font-label-sm">Total Discount Value</div>
+<div class="text-headline-lg font-headline-lg text-primary mt-1">$24,920</div>
+<div class="text-body-sm text-secondary mt-1 font-medium">18.4% avg cart lift</div>
+</div>
+</div>
+<!-- Filters & Search Bar -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant">
+<div class="flex items-center gap-2 w-full sm:w-auto">
+<div class="relative w-full sm:w-80">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="w-full pl-9 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded text-sm focus:outline-none focus:border-primary" placeholder="Filter by code or description..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+<select class="bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-sm text-on-surface focus:outline-none focus:border-primary">
+<option>All Statuses</option>
+<option>Active</option>
+<option>Paused</option>
+<option>Expired</option>
+</select>
+<select class="bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-sm text-on-surface focus:outline-none focus:border-primary">
+<option>Discount Type</option>
+<option>Percentage (%)</option>
+<option>Fixed Amount ($)</option>
+</select>
+</div>
+</div>
+<!-- Coupon List Table -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-on-surface-variant text-label-sm font-label-sm">
+<th class="py-3 px-4 font-semibold">Code / Title</th>
+<th class="py-3 px-4 font-semibold">Discount</th>
+<th class="py-3 px-4 font-semibold">Min. Order</th>
+<th class="py-3 px-4 font-semibold">Validity Dates</th>
+<th class="py-3 px-4 font-semibold">Usage</th>
+<th class="py-3 px-4 font-semibold">Status</th>
+<th class="py-3 px-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-sm text-on-surface">
+<!-- Coupon Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-4">
+<div class="font-bold text-primary font-mono text-base bg-surface-container-high px-2 py-0.5 rounded inline-block">EID2023</div>
+<div class="text-body-sm text-on-surface-variant mt-0.5">Eid Festival Special Markdown</div>
+</td>
+<td class="py-4 px-4 font-semibold text-secondary">20% OFF</td>
+<td class="py-4 px-4">$50.00</td>
+<td class="py-4 px-4">
+<div class="text-xs">Apr 10, 2023</div>
+<div class="text-xs text-on-surface-variant">May 05, 2023</div>
+</td>
+<td class="py-4 px-4">
+<div class="font-medium">1,240 / 2,000</div>
+<div class="w-24 bg-surface-container-highest h-1.5 rounded-full mt-1 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 62%"></div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Active
+                  </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" onclick="toggleModal('couponModal')" title="Edit Coupon">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-tertiary-container transition-colors" onclick="toggleModal('pauseModal')" title="Pause Campaign">
+<span class="material-symbols-outlined text-sm" data-icon="pause_circle">pause_circle</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-error transition-colors" onclick="toggleModal('deleteModal')" title="Delete Coupon">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Coupon Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-4">
+<div class="font-bold text-primary font-mono text-base bg-surface-container-high px-2 py-0.5 rounded inline-block">SUMMER10</div>
+<div class="text-body-sm text-on-surface-variant mt-0.5">Summer Collection Kickoff</div>
+</td>
+<td class="py-4 px-4 font-semibold text-secondary">$15.00 OFF</td>
+<td class="py-4 px-4">$100.00</td>
+<td class="py-4 px-4">
+<div class="text-xs">Jun 01, 2023</div>
+<div class="text-xs text-on-surface-variant">Aug 31, 2023</div>
+</td>
+<td class="py-4 px-4">
+<div class="font-medium">850 / 5,000</div>
+<div class="w-24 bg-surface-container-highest h-1.5 rounded-full mt-1 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 17%"></div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Active
+                  </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" onclick="toggleModal('couponModal')" title="Edit Coupon">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-tertiary-container transition-colors" onclick="toggleModal('pauseModal')" title="Pause Campaign">
+<span class="material-symbols-outlined text-sm" data-icon="pause_circle">pause_circle</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-error transition-colors" onclick="toggleModal('deleteModal')" title="Delete Coupon">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Coupon Row 3 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-4 px-4">
+<div class="font-bold text-primary font-mono text-base bg-surface-container-high px-2 py-0.5 rounded inline-block">WELCOME25</div>
+<div class="text-body-sm text-on-surface-variant mt-0.5">New Customer Onboarding Voucher</div>
+</td>
+<td class="py-4 px-4 font-semibold text-secondary">25% OFF</td>
+<td class="py-4 px-4">$30.00</td>
+<td class="py-4 px-4">
+<div class="text-xs">Jan 01, 2023</div>
+<div class="text-xs text-on-surface-variant">Dec 31, 2023</div>
+</td>
+<td class="py-4 px-4">
+<div class="font-medium">1,752 / Unlimited</div>
+<div class="w-24 bg-surface-container-highest h-1.5 rounded-full mt-1 overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 45%"></div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Active
+                  </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" onclick="toggleModal('couponModal')" title="Edit Coupon">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-tertiary-container transition-colors" onclick="toggleModal('pauseModal')" title="Pause Campaign">
+<span class="material-symbols-outlined text-sm" data-icon="pause_circle">pause_circle</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-error transition-colors" onclick="toggleModal('deleteModal')" title="Delete Coupon">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Coupon Row 4 (Paused) -->
+<tr class="hover:bg-surface-container-low transition-colors opacity-75">
+<td class="py-4 px-4">
+<div class="font-bold text-primary font-mono text-base bg-surface-container-high px-2 py-0.5 rounded inline-block">BLACKFRIDAY</div>
+<div class="text-body-sm text-on-surface-variant mt-0.5">Black Friday Mega Flash Sale</div>
+</td>
+<td class="py-4 px-4 font-semibold text-secondary">50% OFF</td>
+<td class="py-4 px-4">$150.00</td>
+<td class="py-4 px-4">
+<div class="text-xs">Nov 24, 2022</div>
+<div class="text-xs text-on-surface-variant">Nov 27, 2022</div>
+</td>
+<td class="py-4 px-4">
+<div class="font-medium">5,000 / 5,000</div>
+<div class="w-24 bg-surface-container-highest h-1.5 rounded-full mt-1 overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 100%"></div>
+</div>
+</td>
+<td class="py-4 px-4">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Paused
+                  </span>
+</td>
+<td class="py-4 px-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1 text-on-surface-variant hover:text-primary transition-colors" onclick="toggleModal('couponModal')" title="Edit Coupon">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-tertiary-container transition-colors" onclick="toggleModal('pauseModal')" title="Resume Campaign">
+<span class="material-symbols-outlined text-sm" data-icon="play_circle">play_circle</span>
+</button>
+<button class="p-1 text-on-surface-variant hover:text-error transition-colors" onclick="toggleModal('deleteModal')" title="Delete Coupon">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex items-center justify-between p-4 border-t border-outline-variant bg-surface-container-low text-sm text-on-surface-variant">
+<div>Showing <span class="font-medium text-on-surface">1-4</span> of <span class="font-medium text-on-surface">12</span> coupons</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 rounded border border-outline-variant bg-surface disabled:opacity-50" disabled="">Previous</button>
+<button class="px-3 py-1 rounded border border-primary bg-primary text-on-primary">1</button>
+<button class="px-3 py-1 rounded border border-outline-variant bg-surface hover:bg-surface-container">2</button>
+<button class="px-3 py-1 rounded border border-outline-variant bg-surface hover:bg-surface-container">3</button>
+<button class="px-3 py-1 rounded border border-outline-variant bg-surface hover:bg-surface-container">Next</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Create/Edit Coupon Modal -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 flex items-center justify-center hidden" id="couponModal">
+<div class="bg-surface-container-lowest w-full max-w-2xl rounded-xl border border-outline-variant shadow-xl overflow-hidden flex flex-col max-h-[921px]">
+<!-- Modal Header -->
+<div class="flex items-center justify-between px-6 py-4 border-b border-outline-variant bg-surface-container-low">
+<h2 class="text-headline-sm font-headline-sm text-primary">Create / Edit Coupon</h2>
+<button class="text-on-surface-variant hover:text-primary" onclick="toggleModal('couponModal')">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<!-- Modal Body (Form) -->
+<div class="p-6 overflow-y-auto space-y-6 flex-1">
+<!-- Coupon Code & Generator -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Coupon Code *</label>
+<div class="flex gap-2">
+<input class="flex-1 bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-sm font-mono uppercase focus:outline-none focus:border-primary" type="text" value="FLASH50"/>
+<button class="bg-surface-container-high hover:bg-surface-dim text-on-surface px-4 py-2 rounded text-label-sm font-label-sm border border-outline-variant flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="autorenew">autorenew</span> Generate
+            </button>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Customers will enter this code at checkout.</p>
+</div>
+<!-- Discount Type & Value -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Discount Type</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-sm text-on-surface focus:outline-none focus:border-primary">
+<option>Percentage (%)</option>
+<option>Fixed Amount ($)</option>
+<option>Free Shipping</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Discount Value *</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-sm focus:outline-none focus:border-primary pr-8" type="number" value="20"/>
+<span class="absolute right-3 top-2 text-on-surface-variant text-sm">%</span>
+</div>
+</div>
+</div>
+<!-- Validity Dates -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Start Date *</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-sm focus:outline-none focus:border-primary" type="date" value="2023-06-01"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">End Date *</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-sm focus:outline-none focus:border-primary" type="date" value="2023-06-30"/>
+</div>
+</div>
+<!-- Usage Limit & Minimum Cart Amount -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Usage Limit (Total)</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-sm focus:outline-none focus:border-primary" placeholder="e.g., 1000 or leave blank for unlimited" type="number"/>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Minimum Cart Amount ($)</label>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-sm focus:outline-none focus:border-primary" type="number" value="50.00"/>
+</div>
+</div>
+<!-- Product & Category Eligibility -->
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-1">Product & Category Eligibility</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded px-3 py-2 text-sm text-on-surface focus:outline-none focus:border-primary">
+<option>All Products (Store-wide)</option>
+<option>Specific Categories (Electronics, Fashion)</option>
+<option>Specific Products Only</option>
+</select>
+<div class="mt-2 flex flex-wrap gap-2">
+<span class="bg-surface-container-high px-2.5 py-1 rounded text-xs flex items-center gap-1 border border-outline-variant">
+              Electronics <span class="material-symbols-outlined text-xs cursor-pointer" data-icon="close">close</span>
+</span>
+<span class="bg-surface-container-high px-2.5 py-1 rounded text-xs flex items-center gap-1 border border-outline-variant">
+              Home & Living <span class="material-symbols-outlined text-xs cursor-pointer" data-icon="close">close</span>
+</span>
+</div>
+</div>
+<!-- Validation State Example Error Notice -->
+<div class="bg-error-container text-on-error-container p-3 rounded-lg text-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-base" data-icon="error">error</span>
+<span>Ensure end date occurs strictly after the selected start date before publishing.</span>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-outline-variant bg-surface-container-low">
+<button class="px-4 py-2 rounded border border-outline-variant bg-surface hover:bg-surface-container text-sm font-label-md transition-colors" onclick="toggleModal('couponModal')">Cancel</button>
+<button class="px-5 py-2 rounded bg-secondary hover:bg-[#087456] text-on-secondary text-sm font-label-md shadow transition-colors" onclick="toggleModal('couponModal')">Save & Publish</button>
+</div>
+</div>
+</div>
+<!-- Pause Confirmation Modal -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 flex items-center justify-center hidden" id="pauseModal">
+<div class="bg-surface-container-lowest w-full max-w-md rounded-xl border border-outline-variant shadow-xl overflow-hidden">
+<div class="p-6 space-y-4">
+<div class="w-12 h-12 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="pause_circle">pause_circle</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-primary">Pause Coupon Campaign?</h3>
+<p class="text-body-md text-on-surface-variant">Pausing this coupon will immediately prevent customers from redeeming it at checkout. You can resume it at any time.</p>
+</div>
+<div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-outline-variant bg-surface-container-low">
+<button class="px-4 py-2 rounded border border-outline-variant bg-surface hover:bg-surface-container text-sm font-label-md" onclick="toggleModal('pauseModal')">Cancel</button>
+<button class="px-4 py-2 rounded bg-primary text-on-primary text-sm font-label-md" onclick="toggleModal('pauseModal')">Confirm Pause</button>
+</div>
+</div>
+</div>
+<!-- Delete Confirmation Modal -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 flex items-center justify-center hidden" id="deleteModal">
+<div class="bg-surface-container-lowest w-full max-w-md rounded-xl border border-outline-variant shadow-xl overflow-hidden">
+<div class="p-6 space-y-4">
+<div class="w-12 h-12 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="delete">delete</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-primary">Delete Coupon Permanently?</h3>
+<p class="text-body-md text-on-surface-variant">Are you sure you want to remove <span class="font-mono font-bold text-primary">EID2023</span>? This action cannot be undone and historical reporting metrics may be affected.</p>
+</div>
+<div class="flex items-center justify-end gap-3 px-6 py-4 border-t border-outline-variant bg-surface-container-low">
+<button class="px-4 py-2 rounded border border-outline-variant bg-surface hover:bg-surface-container text-sm font-label-md" onclick="toggleModal('deleteModal')">Cancel</button>
+<button class="px-4 py-2 rounded bg-error text-on-error text-sm font-label-md" onclick="toggleModal('deleteModal')">Delete Permanent</button>
+</div>
+</div>
+</div>
+<!-- Footer Shell (Mapped from JSON) -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low text-primary dark:text-inverse-primary border-t border-outline-variant mt-auto">
+<div class="flex flex-col justify-between w-full px-gutter py-margin max-w-7xl mx-auto space-y-6">
+<div class="flex flex-col md:flex-row items-center justify-between gap-4">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">YOUR STORE</span>
+<div class="flex flex-wrap items-center justify-center gap-6 text-label-sm font-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">FAQ</a>
+<a class="hover:text-primary transition-colors" href="#">Store Locator</a>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between pt-4 border-t border-outline-variant text-label-sm font-label-sm text-on-surface-variant gap-4">
+<p>© 2023 YOUR STORE. All rights reserved.</p>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>System Status: All Operational</span>
+</div>
+</div>
+</div>
+</footer>
+<script>
+    function toggleModal(modalId) {
+      const modal = document.getElementById(modalId);
+      if (modal.classList.contains('hidden')) {
+        modal.classList.remove('hidden');
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+  </script>
+</body></html>

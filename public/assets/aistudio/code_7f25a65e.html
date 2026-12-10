@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YOUR STORE - Admin Content Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f2f4f7",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#8bf7cc",
+            "tertiary-fixed": "#ffdcbb",
+            "surface-bright": "#f7f9fc",
+            "primary-fixed": "#d4e3ff",
+            "secondary": "#006c4f",
+            "primary": "#001126",
+            "secondary-container": "#88f4c9",
+            "surface-variant": "#e0e3e6",
+            "inverse-surface": "#2d3133",
+            "error-container": "#ffdad6",
+            "on-background": "#191c1e",
+            "outline": "#74777e",
+            "surface-container-highest": "#e0e3e6",
+            "background": "#f7f9fc",
+            "inverse-primary": "#b6c8e5",
+            "on-surface": "#191c1e",
+            "tertiary": "#1c0d00",
+            "on-secondary-fixed-variant": "#00513b",
+            "on-tertiary-fixed-variant": "#673d00",
+            "primary-container": "#14263d",
+            "outline-variant": "#c4c6cd",
+            "on-surface-variant": "#44474d",
+            "secondary-fixed-dim": "#6edab1",
+            "surface-tint": "#4e5f79",
+            "on-secondary-fixed": "#002116",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-primary-container": "#7c8da9",
+            "on-error": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#2b1700",
+            "surface-container-high": "#e6e8eb",
+            "surface-container": "#eceef1",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface": "#f7f9fc",
+            "surface-dim": "#d8dadd",
+            "tertiary-container": "#391f00",
+            "on-primary-fixed-variant": "#374860",
+            "tertiary-fixed-dim": "#ffb869",
+            "inverse-on-surface": "#eff1f4",
+            "on-primary-fixed": "#091c33",
+            "on-secondary-container": "#007153",
+            "on-tertiary-container": "#c57c18",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "32px",
+            "space-xl": "32px",
+            "space-xs": "4px",
+            "space-sm": "8px",
+            "gutter": "24px",
+            "space-md": "16px",
+            "space-lg": "24px"
+          },
+          "fontFamily": {
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 bg-primary-container text-inverse-primary flex flex-col justify-between shrink-0 select-none">
+<div class="p-gutter flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center text-on-secondary font-bold text-headline-sm">
+            YS
+          </div>
+<span class="font-headline-md text-headline-sm tracking-tight text-white">YOUR STORE</span>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface text-primary font-bold shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">web</span>
+<span class="font-label-md">Homepage Content</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-label-md">Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">orders</span>
+<span class="font-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-md">Customers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-label-md">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-highest hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<div class="p-gutter border-t border-outline-variant/20 flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-surface-variant flex items-center justify-center font-bold text-primary">
+          AD
+        </div>
+<div class="flex flex-col overflow-hidden">
+<span class="font-label-md text-white truncate">Admin Workspace</span>
+<span class="font-body-sm text-outline-variant truncate">admin@yourstore.pk</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col overflow-hidden">
+<!-- TopAppBar -->
+<header class="bg-surface border-b border-outline-variant flex flex-col justify-between w-full px-gutter shadow-sm h-16 shrink-0 z-10">
+<div class="flex items-center justify-between h-full max-w-7xl mx-auto w-full">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-extrabold text-primary">Homepage Content Manager</span>
+<span class="text-xs bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full font-label-sm">PKR Storefront</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline">search</span>
+<input class="pl-10 pr-4 py-1.5 text-body-md rounded-lg border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary w-64" placeholder="Search sections, banners..." type="text"/>
+</div>
+<button class="flex items-center gap-2 bg-secondary text-on-secondary px-4 py-2 rounded-lg font-label-md hover:bg-opacity-90 transition-all">
+<span class="material-symbols-outlined">add</span>
+<span>New Section</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Scrollable Workspace Canvas -->
+<main class="flex-1 overflow-y-auto p-margin max-w-7xl mx-auto w-full flex flex-col gap-8">
+<!-- Status & Quick Actions Bar -->
+<div class="flex flex-wrap items-center justify-between gap-4 bg-surface-container-lowest p-gutter rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary animate-pulse"></span>
+<span class="font-label-md font-bold">Live Version: v4.2.0</span>
+</div>
+<div class="text-body-sm text-on-surface-variant">Last published: Today at 14:32 PKT by Sarah Khan</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-primary font-label-md hover:bg-surface-container transition-colors">Preview Live</button>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md hover:bg-opacity-90 transition-colors">Publish Changes</button>
+</div>
+</div>
+<!-- Bento Grid Management Sections -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Hero Banners Manager (Span 2) -->
+<div class="lg:col-span-2 bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter flex flex-col gap-6 shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Hero Banners Carousel</h2>
+<p class="font-body-sm text-on-surface-variant">Manage primary promotional banners displayed at the top of the homepage.</p>
+</div>
+<button class="flex items-center gap-1 text-secondary font-label-md hover:underline">
+<span class="material-symbols-outlined text-sm">add_circle</span>
+<span>Add Banner</span>
+</button>
+</div>
+<div class="flex flex-col gap-4">
+<!-- Banner Card 1 -->
+<div class="flex items-center gap-4 p-4 rounded-lg border border-outline-variant bg-surface-container-low hover:border-primary transition-all">
+<div class="w-32 h-20 rounded bg-cover bg-center shrink-0 border border-outline-variant" data-alt="A cinematic widescreen promotional banner featuring sleek electronics and modern smart home gadgets arranged neatly on a matte dark surface with dramatic studio lighting casting soft reflections. A bold typographical overlay highlights mega seasonal discounts in vibrant emerald and crisp white accents, maintaining a professional corporate technology aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrQwMsRmLaCF1HDbkZdW_zqJpkWMRNa_GPvrxD6Qr7lKyNl92h_hwoa7lcYEuXb5EmzsVCO81tB4Bll0lgeik89Covr4wiGzJW9ixjdLacTYoMcAVxknQwrqXzl5BenFgvjuVlO8ogmvBDqD9rgf2h6P15qnafy4vb3gcGzHm4euU17cuCM2sMeXbmluG3JxhgGz-IwyCjpYrrB0cZjp6TPCSMxNpR8Fm8kEUjSWki')"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline-sm text-body-lg text-primary truncate">Summer Mega Tech Clearance</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-secondary-container text-on-secondary-container">Active</span>
+</div>
+<p class="font-body-sm text-on-surface-variant truncate">Up to 40% off on flagship smartphones, laptops, and audio gear.</p>
+<div class="flex items-center gap-4 mt-2 text-xs text-outline">
+<span>CTA: Shop Electronics (PKR)</span>
+<span>•</span>
+<span>Scheduled: Jul 01 - Jul 15</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="p-2 rounded hover:bg-surface-variant text-on-surface-variant hover:text-primary transition-colors" title="Edit">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-2 rounded hover:bg-error-container text-on-surface-variant hover:text-error transition-colors" title="Delete">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+<!-- Banner Card 2 -->
+<div class="flex items-center gap-4 p-4 rounded-lg border border-outline-variant bg-surface-container-low hover:border-primary transition-all">
+<div class="w-32 h-20 rounded bg-cover bg-center shrink-0 border border-outline-variant" data-alt="An upscale lifestyle banner featuring luxury designer apparel and minimalist leather accessories neatly styled against a neutral beige concrete backdrop with warm natural sunlight pouring in from the side. The overall mood is sophisticated, calm, and editorial, perfectly aligned with high-end modern retail curation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBfDP2zqnGc03VznBX0xTeAaGAT_ycdJo_FvFVrCS-CREmoZy3oG6v9aqoCboqHu2yWuIMOAPd-H7ZWUUnSHAtEn5BH9dYnTcELiJRxFFMMzwzJ6lz8eySdafyKwY3nwOdPpTlXHFZ32LVp0IzVgPzGvOkMNf2FAWGrid1HvN6T9a06cR0CNWcm1egVkj39ZBDKrNPEKQNVhxC1Fz70KfnDhTCwKOIaVMKirNnqfFLZ')"></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-2 mb-1">
+<span class="font-headline-sm text-body-lg text-primary truncate">Eid Festive Wardrobe Collection</span>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-container-high text-on-surface-variant">Scheduled</span>
+</div>
+<p class="font-body-sm text-on-surface-variant truncate">Discover premium stitched and unstitched formal wear.</p>
+<div class="flex items-center gap-4 mt-2 text-xs text-outline">
+<span>CTA: Explore Fashion</span>
+<span>•</span>
+<span>Scheduled: Jul 16 - Aug 05</span>
+</div>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<button class="p-2 rounded hover:bg-surface-variant text-on-surface-variant hover:text-primary transition-colors" title="Edit">
+<span class="material-symbols-outlined text-sm">edit</span>
+</button>
+<button class="p-2 rounded hover:bg-error-container text-on-surface-variant hover:text-error transition-colors" title="Delete">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Stats / Status Panel (Span 1) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter flex flex-col gap-6 shadow-sm">
+<h2 class="font-headline-sm text-headline-sm text-primary">Slot Performance</h2>
+<div class="flex flex-col gap-4">
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+<div class="text-xs text-on-surface-variant uppercase font-label-sm">Hero Click-Through Rate</div>
+<div class="font-headline-md text-headline-md text-primary mt-1">4.82%</div>
+<div class="text-xs text-secondary mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+<span>+0.6% from last week</span>
+</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+<div class="text-xs text-on-surface-variant uppercase font-label-sm">Active Banners</div>
+<div class="font-headline-md text-headline-md text-primary mt-1">3 / 5 Slots</div>
+<div class="text-xs text-outline mt-1">Recommended rotation: 5s</div>
+</div>
+<div class="p-4 rounded-lg bg-surface-container-low border border-outline-variant">
+<div class="text-xs text-on-surface-variant uppercase font-label-sm">Currency Settings</div>
+<div class="font-headline-md text-headline-md text-primary mt-1">PKR (₨)</div>
+<div class="text-xs text-outline mt-1">Base exchange rate synced</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category Tiles & Featured Products Row -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<!-- Category Tiles Section -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter flex flex-col gap-6 shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Curated Category Tiles</h2>
+<p class="font-body-sm text-on-surface-variant">Primary visual grid guiding shoppers into core departments.</p>
+</div>
+<button class="flex items-center gap-1 text-secondary font-label-md hover:underline">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>Add Tile</span>
+</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<!-- Tile 1 -->
+<div class="group relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low h-36 flex flex-col justify-end p-4">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-300" data-alt="A close-up high-resolution image of cutting-edge home appliances and kitchen gadgets arranged on a pristine marble countertop with soft warm ambient lighting reflecting off stainless steel surfaces, creating an inviting and modern corporate retail mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAoa7iT5uo7K0apGNUX943uwG8pU6uDAI59ztkwsbE2WtrA5VxG4ggBIr9WPlhxShasBAa_qN6_ns9g2xov7U5ltD9P_J8c2RqKuWqBs_jwu4LGGde_1hsMEdoem54ks-bTbnHtIalokTrz_T7OQZSvEhE2FVpwfCfT7YULsMIE2Tz18EkuEqnT5QByAmq43ZXGz1NFKu3DoiYT6mDcxxnH7mxjVJVR5MBk2uFxEjSm')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="relative z-10 text-white">
+<div class="font-headline-sm text-headline-sm">Home & Living</div>
+<div class="text-xs text-inverse-primary">124 items • PKR featured</div>
+</div>
+</div>
+<!-- Tile 2 -->
+<div class="group relative rounded-lg overflow-hidden border border-outline-variant bg-surface-container-low h-36 flex flex-col justify-end p-4">
+<div class="absolute inset-0 bg-cover bg-center opacity-40 group-hover:scale-105 transition-transform duration-300" data-alt="An assortment of luxury beauty and organic skincare products in sleek glass bottles placed on a clean wooden shelf surrounded by green botanical leaves, illuminated by gentle diffused daylight for a calm, premium retail feel." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC-_YK8kj6wZ_xuaoubbuuSdtdxzl0FTVaf4Np7QDFrvCGilzRtQWpeYXXeezHKHFH4oWwM7dNJJZlt28wRQ1WbHbalQTwkDD5KTrywMnK-vNYhGxPf_5Wz5k1EEZnq_ln-b2JUB9fbBlSXGzOiAgi9g6L99CithQ64aGqtRjyY8rh_RAR1qyoBvNz4vLBy97Mn70VKMbFiELmTpCln_TEgnYzdhEuEofazErPaPWrE')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent"></div>
+<div class="relative z-10 text-white">
+<div class="font-headline-sm text-headline-sm">Beauty & Care</div>
+<div class="text-xs text-inverse-primary">85 items • PKR featured</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Featured Products Block -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter flex flex-col gap-6 shadow-sm">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-primary">Featured Product Blocks</h2>
+<p class="font-body-sm text-on-surface-variant">Handpicked items highlighted directly on the main canvas.</p>
+</div>
+<button class="flex items-center gap-1 text-secondary font-label-md hover:underline">
+<span class="material-symbols-outlined text-sm">add</span>
+<span>Attach Product</span>
+</button>
+</div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-cover bg-center shrink-0 border border-outline-variant" data-alt="A studio product photograph of a modern wireless noise-cancelling headphone in matte black finish, resting against a neutral light grey background with professional lighting highlighting its sleek contours." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCVA6-iS0nzrcRJsEaBFOapBGoV3ulrBcsdZYfJKEczEj7kvY6XAcm_Mw-fBy1W14To8x_6vYAXEjhuxhROSw-tTBfQGyu125oZKBPePYAFGKN7VMIyczeaj-jASUS0rneE19PjMQrquwLUrI_pTTmgordtawUajgok327USCROZKaa2ePvGHTBviet1XkqV1ivoWVALWvOe9UKHkUUxtUH1o169SApwXv2slC_jfoH')"></div>
+<div>
+<div class="font-label-md text-primary">Apex Pro Wireless Headphones</div>
+<div class="text-xs text-on-surface-variant">PKR 34,999 • SKU: APX-992</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-secondary-container text-on-secondary-container">Pinned #1</span>
+</div>
+<div class="flex items-center justify-between p-3 rounded-lg border border-outline-variant bg-surface-container-low">
+<div class="flex items-center gap-3">
+<div class="w-12 h-12 rounded bg-cover bg-center shrink-0 border border-outline-variant" data-alt="A sleek minimalist mechanical keyboard with customizable RGB backlighting and brushed aluminium chassis, photographed from a high angle on a clean dark desk surface." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB5UnuN2dOmhIk2irsjwsQ6XrmsnLUqptoB3FPePaFOM9eG6gUTaS8XuO7JLhSY_B0VyjKDsUTZo8BM0_WKwZvgJ6ZSzeNiOMQcrXqq9YmqdaILXp6Ngg54AxdjGdRA7dXc5Nb6Blpqbe78sv3lN4VpjozYotJlPdXE84cNFgjWLc-kCRGz_j2gPmFulNdY0H_aVihi1dVKiiZYI45gJOfLLn3WTxksTxiT8-pBQ4r2')"></div>
+<div>
+<div class="font-label-md text-primary">Chronos Mechanical Keyboard</div>
+<div class="text-xs text-on-surface-variant">PKR 18,500 • SKU: CHR-401</div>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-surface-container-high text-on-surface-variant">Pinned #2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Add/Edit Banner Panel Form (Interactive Section) -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter flex flex-col gap-6 shadow-sm">
+<div class="flex items-center justify-between border-b border-outline-variant pb-4">
+<div>
+<h2 class="font-headline-md text-headline-md text-primary">Add / Edit Banner Configuration</h2>
+<p class="font-body-md text-on-surface-variant">Configure banner imagery, headline copy, scheduling rules, and PKR action links.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface-variant font-label-md hover:bg-surface-container transition-colors">Cancel</button>
+<button class="px-4 py-2 rounded-lg bg-secondary text-on-secondary font-label-md hover:bg-opacity-90 transition-colors">Save Banner</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Form Fields -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-primary">Banner Title</label>
+<input class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary" type="text" value="Summer Mega Tech Clearance"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-primary">Target Audience Segment</label>
+<select class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary">
+<option>All Visitors (Public)</option>
+<option>Registered Members Only</option>
+<option>First-Time Shoppers</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-primary">Supporting Copy</label>
+<textarea class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary" rows="3">Up to 40% off on flagship smartphones, laptops, and audio gear. Free shipping across Pakistan.</textarea>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-primary">Call to Action (CTA) Label</label>
+<input class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary" type="text" value="Shop Electronics (PKR)"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-primary">Destination Link URL</label>
+<input class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary" type="text" value="/collections/electronics-sale"/>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-primary">Publish Start Date</label>
+<input class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary" type="date" value="2023-07-01"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-primary">Publish End Date</label>
+<input class="px-4 py-2 rounded-lg border border-outline-variant bg-surface-container-low focus:outline-none focus:border-primary" type="date" value="2023-07-15"/>
+</div>
+</div>
+</div>
+<!-- Right Image Upload Preview -->
+<div class="flex flex-col gap-4">
+<label class="font-label-md text-primary">Banner Image Asset</label>
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-6 flex flex-col items-center justify-center gap-4 bg-surface-container-low text-center h-56 relative overflow-hidden group">
+<div class="absolute inset-0 bg-cover bg-center opacity-80" data-alt="A professional widescreen digital banner preview showcasing premium electronics and modern gadgets against a rich dark background with subtle glowing highlights, perfectly optimized for e-commerce desktop hero sections." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA78ffdRg3MRWK3ivn6xAtbtyzWOYbNixgoPAbibCADNByobdE6drNhHpbk8W8XNB4CERYBhKs7zqKLFBPnolMATyv3Qx1ctK2pP1cswOkKNdnxI_Y4ZeoS4yxaZFXCS9GHpIO4Pu-nBAzXIUXLOvBpbhMbAeGvGFY4JXHGX7ET8Prk6JpLrosp9mz_tRbr-ivXDsVVuapaL-jPQ6Z9lXRbkYexGDQdy24B4sCGvscB')"></div>
+<div class="absolute inset-0 bg-primary/40 flex flex-col items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity bg-opacity-75">
+<span class="material-symbols-outlined text-white text-3xl">upload</span>
+<span class="text-white font-label-md">Click to Replace Image</span>
+</div>
+</div>
+<div class="text-xs text-on-surface-variant">
+                Recommended dimension: 1920x600px. Max file size: 5MB. Supports JPG, PNG, WEBP.
+              </div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant py-4 px-gutter shrink-0">
+<div class="max-w-7xl mx-auto flex items-center justify-between text-body-sm text-on-surface-variant">
+<span>© 2023 YOUR STORE. All rights reserved.</span>
+<div class="flex items-center gap-6">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Support</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

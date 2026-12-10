@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wishlist - YOUR STORE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#391f00",
+            "on-secondary-fixed-variant": "#00513b",
+            "primary-container": "#14263D",
+            "on-background": "#191c1e",
+            "surface-variant": "#e0e3e6",
+            "on-error": "#ffffff",
+            "outline-variant": "#c4c6cd",
+            "on-surface": "#191c1e",
+            "on-primary-container": "#7c8da9",
+            "surface-tint": "#4e5f79",
+            "surface-container-high": "#e6e8eb",
+            "inverse-primary": "#b6c8e5",
+            "surface-container": "#eceef1",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#374860",
+            "surface": "#f7f9fc",
+            "inverse-on-surface": "#eff1f4",
+            "tertiary-fixed-dim": "#ffb869",
+            "surface-dim": "#d8dadd",
+            "secondary-fixed": "#8bf7cc",
+            "primary": "#001126",
+            "secondary-fixed-dim": "#6edab1",
+            "on-tertiary-fixed-variant": "#673d00",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "outline": "#74777e",
+            "surface-container-low": "#f2f4f7",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#2b1700",
+            "on-error-container": "#93000a",
+            "secondary-container": "#88f4c9",
+            "surface-container-highest": "#e0e3e6",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-secondary-container": "#007153",
+            "primary-fixed": "#d4e3ff",
+            "tertiary-fixed": "#ffdcbb",
+            "secondary": "#006c4f",
+            "on-tertiary-container": "#c57c18",
+            "background": "#f7f9fc",
+            "on-primary-fixed": "#091c33",
+            "error-container": "#ffdad6",
+            "surface-bright": "#f7f9fc",
+            "on-surface-variant": "#44474d",
+            "tertiary": "#1c0d00",
+            "inverse-surface": "#2d3133",
+            "on-secondary-fixed": "#002116",
+            "brand-action": "#0B8F6B",
+            "brand-action-hover": "#087456"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "4px",
+            "space-xl": "32px",
+            "gutter": "24px",
+            "space-md": "16px",
+            "space-lg": "24px",
+            "margin": "32px",
+            "space-sm": "8px"
+          },
+          "fontFamily": {
+            "body-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-xl": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-lg": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "body-lg": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "label-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-sm": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "body-sm": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "label-sm": ["Inter, Noto Naskh Arabic, sans-serif"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen flex flex-col justify-between">
+<!-- Announcement Bar -->
+<div class="bg-primary-container text-inverse-primary py-2 px-gutter text-center text-label-sm font-label-sm flex items-center justify-center gap-space-md">
+<span>Enjoy Free Delivery across Pakistan on orders over Rs. 3,000 | Cash on Delivery Available</span>
+<div class="hidden md:flex items-center gap-2 border-l border-outline-variant pl-4">
+<span class="cursor-pointer hover:underline">Urdu (اردو)</span>
+<span>|</span>
+<span class="font-bold underline cursor-pointer">English</span>
+</div>
+</div>
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto py-space-md">
+<div class="flex items-center justify-between gap-space-md">
+<!-- Brand Logo -->
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight" href="#">YOUR STORE</a>
+<!-- Search Bar (on_right) -->
+<div class="hidden md:flex flex-1 max-w-xl mx-gutter relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-body-md focus:outline-none focus:border-primary" placeholder="Search for electronics, fashion, home..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-on-surface-variant">search</span>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-space-md">
+<a class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="hidden md:inline text-label-sm font-label-sm">Account</span>
+</a>
+<a class="flex items-center gap-1 text-primary font-bold transition-colors relative" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span class="hidden md:inline text-label-sm font-label-sm">Wishlist</span>
+<span class="absolute -top-1 -right-2 bg-brand-action text-on-secondary rounded-full w-4 h-4 flex items-center justify-center text-[10px]">3</span>
+</a>
+<a class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors relative" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="hidden md:inline text-label-sm font-label-sm">Cart</span>
+<span class="absolute -top-1 -right-2 bg-brand-action text-on-secondary rounded-full w-4 h-4 flex items-center justify-center text-[10px]">2</span>
+</a>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center gap-space-lg pt-3 mt-2 border-t border-outline-variant">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Electronics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Fashion</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Groceries</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Home & Living</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Beauty</a>
+</nav>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-gutter py-margin">
+<!-- Breadcrumb & Header -->
+<div class="mb-space-lg">
+<div class="flex items-center gap-2 text-body-sm text-on-surface-variant mb-space-xs">
+<a class="hover:underline" href="#">Home</a>
+<span>/</span>
+<span class="text-on-surface font-medium">My Wishlist</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-primary">My Saved Wishlist</h1>
+<p class="text-body-md text-on-surface-variant">Manage your favorite items across electronics, fashion, and home categories.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-surface-container border border-outline-variant text-on-surface px-4 py-2 rounded-lg text-label-md font-label-md hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">share</span> Share List
+          </button>
+<button class="bg-brand-action text-on-secondary px-4 py-2 rounded-lg text-label-md font-label-md hover:bg-brand-action-hover transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">shopping_bag</span> Add All to Cart
+          </button>
+</div>
+</div>
+</div>
+<!-- Wishlist Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Product Card 1 (Electronics) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative group">
+<!-- Remove button -->
+<button class="absolute top-3 right-3 z-10 bg-surface/80 backdrop-blur-sm p-2 rounded-full text-error hover:bg-error hover:text-on-error transition-colors shadow-sm" title="Remove from wishlist">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+<div>
+<div class="relative h-56 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A detailed studio product photograph of a modern wireless noise-cancelling headphone in matte black finish, resting against a clean neutral grey gradient background with soft directional lighting highlighting its premium metallic textures and ergonomic earcups." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeGTHqgXedfQyMfGiuFdevCkFs2KY5uA1tD-rpWc38hwIXznJ1W3UtbYZl_1NIqyFGg-R-lNgZupfdhjnWrKBUD85m-5kmoiOU2GMLiYGaV-bJUWkEDkpUjLDxPBHMnezsDrVXXZ0RczHzLOZiRZFlhNz_-dzG6tMIWqf19jCnI_UCpK09KnSpYsCd2puw5v_O9mgXgXkb6NIMA6koEoG2JWeBqRJZAUNijtk40Ag7"/>
+<span class="absolute bottom-3 left-3 bg-surface text-primary text-[10px] font-bold px-2 py-1 rounded shadow-sm">Electronics</span>
+</div>
+<div class="p-space-md">
+<div class="flex items-center gap-1 mb-1">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+<span class="text-body-sm text-on-surface-variant">(48)</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-1 line-clamp-1">Pro Wireless Noise-Cancelling Headphones</h3>
+<p class="text-body-sm text-success font-medium mb-3 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-success"></span> In Stock
+            </p>
+<div class="flex items-baseline gap-2">
+<span class="text-body-lg font-bold text-primary">PKR 24,500</span>
+<span class="text-body-sm text-on-surface-variant line-through">PKR 28,000</span>
+</div>
+</div>
+</div>
+<div class="p-space-md pt-0">
+<button class="w-full bg-brand-action text-on-secondary py-2.5 px-4 rounded-lg text-label-md font-label-md hover:bg-brand-action-hover transition-all flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+          </button>
+</div>
+</div>
+<!-- Product Card 2 (Fashion) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative group">
+<!-- Remove button -->
+<button class="absolute top-3 right-3 z-10 bg-surface/80 backdrop-blur-sm p-2 rounded-full text-error hover:bg-error hover:text-on-error transition-colors shadow-sm" title="Remove from wishlist">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+<div>
+<div class="relative h-56 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A professional fashion e-commerce photograph of a tailored classic navy blue men formal blazer displayed on a minimalist ghost mannequin against an airy studio backdrop with subtle warm lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgmp9JaFxIaS-p8WfR-c6KEje3BHR1-22vD4V8zeIxMPivJEwIMWq2Er1No08WbyZXlFkvjMATTR1e7AjNvK0AHJmDXw2pOWtpDJ7iM7EDQMuw4-WPqYWwpJYqpChtwuJpBvQ1dnBsch1LxyPYDW-LemGNifoKISXNV56NtktbH5F58gZt_49HhXpsZTxiQT6_AMuh69N_bxshEyPJ4lInsV6J7TE17fVbphHmZkpL"/>
+<span class="absolute bottom-3 left-3 bg-surface text-primary text-[10px] font-bold px-2 py-1 rounded shadow-sm">Fashion</span>
+</div>
+<div class="p-space-md">
+<div class="flex items-center gap-1 mb-1">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<span class="text-body-sm text-on-surface-variant">(112)</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-1 line-clamp-1">Classic Tailored Fit Men's Blazer</h3>
+<p class="text-body-sm text-success font-medium mb-3 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-success"></span> In Stock
+            </p>
+<div class="flex items-baseline gap-2">
+<span class="text-body-lg font-bold text-primary">PKR 12,999</span>
+</div>
+</div>
+</div>
+<div class="p-space-md pt-0">
+<button class="w-full bg-brand-action text-on-secondary py-2.5 px-4 rounded-lg text-label-md font-label-md hover:bg-brand-action-hover transition-all flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+          </button>
+</div>
+</div>
+<!-- Product Card 3 (Home & Living) -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between relative group">
+<!-- Remove button -->
+<button class="absolute top-3 right-3 z-10 bg-surface/80 backdrop-blur-sm p-2 rounded-full text-error hover:bg-error hover:text-on-error transition-colors shadow-sm" title="Remove from wishlist">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+<div>
+<div class="relative h-56 bg-surface-container overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" data-alt="A clean, minimalist product shot of a ceramic pour-over coffee maker set with wooden collar and glass carafe on a light oak countertop, illuminated by soft natural morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1DcaZPYiNLvY7MSERiFQgUbG47suexK84B3nqteXoTU23bjahlsFT5aB4hqNHRRNgsGb1nGnl1ER6ml8r_aqeIgKEcS7YrUnS6sWYFF38VPKLYLT8ksX8nhdmqY9G4tb6gyR5xKqVcVshTrdZ1ZSfoJN_s9_8EtGqsbPr7vL6lPENQKwR7VMaODTZ8ZN7b6GYR9TYEPtA5fFjC9CR_VANgLlghcuDdrLfzZ1wvm2O"/>
+<span class="absolute bottom-3 left-3 bg-surface text-primary text-[10px] font-bold px-2 py-1 rounded shadow-sm">Home & Living</span>
+</div>
+<div class="p-space-md">
+<div class="flex items-center gap-1 mb-1">
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+<span class="text-body-sm text-on-surface-variant">(24)</span>
+</div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mb-1 line-clamp-1">Artisan Glass Coffee Carafe & Dripper</h3>
+<p class="text-body-sm text-error font-medium mb-3 flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error"></span> Low Stock
+            </p>
+<div class="flex items-baseline gap-2">
+<span class="text-body-lg font-bold text-primary">PKR 4,500</span>
+<span class="text-body-sm text-on-surface-variant line-through">PKR 5,500</span>
+</div>
+</div>
+</div>
+<div class="p-space-md pt-0">
+<button class="w-full bg-brand-action text-on-secondary py-2.5 px-4 rounded-lg text-label-md font-label-md hover:bg-brand-action-hover transition-all flex items-center justify-center gap-2 shadow-sm active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+          </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant mt-margin">
+<div class="flex flex-col justify-between w-full px-gutter py-margin max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter mb-space-xl">
+<div>
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">YOUR STORE</span>
+<p class="text-body-sm text-on-surface-variant mt-space-sm">Your premier destination for multi-category shopping in Pakistan with secure Cash on Delivery and reliable support.</p>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-primary mb-space-sm">Customer Care</h4>
+<ul class="space-y-2 text-body-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">FAQ</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Store Locator</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-primary mb-space-sm">Policies</h4>
+<ul class="space-y-2 text-body-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-primary mb-space-sm">Stay Connected</h4>
+<p class="text-body-sm text-on-surface-variant mb-space-sm">Subscribe to receive updates on exclusive offers and new arrivals.</p>
+<div class="flex gap-2">
+<input class="bg-surface border border-outline-variant rounded-lg px-3 py-2 text-body-sm flex-1 focus:outline-none focus:border-primary" placeholder="Enter your email" type="email"/>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg text-label-sm font-label-sm hover:bg-surface-tint transition-colors">Join</button>
+</div>
+</div>
+</div>
+<div class="pt-space-md border-t border-outline-variant text-center text-body-sm text-on-surface-variant">
+        © 2023 YOUR STORE. All rights reserved.
+      </div>
+</div>
+</footer>
+</body></html>

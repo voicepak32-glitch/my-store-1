@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Users & Roles - YOUR STORE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#74777e",
+            "tertiary-container": "#391f00",
+            "surface-container": "#eceef1",
+            "on-secondary-fixed": "#002116",
+            "secondary-container": "#88f4c9",
+            "tertiary-fixed-dim": "#ffb869",
+            "surface-container-highest": "#e0e3e6",
+            "surface-bright": "#f7f9fc",
+            "surface-variant": "#e0e3e6",
+            "tertiary-fixed": "#ffdcbb",
+            "surface-container-low": "#f2f4f7",
+            "on-error": "#ffffff",
+            "tertiary": "#1c0d00",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "primary": "#001126",
+            "secondary": "#006c4f",
+            "on-tertiary-fixed": "#2b1700",
+            "primary-fixed": "#d4e3ff",
+            "surface-container-high": "#e6e8eb",
+            "secondary-fixed-dim": "#6edab1",
+            "inverse-primary": "#b6c8e5",
+            "on-secondary-container": "#007153",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#c57c18",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-error-container": "#93000a",
+            "background": "#f7f9fc",
+            "on-background": "#191c1e",
+            "error": "#ba1a1a",
+            "outline-variant": "#c4c6cd",
+            "secondary-fixed": "#8bf7cc",
+            "on-secondary-fixed-variant": "#00513b",
+            "surface-dim": "#d8dadd",
+            "primary-container": "#14263d",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#673d00",
+            "inverse-surface": "#2d3133",
+            "on-primary-fixed": "#091c33",
+            "surface": "#f7f9fc",
+            "on-surface": "#191c1e",
+            "on-primary-container": "#7c8da9",
+            "surface-tint": "#4e5f79",
+            "error-container": "#ffdad6",
+            "on-surface-variant": "#44474d",
+            "inverse-on-surface": "#eff1f4",
+            "on-primary-fixed-variant": "#374860"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "space-xs": "4px",
+            "space-xl": "32px",
+            "space-sm": "8px",
+            "margin": "32px",
+            "gutter": "24px",
+            "space-md": "16px"
+          },
+          "fontFamily": {
+            "headline-sm": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "body-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "body-sm": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-lg": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "label-sm": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "label-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "body-lg": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-xl": ["Inter, Noto Naskh Arabic, sans-serif"]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+            "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "body-sm": ["12px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+            "label-md": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+            "body-lg": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<div class="flex min-h-screen w-full">
+<!-- Persistent Admin Sidebar -->
+<aside class="hidden md:flex flex-col w-64 bg-surface-container-low border-r border-outline-variant shrink-0 justify-between">
+<div class="flex flex-col p-6 space-y-space-lg">
+<div class="flex items-center space-x-space-sm">
+<span class="text-headline-md font-headline-md font-extrabold text-primary">YOUR STORE</span>
+</div>
+<div class="text-label-sm text-outline uppercase tracking-wider">Admin Workspace</div>
+<nav class="flex flex-col space-y-1">
+<a class="flex items-center space-x-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="font-label-md">Catalog</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-md">Orders</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-label-md">Customers</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-3 rounded-lg bg-primary-container text-on-primary-container font-bold shadow-sm" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings" style="font-variation-settings: 'FILL' 1;">admin_panel_settings</span>
+<span class="font-label-md">Team & Roles</span>
+</a>
+<a class="flex items-center space-x-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md">Settings</span>
+</a>
+</nav>
+</div>
+<div class="p-6 border-t border-outline-variant flex items-center space-x-space-md">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold">AS</div>
+<div class="flex flex-col">
+<span class="font-label-md text-on-surface font-semibold">Alex Smith</span>
+<span class="text-body-sm text-outline">Owner</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<div class="flex flex-col flex-1 min-w-0">
+<!-- Top Bar -->
+<header class="flex items-center justify-between px-gutter py-4 bg-surface border-b border-outline-variant sticky top-0 z-20 shadow-sm">
+<div class="flex items-center space-x-space-md">
+<button class="md:hidden text-on-surface-variant focus:outline-none">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="text-headline-md font-headline-md text-primary">Admin Users & Roles</h1>
+</div>
+<div class="flex items-center space-x-space-md">
+<div class="relative hidden sm:block w-64">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="search">search</span>
+</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary" placeholder="Search staff or roles..." type="text"/>
+</div>
+<div class="relative">
+<button class="relative p-2 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+<div class="flex items-center space-x-2 pl-2 border-l border-outline-variant">
+<div class="w-9 h-9 rounded-full bg-surface-variant overflow-hidden flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="A professional corporate headshot of a business administrator in a modern office, featuring soft studio lighting and neutral corporate background tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9ZRpqShNz9y2GqMrtOZeGV9FTK6hBQPi1NEg_pA42dLl8B9n0IWX_rwjdBhYo7AaWmenWybchAMyX9JUCHi8hYMJl1Tzp_fHZvzsMziYZcMsScFXcz8D_0ROLCXMF78XgEQ7pyM3TUiOkQezPEp_zYKy_bzwEDaAzj6jJSirQd98s9YCKXgwHx4yiu5nPtoAJosa_rDYudsjGyAYFv0n2le-B4f_p6ogH88I-H2s9"/>
+</div>
+<span class="hidden lg:inline font-label-md text-on-surface">Alex Smith</span>
+<span class="material-symbols-outlined text-outline text-sm" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<main class="flex-1 p-gutter max-w-7xl w-full mx-auto space-y-space-xl">
+<!-- Page Header Action Banner -->
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-surface-container-low p-6 rounded-xl border border-outline-variant">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-primary mb-1">Staff Directory & Access Control</h2>
+<p class="text-body-md text-on-surface-variant">Manage team memberships, assign granular roles, and audit security permissions.</p>
+</div>
+<button class="inline-flex items-center justify-center space-x-space-sm px-5 py-2.5 bg-secondary text-on-secondary rounded-lg font-label-md hover:bg-[#087456] transition-all shadow-sm active:scale-98" onclick="document.getElementById('inviteModal').classList.remove('hidden')">
+<span class="material-symbols-outlined" data-icon="person_add">person_add</span>
+<span>Add New Staff</span>
+</button>
+</div>
+<!-- Staff Directory Table -->
+<div class="bg-surface rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant flex items-center justify-between">
+<h3 class="font-headline-sm text-primary">Active Staff Members (5)</h3>
+<div class="flex items-center space-x-2">
+<button class="inline-flex items-center space-x-1 px-3 py-1.5 text-body-sm bg-surface-container-low border border-outline-variant rounded-lg text-on-surface-variant hover:bg-surface-container">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+<span>Filter Role</span>
+</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">
+<th class="py-3 px-6">Staff Name</th>
+<th class="py-3 px-6">Email Address</th>
+<th class="py-3 px-6">Assigned Role</th>
+<th class="py-3 px-6">Status</th>
+<th class="py-3 px-6">Last Active</th>
+<th class="py-3 px-6 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-md">
+<!-- Row 1: Owner -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-xs">AS</div>
+<span class="font-semibold text-primary">Alex Smith</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-mono text-sm">alex.s****@yourstore.com</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-primary-container text-on-primary-container">Owner</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center space-x-1.5 text-secondary font-medium text-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Active</span>
+</span>
+</td>
+<td class="py-4 px-6 text-outline text-sm">Just now</td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="text-on-surface-variant hover:text-primary p-1" title="Edit Role"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+</td>
+</tr>
+<!-- Row 2: Administrator -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs">JD</div>
+<span class="font-semibold text-primary">Jessica Davis</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-mono text-sm">jessica.d***@yourstore.com</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-secondary-container text-on-secondary-container">Administrator</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center space-x-1.5 text-secondary font-medium text-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Active</span>
+</span>
+</td>
+<td class="py-4 px-6 text-outline text-sm">2 hours ago</td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="text-on-surface-variant hover:text-primary p-1" title="Edit Role"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="text-error hover:text-error-container p-1" title="Deactivate"><span class="material-symbols-outlined text-sm" data-icon="block">block</span></button>
+</td>
+</tr>
+<!-- Row 3: Order Manager -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs">MR</div>
+<span class="font-semibold text-primary">Marcus Ross</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-mono text-sm">marcus.r***@yourstore.com</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container-high text-on-surface">Order Manager</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center space-x-1.5 text-secondary font-medium text-xs">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>Active</span>
+</span>
+</td>
+<td class="py-4 px-6 text-outline text-sm">Yesterday</td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="text-on-surface-variant hover:text-primary p-1" title="Edit Role"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="text-error hover:text-error-container p-1" title="Deactivate"><span class="material-symbols-outlined text-sm" data-icon="block">block</span></button>
+</td>
+</tr>
+<!-- Row 4: Product Manager -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs">EL</div>
+<span class="font-semibold text-primary">Elena Lin</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-mono text-sm">elena.l****@yourstore.com</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container-high text-on-surface">Product Manager</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center space-x-1.5 text-tertiary-container font-medium text-xs">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span>Invited</span>
+</span>
+</td>
+<td class="py-4 px-6 text-outline text-sm">Pending</td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="text-on-surface-variant hover:text-primary p-1" title="Resend Invite"><span class="material-symbols-outlined text-sm" data-icon="send">send</span></button>
+<button class="text-error hover:text-error-container p-1" title="Deactivate"><span class="material-symbols-outlined text-sm" data-icon="block">block</span></button>
+</td>
+</tr>
+<!-- Row 5: Support Agent -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 flex items-center space-x-3">
+<div class="w-8 h-8 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center font-bold text-xs">DK</div>
+<span class="font-semibold text-primary">David Kim</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant font-mono text-sm">david.k***@yourstore.com</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-surface-container-high text-on-surface">Support Agent</span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center space-x-1.5 text-error font-medium text-xs">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Disabled</span>
+</span>
+</td>
+<td class="py-4 px-6 text-outline text-sm">3 weeks ago</td>
+<td class="py-4 px-6 text-right space-x-2">
+<button class="text-on-surface-variant hover:text-primary p-1" title="Edit Role"><span class="material-symbols-outlined text-sm" data-icon="edit">edit</span></button>
+<button class="text-secondary hover:text-secondary-fixed-dim p-1" title="Activate"><span class="material-symbols-outlined text-sm" data-icon="check_circle">check_circle</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Permission Summary Reference Section -->
+<div class="space-y-space-md">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-sm font-headline-sm text-primary">Role Capabilities Reference</h3>
+<span class="text-body-sm text-outline">Granular system privileges</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Role Card 1 -->
+<div class="bg-surface p-6 rounded-xl border border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-primary">Owner</span>
+<span class="material-symbols-outlined text-primary" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Full unrestricted control over workspace billing, custom domains, security policies, and team membership.</p>
+<div class="pt-2 border-t border-outline-variant text-xs text-outline font-medium">All capabilities included</div>
+</div>
+<!-- Role Card 2 -->
+<div class="bg-surface p-6 rounded-xl border border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-primary">Administrator</span>
+<span class="material-symbols-outlined text-secondary" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Manages general store catalog, staff assignments, store settings, and application configurations.</p>
+<div class="pt-2 border-t border-outline-variant text-xs text-outline font-medium">Excludes billing & ownership transfer</div>
+</div>
+<!-- Role Card 3 -->
+<div class="bg-surface p-6 rounded-xl border border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-primary">Order Manager</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="local_shipping">local_shipping</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Handles fulfillment workflows, customer tracking updates, returns processing, and invoice generation.</p>
+<div class="pt-2 border-t border-outline-variant text-xs text-outline font-medium">Orders & Fulfillment scope</div>
+</div>
+<!-- Role Card 4 -->
+<div class="bg-surface p-6 rounded-xl border border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-primary">Product Manager</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="inventory_2">inventory_2</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Creates and updates product listings, inventories, pricing categories, and promotional collections.</p>
+<div class="pt-2 border-t border-outline-variant text-xs text-outline font-medium">Catalog & Pricing scope</div>
+</div>
+<!-- Role Card 5 -->
+<div class="bg-surface p-6 rounded-xl border border-outline-variant space-y-3">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-primary">Support Agent</span>
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="support_agent">support_agent</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Views customer profiles, assists with order lookup, issues partial refunds, and manages chat support tickets.</p>
+<div class="pt-2 border-t border-outline-variant text-xs text-outline font-medium">Customer Service scope</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low border-t border-outline-variant mt-auto">
+<div class="flex flex-col md:flex-row items-center justify-between w-full px-gutter py-margin max-w-7xl mx-auto gap-4">
+<span class="text-label-sm text-on-surface-variant">© 2023 YOUR STORE. All rights reserved.</span>
+<div class="flex flex-wrap gap-6 text-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">FAQ</a>
+<a class="hover:text-primary transition-colors" href="#">Store Locator</a>
+</div>
+</div>
+</footer>
+</div>
+</div>
+<!-- Add New Staff Modal -->
+<div class="fixed inset-0 z-50 flex items-center justify-center bg-primary/40 backdrop-blur-sm hidden" id="inviteModal">
+<div class="bg-surface w-full max-w-lg rounded-xl border border-outline-variant shadow-xl overflow-hidden p-6 space-y-6 m-4">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-md font-headline-md text-primary">Invite Staff Member</h3>
+<button class="text-on-surface-variant hover:text-primary" onclick="document.getElementById('inviteModal').classList.add('hidden')">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<form class="space-y-4" onsubmit="event.preventDefault(); document.getElementById('inviteModal').classList.add('hidden');">
+<div class="space-y-1">
+<label class="block text-label-md text-on-surface font-medium">Staff Member Name</label>
+<input class="w-full px-4 py-2.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary" placeholder="e.g. Sarah Jenkins" required="" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="block text-label-md text-on-surface font-medium">Email Address</label>
+<input class="w-full px-4 py-2.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary" placeholder="sarah.j@yourstore.com" required="" type="email"/>
+</div>
+<div class="space-y-1">
+<label class="block text-label-md text-on-surface font-medium">Assign Role</label>
+<select class="w-full px-4 py-2.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary">
+<option>Administrator</option>
+<option>Order Manager</option>
+<option>Product Manager</option>
+<option>Support Agent</option>
+</select>
+</div>
+<div class="flex items-center justify-end space-x-3 pt-4 border-t border-outline-variant">
+<button class="px-4 py-2 text-label-md text-on-surface-variant hover:bg-surface-container rounded-lg" onclick="document.getElementById('inviteModal').classList.add('hidden')" type="button">Cancel</button>
+<button class="px-5 py-2 bg-secondary text-on-secondary rounded-lg text-label-md hover:bg-[#087456] transition-all" type="submit">Send Invitation</button>
+</div>
+</form>
+</div>
+</div>
+</body></html>

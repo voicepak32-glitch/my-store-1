@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+
+<html dir="ltr" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YOUR STORE - Premium Multi-Category E-Commerce</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "surface-container": "#eceef1",
+              "on-secondary-container": "#007153",
+              "on-secondary-fixed": "#002116",
+              "secondary-container": "#88f4c9",
+              "on-primary-container": "#7c8da9",
+              "surface-bright": "#f7f9fc",
+              "on-tertiary-fixed": "#2b1700",
+              "tertiary-fixed-dim": "#ffb869",
+              "on-error": "#ffffff",
+              "primary-fixed-dim": "#b6c8e5",
+              "inverse-primary": "#b6c8e5",
+              "tertiary-container": "#391f00",
+              "on-surface-variant": "#44474d",
+              "surface-tint": "#4e5f79",
+              "surface": "#f7f9fc",
+              "secondary-fixed": "#8bf7cc",
+              "primary": "#001126",
+              "outline": "#74777e",
+              "on-tertiary-fixed-variant": "#673d00",
+              "surface-variant": "#e0e3e6",
+              "on-secondary-fixed-variant": "#00513b",
+              "tertiary-fixed": "#ffdcbb",
+              "secondary-fixed-dim": "#6edab1",
+              "surface-container-highest": "#e0e3e6",
+              "inverse-on-surface": "#eff1f4",
+              "error-container": "#ffdad6",
+              "on-primary-fixed-variant": "#374860",
+              "surface-container-lowest": "#ffffff",
+              "error": "#ba1a1a",
+              "on-primary": "#ffffff",
+              "outline-variant": "#c4c6cd",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed": "#091c33",
+              "surface-container-high": "#e6e8eb",
+              "surface-container-low": "#f2f4f7",
+              "on-background": "#191c1e",
+              "on-error-container": "#93000a",
+              "surface-dim": "#d8dadd",
+              "on-surface": "#191c1e",
+              "background": "#f7f9fc",
+              "primary-container": "#14263d",
+              "inverse-surface": "#2d3133",
+              "on-tertiary-container": "#c57c18",
+              "secondary": "#006c4f",
+              "primary-fixed": "#d4e3ff",
+              "tertiary": "#1c0d00",
+              "on-secondary": "#ffffff"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.25rem",
+              "lg": "0.5rem",
+              "xl": "0.75rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "space-sm": "8px",
+              "space-lg": "24px",
+              "space-md": "16px",
+              "gutter": "24px",
+              "margin": "32px",
+              "space-xs": "4px",
+              "space-xl": "32px"
+            },
+            "fontFamily": {
+              "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+              "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+              "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+              "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+              "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+              "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+              "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+              "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+              "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+            },
+            "fontSize": {
+              "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+              "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+              "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+              "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+              "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+              "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+              "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+              "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+              "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+            }
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased selection:bg-secondary selection:text-on-secondary">
+<!-- Slim Announcement Strip -->
+<div class="bg-primary-container text-on-primary-container py-2 px-gutter text-center text-label-sm font-label-sm flex items-center justify-between">
+<div class="hidden md:block"></div>
+<div class="flex items-center justify-center gap-2 mx-auto">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">local_shipping</span>
+<span>Free Nationwide Delivery on orders over Rs. 3,000 | Cash on Delivery available</span>
+</div>
+<div class="flex items-center gap-4 text-xs">
+<a class="hover:underline" href="#">Help</a>
+<a class="hover:underline" href="#">Urdu (اردو)</a>
+</div>
+</div>
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-surface dark:bg-surface shadow-sm border-b border-outline-variant">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto py-3">
+<div class="flex items-center justify-between gap-4">
+<!-- Brand Logo -->
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight" href="#">YOUR STORE</a>
+<!-- Search Bar on Right / Center -->
+<div class="flex-1 max-w-xl mx-4 hidden md:flex items-center relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary text-body-md" placeholder="Search for products, brands and categories..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant" data-icon="search">search</span>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center gap-4">
+<a class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="hidden sm:inline">Account</span>
+</a>
+<a class="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-label-md relative" href="#">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+<span class="hidden sm:inline">Wishlist</span>
+<span class="absolute -top-1 -right-2 bg-secondary text-on-secondary rounded-full w-4 h-4 flex items-center justify-center text-[10px] font-bold">2</span>
+</a>
+<a class="flex items-center gap-1 text-primary hover:opacity-80 transition-colors text-label-md relative bg-secondary-container px-3 py-1.5 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="shopping_cart">shopping_cart</span>
+<span class="font-bold">Rs. 0.00</span>
+</a>
+</div>
+</div>
+<!-- Category Navigation Bar -->
+<nav class="hidden md:flex items-center gap-8 mt-3 pt-3 border-t border-outline-variant/40 overflow-x-auto">
+<a class="text-primary font-bold border-b-2 border-primary pb-1 transition-colors" href="#">Electronics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors pb-1" href="#">Fashion</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors pb-1" href="#">Groceries</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors pb-1" href="#">Home & Living</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors pb-1" href="#">Beauty</a>
+</nav>
+</div>
+</header>
+<!-- Mobile Search Bar -->
+<div class="px-gutter py-3 md:hidden bg-surface border-b border-outline-variant">
+<div class="flex items-center relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary text-body-md" placeholder="Search products..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant" data-icon="search">search</span>
+</div>
+</div>
+<main class="max-w-7xl mx-auto px-gutter py-margin flex flex-col gap-12">
+<!-- Polished Hero Banner -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-primary-container text-on-primary-container rounded-xl p-8 lg:p-12 relative overflow-hidden shadow-sm">
+<div class="lg:col-span-7 z-10 flex flex-col items-start gap-6">
+<span class="bg-secondary text-on-secondary px-3 py-1 rounded-full text-label-sm font-label-sm tracking-wide uppercase">New Season Collection</span>
+<h1 class="text-headline-xl font-headline-xl text-white">Discover Quality & Value Delivered to Your Doorstep</h1>
+<p class="text-body-lg text-inverse-primary max-w-xl">Shop the finest assortment of authentic electronics, lifestyle fashion, and daily essentials sourced directly for Pakistani households.</p>
+<div class="flex flex-wrap gap-4 items-center mt-2">
+<a class="bg-secondary hover:bg-[#087456] text-on-secondary font-label-md px-6 py-3 rounded-lg transition-all duration-200 shadow-sm" href="#featured">Shop Now</a>
+<a class="border border-outline-variant text-white hover:bg-white/10 font-label-md px-6 py-3 rounded-lg transition-all duration-200" href="#offers">View Flash Deals</a>
+</div>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="rounded-xl overflow-hidden shadow-lg h-80 lg:h-96 w-full bg-cover bg-center" data-alt="A meticulously arranged premium retail product showcase featuring high-end electronics, elegant fashion items, and curated home decor pieces. The composition is modern and balanced, set against a sophisticated deep navy and soft gray background with subtle emerald green highlights. High-key studio lighting emphasizes the sleek textures and premium quality of each merchandise item, conveying an atmosphere of trust, elegance, and exceptional value for discerning shoppers." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCwP_PbCa4g3227tJwgc1Oi1B-VfFxsp4q0Vj4dkCRZtZfKSYoQVODideSFna4CUgxHi8cYYOU2rV8tefGiVtylOoKvQTeD2RPuIReic_3F7ScYMEU0Aio8xG9-ACEAqZBNXP5ZuV7-NQ1a5ZixGk7SB4DFDmlc5gpub1RxccmthTYW5wQIRxFvvP_ssf9ZrF7Zd3H3oqYLR4sRBjwddDKe0s2iqQ3Ud4QNj79j1Z8G')"></div>
+</div>
+</section>
+<!-- Category Icon/Image Tiles -->
+<section class="flex flex-col gap-6">
+<div class="flex justify-between items-center">
+<h2 class="text-headline-md font-headline-md text-on-surface">Browse Categories</h2>
+<a class="text-secondary font-label-md hover:underline flex items-center gap-1" href="#">See All <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+<!-- Category Card 1 -->
+<a class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-3 hover:shadow-md transition-all duration-200 group" href="#">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+<div class="w-full h-full bg-cover bg-center" data-alt="Close up photograph of modern electronic gadgets including wireless headphones, a sleek smartphone, and a smartwatch neatly placed on a clean neutral surface. Bright, professional retail lighting highlights metallic finishes and modern design, reflecting high quality and advanced technology." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAuzY1vkBADTYOGOtbXyKv9XSk98gfMsYec9G_BP2sEl7TyXMp0GVklrMxExC2ypailM6EQO8AZbU53zBXbGJFALNLE4eek05K_XbvNXPHmuGrmn7F1tzD6STtyOF8TrVcIGHUglDK1eSQSfeLXUsNQtsCJyUAIqd9Mv-6m6tF3CrfAsQKIlzxRR4cHGPeLxK9UTSFtjB6c5DU9HJ9x_R8Jj14IvkSL-4apaNCgYlcu')"></div>
+</div>
+<span class="font-label-md font-bold text-on-surface">Electronics</span>
+</a>
+<!-- Category Card 2 -->
+<a class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-3 hover:shadow-md transition-all duration-200 group" href="#">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+<div class="w-full h-full bg-cover bg-center" data-alt="A stylish arrangement of contemporary fashion apparel including a folded blazer, trendy sunglasses, and a leather handbag on a soft textured backdrop. Elegant natural lighting emphasizes fine fabric weaves and premium craftsmanship, evoking a sophisticated retail mood." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBs5o-9xYBY5ZBJyT3aWXu9oubuSHsvmMcAcw7fBd_pUTxbCovQxw_sF7gEJ0779r0i1ZemWwyPoPSvu9GuUaqF5aibXlBSW04v-JY_6OdExg7Kt9r8Arm17j4QSqbDjpaIPS6xtrpfoYvOKC1Im0A5mdE9hx-2Oi_UWxk8lrxwYs2oRBJPZYplB9ULsTfKrU59qq0xL_opUDwnD4ZndtnESncYeBvfglvl5Clo9MWA')"></div>
+</div>
+<span class="font-label-md font-bold text-on-surface">Fashion</span>
+</a>
+<!-- Category Card 3 -->
+<a class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-3 hover:shadow-md transition-all duration-200 group" href="#">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+<div class="w-full h-full bg-cover bg-center" data-alt="An assortment of fresh daily grocery essentials arranged aesthetically, including artisanal grains, fresh organic produce bottles, and specialty spices in glass jars. Warm morning lighting creates a welcoming, wholesome pantry atmosphere." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDThZRkP63TESDrMQJQRqiH21IgA-h4ZhGKDaA6VZs4fyanNWXoB6ratYtz9WryYxtLzp-y_M1fENgkz0o1ySwwu2GGq-6lUssRSjSyeR35wPBAbPL2eJNzvjnx2fmHYVSdluVJyAvxneKleG0BeZc4o0sJCAZJwLBVceGUOClTgUHUz8D48nG_W9XAiyiNE7Qa0Mpu-XNHOlRJbp6DlFC4EXZ84S3bs81kUv8lFkB8')"></div>
+</div>
+<span class="font-label-md font-bold text-on-surface">Groceries</span>
+</a>
+<!-- Category Card 4 -->
+<a class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-3 hover:shadow-md transition-all duration-200 group" href="#">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+<div class="w-full h-full bg-cover bg-center" data-alt="Cozy home living interior vignette showing minimalist ceramic vases, folded linen throws, and decorative candles on a wooden console table. Soft diffused daylight brings out soothing textures and calm residential styling." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOc6Auuu25Y6Suh5rlucYr2S1_at1uqgLM3sZPo2xvnPDsROOcQD4O9zgFwF0Jhpif3OFYuIuOM-7FiaF8c-6xQzFactUynzcYNi6gEdYWhAe1WwI9rYf6Dl1Q3KCJkmQ2qNBbc1W0l2STzek-Tz6x4q92pXyqxafS2LVgt1iSJqgG7mXUaplGdnfEOQpNtvV6YPrw9KN65vTVbna6YMwH8YLUFrfvOwf84g_-QA_a')"></div>
+</div>
+<span class="font-label-md font-bold text-on-surface">Home & Living</span>
+</a>
+<!-- Category Card 5 -->
+<a class="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-3 hover:shadow-md transition-all duration-200 group" href="#">
+<div class="w-20 h-20 rounded-full bg-surface-container flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform">
+<div class="w-full h-full bg-cover bg-center" data-alt="Luxury beauty and skincare collection featuring minimalist glass serum bottles, botanical extracts, and golden dropper caps on a reflective marble vanity. Clean bright illumination accentuates a pristine, high-end wellness aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBFB3PJ9UiIn1FlhoeGRCuu4scCdPasv4OmBmq_Y_p08UKe1kum3MQPjdhIvQ6IPAdY3bqBwSUAAsW47UL4yo9D5Bh6QPYh9gf1HS_4JjjflarwKjOhbZ_XYBs3IJ6cq_027Ts93Pv3_XXI9DoyjXxNjgngffNNx0EURgFAgEg8QqiI92Mcet3H4VrElXN-Qbc9rWqui7VB4czWd5aA6PzeX-CgmAQuzTGL-nLdZIAc')"></div>
+</div>
+<span class="font-label-md font-bold text-on-surface">Beauty</span>
+</a>
+</div>
+</section>
+<!-- Featured Products Section -->
+<section class="flex flex-col gap-6" id="featured">
+<div class="flex justify-between items-center">
+<div>
+<h2 class="text-headline-md font-headline-md text-on-surface">Featured Products</h2>
+<p class="text-body-sm text-on-surface-variant">Handpicked favorites loved by our customers across Pakistan</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">chevron_left</span></button>
+<button class="p-2 border border-outline-variant rounded-lg hover:bg-surface-container"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Product Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between hover:shadow-lg transition-all duration-200 group">
+<div class="relative h-56 bg-surface-container overflow-hidden">
+<span class="absolute top-3 left-3 bg-error text-on-error px-2.5 py-0.5 rounded text-[11px] font-bold z-10">20% OFF</span>
+<button class="absolute top-3 right-3 bg-surface/80 hover:bg-surface p-1.5 rounded-full text-on-surface transition-colors z-10">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-300" data-alt="Studio product photograph of a modern wireless active noise-cancelling headphone in matte black finish, resting against a clean neutral gradient background with crisp studio lighting highlighting its ergonomic earcups." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDXQVPfdMJI2G9J-Mszv2T9CwOEMVXT26VhLSPrdjXKEGaTZz_kd9_8AOFCx0kAqANSeiDGzNu6SLK9Zfm2BdKlBF1xyg-BGSvSFGnqVWfMK7tnCb8licRZKZp8g7gXNk-WAdJLjR_1FPo_USyUCwywLjb_0CPgEyAOQZa3hQoeK9GTf_yzjQKSPsa7OR-OyNYRx6PAHckEWLsouguD9m5hMPDUrBkEZmTXHs5kn0o0')"></div>
+</div>
+<div class="p-4 flex flex-col gap-2">
+<span class="text-body-sm text-on-surface-variant">Electronics</span>
+<h3 class="font-headline-sm font-headline-sm text-on-surface line-clamp-1">Wireless Pro Active Noise Cancelling Headphones</h3>
+<div class="flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star_half</span>
+<span class="text-on-surface-variant text-xs ml-1">(142)</span>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div>
+<span class="text-headline-sm font-headline-sm text-on-surface">Rs. 8,499</span>
+<span class="text-body-sm text-on-surface-variant line-through ml-2">Rs. 10,999</span>
+</div>
+<button class="bg-secondary hover:bg-[#087456] text-on-secondary p-2 rounded-lg transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between hover:shadow-lg transition-all duration-200 group">
+<div class="relative h-56 bg-surface-container overflow-hidden">
+<span class="absolute top-3 left-3 bg-secondary text-on-secondary px-2.5 py-0.5 rounded text-[11px] font-bold z-10">Best Seller</span>
+<button class="absolute top-3 right-3 bg-surface/80 hover:bg-surface p-1.5 rounded-full text-on-surface transition-colors z-10">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-300" data-alt="High-end editorial fashion shot of an artisanal embroidered lawn kurta for women in vibrant jewel tones, displayed gracefully on a neutral mannequin under soft diffused lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDKRaposyy8nQyF5f5gvexo2ns7htjox4vI_v8j82IuTdRC-u0kxsWqzFTw1xRAh5VOXIP3wVkXWclsDAMKtdz7XRflDrNvXT9c3xTUhefNb6B74-4wveULm2PeF-Q5zC1yTxvAiVX17MnARmkxR4CzrtZL9-tUuvKPohR5XAj59tN21HNwa4dQ-eFp6WlvHbZted3X14SMMGcTWFov_VO7UWENoaguBLL_Fi8HbBNN')"></div>
+</div>
+<div class="p-4 flex flex-col gap-2">
+<span class="text-body-sm text-on-surface-variant">Fashion</span>
+<h3 class="font-headline-sm font-headline-sm text-on-surface line-clamp-1">Luxury Embroidered Lawn Kurta 3-Piece</h3>
+<div class="flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-on-surface-variant text-xs ml-1">(89)</span>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div>
+<span class="text-headline-sm font-headline-sm text-on-surface">Rs. 4,500</span>
+</div>
+<button class="bg-secondary hover:bg-[#087456] text-on-secondary p-2 rounded-lg transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between hover:shadow-lg transition-all duration-200 group">
+<div class="relative h-56 bg-surface-container overflow-hidden">
+<span class="absolute top-3 left-3 bg-tertiary-container text-on-tertiary-container px-2.5 py-0.5 rounded text-[11px] font-bold z-10">Trending</span>
+<button class="absolute top-3 right-3 bg-surface/80 hover:bg-surface p-1.5 rounded-full text-on-surface transition-colors z-10">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-300" data-alt="Studio shot of premium organic honey and dry fruit hamper elegantly packed in a handcrafted wooden gift basket against a warm neutral background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1P3FxQgFxXzwFiEPAe0XpGdbTSV7VdzVrHkZfmyytzTQAGnR3OVqyMdp055QwmmxnONxhLB6ITPNcodh2bMh2Wvi6aeZidHCejfcZK9Aibgf8N49cq861dMIgurPhV_KNHaeLKunm_MJP0A0wOwciNjCAqwIZzfZ6OctbG9od9diO1GGK1NmHcNSlX2fWtKVh64bNTBVevW5HAaFAeysdAeRLMXhCv7mNdrBeLyxt')"></div>
+</div>
+<div class="p-4 flex flex-col gap-2">
+<span class="text-body-sm text-on-surface-variant">Groceries</span>
+<h3 class="font-headline-sm font-headline-sm text-on-surface line-clamp-1">Natural Wildflower Honey & Dry Fruit Gift Box</h3>
+<div class="flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm">star</span>
+<span class="text-on-surface-variant text-xs ml-1">(64)</span>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div>
+<span class="text-headline-sm font-headline-sm text-on-surface">Rs. 2,299</span>
+<span class="text-body-sm text-on-surface-variant line-through ml-2">Rs. 2,899</span>
+</div>
+<button class="bg-secondary hover:bg-[#087456] text-on-secondary p-2 rounded-lg transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between hover:shadow-lg transition-all duration-200 group">
+<div class="relative h-56 bg-surface-container overflow-hidden">
+<span class="absolute top-3 left-3 bg-secondary text-on-secondary px-2.5 py-0.5 rounded text-[11px] font-bold z-10">New</span>
+<button class="absolute top-3 right-3 bg-surface/80 hover:bg-surface p-1.5 rounded-full text-on-surface transition-colors z-10">
+<span class="material-symbols-outlined text-base">favorite</span>
+</button>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-300" data-alt="Minimalist ceramic electric aroma diffuser with warm amber glow on a polished wooden nightstand, styled with clean soft focus interior background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAb8aXrqHc6rI21EzrgoOERhujRSOGe09ABtApvJVVNc6s6cy0ESVkQGGYoRM3s-OR_mCPVNXgC6-JVplj6xtuJgWpLrGx4_6CnPoysDdpYsrpqO_D8JVUvWXJeRKHizoNT6D8gsSRMayqzj58iIBU3M6dox7XnDWWWzSukP69yOl1EQnqZtd53h8Y40JEOsCWVtpLaNTJxaJlTD0_Nmb0ghdK46WItwiOZ-RjNm-vB')"></div>
+</div>
+<div class="p-4 flex flex-col gap-2">
+<span class="text-body-sm text-on-surface-variant">Home & Living</span>
+<h3 class="font-headline-sm font-headline-sm text-on-surface line-clamp-1">Ultrasonic Essential Oil Aroma Diffuser</h3>
+<div class="flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-on-surface-variant text-xs ml-1">(31)</span>
+</div>
+<div class="flex items-center justify-between mt-2">
+<div>
+<span class="text-headline-sm font-headline-sm text-on-surface">Rs. 3,499</span>
+</div>
+<button class="bg-secondary hover:bg-[#087456] text-on-secondary p-2 rounded-lg transition-colors flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Promotional Campaign Strip -->
+<section class="bg-gradient-to-r from-primary-container via-surface-tint to-primary text-white rounded-xl p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-sm">
+<div class="flex flex-col gap-2 text-center md:text-left">
+<span class="text-secondary-fixed text-label-md font-bold uppercase tracking-wider">Limited Time Mega Sale</span>
+<h3 class="text-headline-md font-headline-md">Eid & Summer Festive Bonanza</h3>
+<p class="text-body-md text-inverse-primary max-w-lg">Get up to 40% off across top categories. Enjoy hassle-free returns and verified authentic products.</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="text-center bg-white/10 px-4 py-2 rounded-lg">
+<span class="block text-headline-md font-bold">12</span>
+<span class="text-[10px] uppercase tracking-wider text-inverse-primary">Hours</span>
+</div>
+<div class="text-center bg-white/10 px-4 py-2 rounded-lg">
+<span class="block text-headline-md font-bold">45</span>
+<span class="text-[10px] uppercase tracking-wider text-inverse-primary">Mins</span>
+</div>
+<div class="text-center bg-white/10 px-4 py-2 rounded-lg">
+<span class="block text-headline-md font-bold">30</span>
+<span class="text-[10px] uppercase tracking-wider text-inverse-primary">Secs</span>
+</div>
+</div>
+<a class="bg-secondary hover:bg-[#087456] text-on-secondary font-label-md px-6 py-3 rounded-lg transition-colors whitespace-nowrap shadow-sm" href="#">Explore Deals</a>
+</section>
+<!-- Best Sellers and New Arrivals Sections -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Best Sellers Column -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Best Sellers</h3>
+<a class="text-secondary text-label-sm font-bold hover:underline" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Mini Product 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-xl flex items-center gap-4 hover:shadow-sm transition-shadow">
+<div class="w-16 h-16 rounded-lg bg-surface-container bg-cover bg-center shrink-0" data-alt="Compact portable stainless steel insulated water bottle in minimalist matte finish." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCjFxEp3W549kPE3Bh62fGt8xp1gPs-YoOo1wyzbB-1hVDDWYsIY_Q5YVdgZCS2IeR_YJa4rB16SPZdaGE7R6TZr27g9mF8chngr31Y4g8a5N3JDeHNsGqK_CLa3i6iota8wChN9AsUdTNSXMmJmsSC0cFbLnJlLSzJQESYrOYJmylrhfQVxBWmi0J9GyYKLxmXnRJzqW_KdZ-21H5QA1uxz3hV3_3l8p4l-ruZI7Xy')"></div>
+<div class="flex-1 min-w-0">
+<span class="text-[11px] text-on-surface-variant">Home & Living</span>
+<h4 class="font-label-md font-bold text-on-surface truncate">Insulated Stainless Steel Flask 500ml</h4>
+<span class="text-sm font-bold text-on-surface">Rs. 1,899</span>
+</div>
+<button class="bg-surface-container hover:bg-surface-variant p-2 rounded-lg text-on-surface transition-colors">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+<!-- Mini Product 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-xl flex items-center gap-4 hover:shadow-sm transition-shadow">
+<div class="w-16 h-16 rounded-lg bg-surface-container bg-cover bg-center shrink-0" data-alt="Natural Vitamin C glowing facial serum dropper bottle on clean backdrop." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB41Mbgh2zGmKA0NE2Voc9IKUE0jnvxKfXdGbfhP7vqQbZx4PGWfDecimpsc3jE6UmrdDMg3SrTr1AD_LDn7mKoFBbUpWH5JGSpGmLQ3Si54cTTO4LRAfana5BYx8iyapY49xB4M_tG8qxYefj1Uj8jsZCHy3cCvCFw8HF4eZ7l1QWK2cg5HZm8GehhBAXgzcp-d1dQKTsPuZtJf9DG-Wo_8zYHZZK4-YVzAHDsB5Sa')"></div>
+<div class="flex-1 min-w-0">
+<span class="text-[11px] text-on-surface-variant">Beauty</span>
+<h4 class="font-label-md font-bold text-on-surface truncate">Vitamin C Brightening Facial Serum</h4>
+<span class="text-sm font-bold text-on-surface">Rs. 1,499</span>
+</div>
+<button class="bg-surface-container hover:bg-surface-variant p-2 rounded-lg text-on-surface transition-colors">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+<!-- Mini Product 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-xl flex items-center gap-4 hover:shadow-sm transition-shadow">
+<div class="w-16 h-16 rounded-lg bg-surface-container bg-cover bg-center shrink-0" data-alt="Fast charging power bank 20000mAh with sleek digital display." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDW3ACz04jdkBoTHh643uG5wwwwsTUKM9FVeUCdF3M1QZNRlDbW3C7E_gD0_T7B1XWLHGYmyuUQkGD035mEpwN6xTaEmUp-db7ETScUAuh3bFbkkkZe8RXe-4Kz2XirgRPkyQ-2akZRDssa8Ntz3kOH6fX4ClVz58XRszoF1dgbe6SYg5AmUrDLxySMaFiD96MJ7Xq4_2Cq6-rg9a8jWa_wq1SVbL02x3lHaELjC4lr')"></div>
+<div class="flex-1 min-w-0">
+<span class="text-[11px] text-on-surface-variant">Electronics</span>
+<h4 class="font-label-md font-bold text-on-surface truncate">Ultra-Slim 20000mAh Power Bank</h4>
+<span class="text-sm font-bold text-on-surface">Rs. 3,999</span>
+</div>
+<button class="bg-surface-container hover:bg-surface-variant p-2 rounded-lg text-on-surface transition-colors">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+<!-- New Arrivals Column -->
+<div class="flex flex-col gap-4">
+<div class="flex justify-between items-center">
+<h3 class="text-headline-sm font-headline-sm text-on-surface">New Arrivals</h3>
+<a class="text-secondary text-label-sm font-bold hover:underline" href="#">View All</a>
+</div>
+<div class="flex flex-col gap-3">
+<!-- Mini Product 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-xl flex items-center gap-4 hover:shadow-sm transition-shadow">
+<div class="w-16 h-16 rounded-lg bg-surface-container bg-cover bg-center shrink-0" data-alt="Men's casual leather loafers in rich tan brown color." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBpzjGBWEYyHfCL0LdxyeUxBmgUGXPa8FiuN0FN40gek4vsMsYJUMwlEupYuNhBa2tAiv316KkKRtCPPlLneyuopTBi4Ivou6Mak1e93FXB_GkYzs6qGaYH3VNDlG7lUMR8GONP2-bW3Sbqj57VdYcJGfghLpnNjWApHpKVjmYyLy7xr-4hxsCQ9SPrInMaeshpJKTWcIwLdRtvYeDcYIPw-b86ydKKPLrU058UA-Lx')"></div>
+<div class="flex-1 min-w-0">
+<span class="text-[11px] text-on-surface-variant">Fashion</span>
+<h4 class="font-label-md font-bold text-on-surface truncate">Men's Handcrafted Leather Casual Loafers</h4>
+<span class="text-sm font-bold text-on-surface">Rs. 5,499</span>
+</div>
+<button class="bg-surface-container hover:bg-surface-variant p-2 rounded-lg text-on-surface transition-colors">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+<!-- Mini Product 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-xl flex items-center gap-4 hover:shadow-sm transition-shadow">
+<div class="w-16 h-16 rounded-lg bg-surface-container bg-cover bg-center shrink-0" data-alt="Handwoven bohemian decorative throw pillow cover with geometric patterns." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAbY3D0W6FQkhpE_pJ8v6xrixY3F170andNGsZhV104oZpt86XAufrdvoTK47SajsTKTN0Z4Yzz7EGNDBcNQTt-uLtNq6r-n1G7Juwzy3Dj4t0QH_aeKgGlh3rlO-FD0vQakrJOi1ANHSBd6SWfj1L9ZxZSqD3SVUXEPCq4S0XBcApJs2FHc6ZLK-6m3gJTfjSwY_YPcBmWO7rTA1LZrOw6Ek8l5yuoPJ2R4N4ZlF43')"></div>
+<div class="flex-1 min-w-0">
+<span class="text-[11px] text-on-surface-variant">Home & Living</span>
+<h4 class="font-label-md font-bold text-on-surface truncate">Bohemian Geometric Throw Cushion Cover</h4>
+<span class="text-sm font-bold text-on-surface">Rs. 899</span>
+</div>
+<button class="bg-surface-container hover:bg-surface-variant p-2 rounded-lg text-on-surface transition-colors">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+<!-- Mini Product 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant p-3 rounded-xl flex items-center gap-4 hover:shadow-sm transition-shadow">
+<div class="w-16 h-16 rounded-lg bg-surface-container bg-cover bg-center shrink-0" data-alt="Bluetooth smart fitness tracker watch with silicone strap." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAMA7d27Z1R-Q03fwgF5lyxyvDlOBIn3vOYenGObdhO17jnLo3a4LDF7_qQ_Y8Wd3G0TdmQZnRZ6y1i6FcLl7R9sEnethCbS7mRM6dvcwmzGio7HVnjEJdfHg0gv95def4ziNTOQFS5ijDkgSNJU9Ro_A2h1tVaUpzfT9uphs81xWUKL4B_1E_iMKSw3OU-BfE0jQ3hq_Q7qJ_LocTugIj7kbIhabrhpmFBwXsdVQ-W')"></div>
+<div class="flex-1 min-w-0">
+<span class="text-[11px] text-on-surface-variant">Electronics</span>
+<h4 class="font-label-md font-bold text-on-surface truncate">Fitness Smart Band with Heart Rate Monitor</h4>
+<span class="text-sm font-bold text-on-surface">Rs. 2,999</span>
+</div>
+<button class="bg-surface-container hover:bg-surface-variant p-2 rounded-lg text-on-surface transition-colors">
+<span class="material-symbols-outlined text-sm">add_shopping_cart</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Trust & Service Highlights -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex items-start gap-4">
+<div class="bg-secondary-container text-on-secondary-container p-3 rounded-lg">
+<span class="material-symbols-outlined text-2xl">local_shipping</span>
+</div>
+<div>
+<h4 class="font-headline-sm font-headline-sm text-on-surface mb-1">Cash on Delivery</h4>
+<p class="text-body-sm text-on-surface-variant">Pay safely with cash upon receiving your order anywhere across Pakistan.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex items-start gap-4">
+<div class="bg-secondary-container text-on-secondary-container p-3 rounded-lg">
+<span class="material-symbols-outlined text-2xl">verified</span>
+</div>
+<div>
+<h4 class="font-headline-sm font-headline-sm text-on-surface mb-1">100% Genuine Products</h4>
+<p class="text-body-sm text-on-surface-variant">Direct sourcing from authorized manufacturers and verified local brands.</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl flex items-start gap-4">
+<div class="bg-secondary-container text-on-secondary-container p-3 rounded-lg">
+<span class="material-symbols-outlined text-2xl">support_agent</span>
+</div>
+<div>
+<h4 class="font-headline-sm font-headline-sm text-on-surface mb-1">Dedicated Support</h4>
+<p class="text-body-sm text-on-surface-variant">Friendly customer support team available via WhatsApp and helpline.</p>
+</div>
+</div>
+</section>
+<!-- Customer Review Preview & Secure Newsletter Sign-Up -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+<!-- Customer Review Preview -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 flex flex-col justify-between">
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-body-lg text-on-surface italic">"Extremely satisfied with the delivery speed to Lahore and the product quality matches the description precisely. Cash on delivery made the transaction completely stress-free!"</p>
+</div>
+<div class="flex items-center gap-3 mt-6 pt-4 border-t border-outline-variant">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold">AS</div>
+<div>
+<h5 class="font-label-md font-bold text-on-surface">Ahmed Siddiqui</h5>
+<span class="text-body-sm text-on-surface-variant">Verified Buyer, Lahore</span>
+</div>
+</div>
+</div>
+<!-- Secure Newsletter Sign-Up with Consent -->
+<div class="bg-primary-container text-on-primary-container rounded-xl p-8 flex flex-col justify-between shadow-sm">
+<div class="flex flex-col gap-2">
+<h3 class="text-headline-md font-headline-md text-white">Join Our Newsletter</h3>
+<p class="text-body-sm text-inverse-primary">Subscribe to get exclusive voucher codes, flash sale alerts, and new arrival updates directly in your inbox.</p>
+</div>
+<form class="flex flex-col gap-4 mt-6">
+<div class="flex gap-2">
+<input class="flex-1 bg-surface border border-outline-variant rounded-lg px-4 py-2.5 text-on-surface placeholder:text-on-surface-variant text-body-md focus:outline-none" placeholder="Enter your email address" type="email"/>
+<button class="bg-secondary hover:bg-[#087456] text-on-secondary px-6 py-2.5 rounded-lg font-label-md transition-colors whitespace-nowrap" type="submit">Subscribe</button>
+</div>
+<label class="flex items-center gap-2 text-xs text-inverse-primary cursor-pointer">
+<input class="rounded border-outline text-secondary focus:ring-secondary w-4 h-4" required="" type="checkbox"/>
+<span>I agree to receive promotional emails and accept the Privacy Policy.</span>
+</label>
+</form>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant mt-16">
+<div class="flex flex-col justify-between w-full px-gutter py-margin max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+<div class="lg:col-span-2 flex flex-col gap-4">
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary" href="#">YOUR STORE</a>
+<p class="text-body-sm text-on-surface-variant max-w-sm">Pakistan's premier multi-category e-commerce destination bringing quality, reliability, and exceptional value straight to your doorstep with Cash on Delivery nationwide.</p>
+<div class="flex gap-3 text-on-surface-variant">
+<a class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-sm">share</span></a>
+<a class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-sm">chat</span></a>
+<a class="w-9 h-9 rounded-full bg-surface-container flex items-center justify-center hover:text-primary transition-colors" href="#"><span class="material-symbols-outlined text-sm">public</span></a>
+</div>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-headline-sm font-headline-sm text-on-surface">About Us</h4>
+<ul class="flex flex-col gap-2 text-label-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Our Story</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Store Locator</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Press & Media</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-headline-sm font-headline-sm text-on-surface">Help & Support</h4>
+<ul class="flex flex-col gap-2 text-label-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Contact Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">FAQ</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Shipping & Delivery</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Returns & Exchanges</a></li>
+</ul>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-headline-sm font-headline-sm text-on-surface">Policies</h4>
+<ul class="flex flex-col gap-2 text-label-sm text-on-surface-variant">
+<li><a class="hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Refund Policy</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">COD Security</a></li>
+</ul>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-outline-variant/60 text-label-sm text-on-surface-variant">
+<p>© 2023 YOUR STORE. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<span>Secure Payments</span>
+<span>Easy Returns</span>
+<span>24/7 Support</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Account Dashboard - YOUR STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#091c33",
+            "on-surface-variant": "#44474d",
+            "inverse-primary": "#b6c8e5",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-secondary-container": "#007153",
+            "secondary-fixed": "#8bf7cc",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#391f00",
+            "surface-container-low": "#f2f4f7",
+            "outline": "#74777e",
+            "tertiary-fixed": "#ffdcbb",
+            "secondary-fixed-dim": "#6edab1",
+            "on-error": "#ffffff",
+            "secondary-container": "#88f4c9",
+            "inverse-surface": "#2d3133",
+            "on-primary": "#ffffff",
+            "tertiary": "#1c0d00",
+            "surface-bright": "#f7f9fc",
+            "primary-fixed": "#d4e3ff",
+            "on-secondary-fixed-variant": "#00513b",
+            "on-tertiary": "#ffffff",
+            "background": "#f7f9fc",
+            "surface-container-high": "#e6e8eb",
+            "on-background": "#191c1e",
+            "inverse-on-surface": "#eff1f4",
+            "on-secondary-fixed": "#002116",
+            "error": "#ba1a1a",
+            "secondary": "#006c4f",
+            "surface": "#f7f9fc",
+            "on-tertiary-container": "#c57c18",
+            "on-tertiary-fixed-variant": "#673d00",
+            "on-primary-fixed-variant": "#374860",
+            "on-surface": "#191c1e",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#7c8da9",
+            "tertiary-fixed-dim": "#ffb869",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#2b1700",
+            "primary": "#001126",
+            "surface-tint": "#4e5f79",
+            "primary-container": "#14263d",
+            "surface-container": "#eceef1",
+            "surface-dim": "#d8dadd",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#e0e3e6",
+            "surface-container-highest": "#e0e3e6",
+            "outline-variant": "#c4c6cd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "space-md": "16px",
+            "space-sm": "8px",
+            "space-xs": "4px",
+            "space-xl": "32px",
+            "gutter": "24px",
+            "margin": "32px"
+          },
+          "fontFamily": {
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md h-full flex flex-col justify-between selection:bg-secondary selection:text-on-secondary">
+<!-- TopAppBar Component -->
+<header class="bg-surface dark:bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto py-3">
+<div class="flex items-center justify-between">
+<!-- Brand Logo -->
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight" href="#">YOUR STORE</a>
+<!-- Search bar on right -->
+<div class="hidden md:flex items-center flex-1 max-w-md mx-8">
+<div class="relative w-full">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">search</span>
+</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:ring-2 focus:ring-secondary text-body-md transition-all" placeholder="Search products, orders, or categories..." type="text"/>
+</div>
+</div>
+<!-- Trailing actions -->
+<div class="flex items-center space-x-space-md">
+<a class="flex items-center space-x-1 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">favorite</span>
+<span class="text-label-sm hidden sm:inline">Wishlist</span>
+<span class="bg-secondary text-on-secondary text-xs px-1.5 py-0.5 rounded-full font-bold">4</span>
+</a>
+<a class="flex items-center space-x-1 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">shopping_cart</span>
+<span class="text-label-sm hidden sm:inline">Cart</span>
+</a>
+<div class="flex items-center space-x-2 pl-2 border-l border-outline-variant">
+<img class="w-8 h-8 rounded-full object-cover ring-2 ring-secondary" data-alt="A professional studio portrait of a corporate customer avatar with a warm smile, wearing smart casual attire against a clean, softly lit neutral gray background. The lighting is bright and professional, evoking a trustworthy and modern business aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn4508kdtT2ml6JNZzlzXkAQRN9csFIyj3xJUGgMpeE9jg2JfMq_vLRQDxS4PSqgABgCgJgZVGzCVU3uuRqxO38uHiaFaVojNjiQHxfvSOHBkvb87B5aXjQQ2gQyjlIodEIHlgo2GiSI5MA9lefTUM6EgH4vIKOTMbOMKoJkLieDo42Vnc5KR0JmNbzAFr3b6NsJnJnfYrIfzLXUOMNI4htWIVjzG8paj5hKDHFQk_"/>
+<span class="text-label-md font-bold text-primary hidden lg:inline">Alex Morgan</span>
+</div>
+</div>
+</div>
+<!-- Navigation links (Desktop) -->
+<nav class="hidden md:flex items-center space-x-space-lg mt-3 pt-2 border-t border-outline-variant/50">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Electronics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Fashion</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Groceries</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Home &amp; Living</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md" href="#">Beauty</a>
+</nav>
+</div>
+</header>
+<!-- Main Dashboard Content Canvas -->
+<main class="flex-grow w-full max-w-7xl mx-auto px-gutter py-margin">
+<!-- Welcome Banner Section -->
+<div class="mb-space-xl bg-primary-container text-on-primary rounded-xl p-space-xl relative overflow-hidden shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center">
+<div class="absolute right-0 top-0 w-1/3 h-full opacity-10 bg-cover bg-center pointer-events-none" data-alt="An abstract modern corporate background texture featuring overlapping minimalist geometric vectors in deep navy and emerald tones. High-tech subtle grid lines intersect softly, creating an organized and trustworthy atmosphere under bright studio lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD9H_DJMETnCV4JmxRyTiT58v3MoB3ZEfrVpw_hn2gu-xRZoxLO-1_iSXhXEcaI06E2uehMtmAyusJemb9uxnZzxoi9JRqMpa46k1SFz5c6z8k_iY8tlvg_2F3cElG4nzCJsbeMimA-FR9xDaSnXW5lwcp-A2siY1yFKMxpLaFt04mcVP02YE8y8wxEWIV1gLl6Phv_um9LCYswBCDXCdSu6HHtVxv_Apa-LPmgueic')"></div>
+<div class="z-10 mb-4 md:mb-0">
+<div class="text-secondary-fixed font-label-md uppercase tracking-wider mb-1">Customer Account Dashboard</div>
+<h1 class="text-headline-lg font-headline-lg text-white">Welcome back, Alex Morgan</h1>
+<p class="text-primary-fixed-dim mt-1 text-body-lg">Manage your orders, saved addresses, and active WhatsApp tracking confirmations from your centralized portal.</p>
+</div>
+<div class="z-10 flex items-center space-x-space-md">
+<a class="bg-secondary text-on-secondary px-space-md py-2.5 rounded-lg font-label-md hover:bg-secondary/90 transition-colors flex items-center space-x-2 shadow-sm" href="#support">
+<span class="material-symbols-outlined text-lg">support_agent</span>
+<span>Live Support</span>
+</a>
+</div>
+</div>
+<!-- Layout Grid: Sidebar Navigation & Content Area -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Account Navigation Sidebar (3 Cols) -->
+<aside class="lg:col-span-3 space-y-space-sm">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm">
+<div class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider px-3 mb-2">Manage Account</div>
+<nav class="space-y-1">
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg bg-primary text-on-primary font-bold text-body-md transition-all" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">shopping_bag</span>
+<span>My Orders</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">location_on</span>
+<span>Saved Addresses</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">favorite</span>
+<span>Wishlist</span>
+<span class="ml-auto bg-surface-container-high text-on-surface text-xs px-2 py-0.5 rounded-full">4</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">payments</span>
+<span>Payment Methods</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">notifications</span>
+<span>Notifications</span>
+</a>
+<a class="flex items-center space-x-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-primary transition-all" href="#">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span>Account Settings</span>
+</a>
+</nav>
+</div>
+<!-- WhatsApp Quick Connect Widget -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm">
+<div class="flex items-center space-x-2 text-secondary mb-2">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+<h3 class="font-headline-sm text-on-surface">WhatsApp Support</h3>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-3">Get instant updates regarding your pending orders right on WhatsApp.</p>
+<a class="w-full flex items-center justify-center space-x-2 bg-[#25D366] text-white py-2 rounded-lg text-label-md font-bold hover:opacity-90 transition-opacity shadow-sm" href="https://whatsapp.com" target="_blank">
+<span class="material-symbols-outlined text-lg">forum</span>
+<span>Connect WhatsApp</span>
+</a>
+</div>
+</aside>
+<!-- Main Dashboard Canvas Columns (9 Cols) -->
+<div class="lg:col-span-9 space-y-space-lg">
+<!-- Profile Summary & Quick Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Card: Total Orders -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm flex items-center space-x-space-md">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">orders</span>
+</div>
+<div>
+<div class="text-body-sm text-on-surface-variant">Total Orders</div>
+<div class="text-headline-md font-headline-md text-on-surface">18 Placed</div>
+</div>
+</div>
+<!-- Card: Wishlist Count -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm flex items-center space-x-space-md">
+<div class="w-12 h-12 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">favorite</span>
+</div>
+<div>
+<div class="text-body-sm text-on-surface-variant">Saved Wishlist</div>
+<div class="text-headline-md font-headline-md text-on-surface">4 Items</div>
+</div>
+</div>
+<!-- Card: Saved Addresses -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm flex items-center space-x-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">home</span>
+</div>
+<div>
+<div class="text-body-sm text-on-surface-variant">Saved Addresses</div>
+<div class="text-headline-md font-headline-md text-on-surface">3 Locations</div>
+</div>
+</div>
+</div>
+<!-- Recent Orders Section with Status Chips -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Recent Orders</h2>
+<a class="text-secondary font-label-md hover:underline" href="#">View All Orders</a>
+</div>
+<div class="space-y-space-md">
+<!-- Order Item 1: Pending WhatsApp Confirmation -->
+<div class="border border-outline-variant rounded-xl p-space-md bg-surface-container-low/50 flex flex-col md:flex-row justify-between items-start md:items-center space-y-4 md:space-y-0">
+<div class="flex items-start space-x-space-md">
+<img class="w-16 h-16 rounded-lg object-cover border border-outline-variant" data-alt="A high-end editorial product shot of a minimalist wireless noise-canceling headphone in matte slate gray resting on a sleek dark oak surface. Soft, professional directional lighting accentuates the premium build quality and modern texture." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjucW6tRaau677e77gF-IwIqKHkqRuV2m6oSfLmCtD6EAOrLDuKSNB82HzF-mjr-w-cyLm5XuN0oqHm6GKcycDOdTrhRH-uBoYEzd2ti_5DrFetvTOpyK3WY4q8sLF1i4s38JwbQgdPsofkiMWCplosK9ycVu_rQAO7MYs1xWAznZjjg3qjzQuacTaD6Zan79YKWOy4nKPvL8-7AmSiQYPPFYC9uU7zzpXePIY4efe"/>
+<div>
+<div class="flex items-center space-x-2">
+<span class="font-headline-sm text-on-surface">Order #YS-94821</span>
+<span class="bg-amber-100 text-amber-800 text-xs font-bold px-2.5 py-0.5 rounded-full flex items-center space-x-1">
+<span class="material-symbols-outlined text-xs">pending</span>
+<span>Pending WhatsApp Confirmation</span>
+</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Pro Wireless Noise-Canceling Headphones + 1 other item</p>
+<p class="text-body-sm font-bold text-primary mt-1">Total: $299.00 • Placed on Oct 24, 2023</p>
+</div>
+</div>
+<div class="flex items-center space-x-2 w-full md:w-auto justify-end">
+<a class="bg-[#25D366] text-white text-label-sm font-bold px-3 py-2 rounded-lg hover:opacity-90 transition-opacity flex items-center space-x-1" href="https://whatsapp.com" target="_blank">
+<span class="material-symbols-outlined text-sm">chat</span>
+<span>Confirm on WhatsApp</span>
+</a>
+<button class="border border-outline-variant bg-surface text-on-surface text-label-sm font-bold px-3 py-2 rounded-lg hover:bg-surface-container transition-colors">
+                  Details
+                </button>
+</div>
+</div>
+<!-- Order Item 2: Delivered -->
+<div class="border border-outline-variant rounded-xl p-space-md bg-surface-container-low/50 flex flex-col md:flex-row justify-between items-start md:items-center space-y-4 md:space-y-0">
+<div class="flex items-start space-x-space-md">
+<img class="w-16 h-16 rounded-lg object-cover border border-outline-variant" data-alt="A curated flat lay photograph of organic facial serums in amber glass bottles surrounded by fresh green botanical leaves on a pristine white marble countertop, bathed in bright, soft natural daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFwic-C3eJpWKB5QV0d0nERmaddX-bn37nFvW61df0a9Wz9gnlkvr3s0Oivw0qtFqbpEtrxfK1xmnS2ZHSii52X0TIIyr34m7W1mYxD2iOEsnoQRBM3V1jTIt8F8N0xp_PIncRhKEA3KCPDP0ppiaxZrrqm35uOco_I4R3sVUHIX6PDc9dVyHFdfnEZ7rhp0Sb5QyWUnmXDUWWOW-pM8RoKPp7uDuVVOoF6hNf2nN3"/>
+<div>
+<div class="flex items-center space-x-2">
+<span class="font-headline-sm text-on-surface">Order #YS-93210</span>
+<span class="bg-secondary-container text-on-secondary-container text-xs font-bold px-2.5 py-0.5 rounded-full flex items-center space-x-1">
+<span class="material-symbols-outlined text-xs">check_circle</span>
+<span>Delivered</span>
+</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Organic Botanical Skincare Bundle</p>
+<p class="text-body-sm font-bold text-primary mt-1">Total: $84.50 • Delivered on Oct 18, 2023</p>
+</div>
+</div>
+<div class="flex items-center space-x-2 w-full md:w-auto justify-end">
+<button class="bg-primary text-on-primary text-label-sm font-bold px-3 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+                  Reorder
+                </button>
+<button class="border border-outline-variant bg-surface text-on-surface text-label-sm font-bold px-3 py-2 rounded-lg hover:bg-surface-container transition-colors">
+                  Invoice
+                </button>
+</div>
+</div>
+<!-- Order Item 3: Shipped -->
+<div class="border border-outline-variant rounded-xl p-space-md bg-surface-container-low/50 flex flex-col md:flex-row justify-between items-start md:items-center space-y-4 md:space-y-0">
+<div class="flex items-start space-x-space-md">
+<img class="w-16 h-16 rounded-lg object-cover border border-outline-variant" data-alt="An aesthetic product studio shot of a mechanical ergonomic keyboard with subtle warm LED backlighting, set against a dark textured desk surface with professional soft diffused lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVSFM4SPNoIBACbZ4j_0TKd8L_HvTL9yp3zc2mZKGTWNfTbMagtVRYWLYxScA73MScSsRHycl2Ynxjf77-VZDh4jPSzGqj84PRcbp2N3faSM7cJH2keoPimYWtUiMirQBMxLm3hblcFZ-vHiXOEPlOII6wMz2bh6Tj5YJltlOJSUNp3c_65w3C5qxY4Tb0CiByxuIL0vwRDJbXbebXPGc1Fwg7BLCN19aLwDa4XZ1e"/>
+<div>
+<div class="flex items-center space-x-2">
+<span class="font-headline-sm text-on-surface">Order #YS-92843</span>
+<span class="bg-primary-fixed text-on-primary-fixed text-xs font-bold px-2.5 py-0.5 rounded-full flex items-center space-x-1">
+<span class="material-symbols-outlined text-xs">local_shipping</span>
+<span>Shipped</span>
+</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Ergonomic Mechanical Keyboard</p>
+<p class="text-body-sm font-bold text-primary mt-1">Total: $145.00 • Shipped on Oct 22, 2023</p>
+</div>
+</div>
+<div class="flex items-center space-x-2 w-full md:w-auto justify-end">
+<button class="border border-outline-variant bg-surface text-on-surface text-label-sm font-bold px-3 py-2 rounded-lg hover:bg-surface-container transition-colors">
+                  Track Package
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Saved Addresses & Quick Wishlist Preview Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Saved Addresses Section -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<h3 class="font-headline-sm text-on-surface">Saved Addresses</h3>
+<a class="text-secondary font-label-md hover:underline" href="#">Manage</a>
+</div>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low border border-outline-variant rounded-lg">
+<div class="flex items-center justify-between mb-1">
+<span class="font-bold text-on-surface text-body-md">Home (Default)</span>
+<span class="bg-secondary/10 text-secondary text-xs px-2 py-0.5 rounded font-bold">Primary</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">742 Evergreen Terrace, Suite 4B, Springfield, OR 97477</p>
+</div>
+<div class="p-3 bg-surface-container-low border border-outline-variant rounded-lg">
+<div class="flex items-center justify-between mb-1">
+<span class="font-bold text-on-surface text-body-md">Office HQ</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">100 Corporate Parkway, Floor 12, Seattle, WA 98101</p>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full border border-outline-variant bg-surface text-on-surface py-2 rounded-lg text-label-md font-bold hover:bg-surface-container transition-colors">
+              + Add New Address
+            </button>
+</div>
+<!-- Wishlist Quick Preview -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-space-md">
+<h3 class="font-headline-sm text-on-surface">Wishlist Preview</h3>
+<a class="text-secondary font-label-md hover:underline" href="#">View All (4)</a>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-2 flex flex-col items-center">
+<img class="w-full h-24 object-cover rounded mb-2" data-alt="A minimalist architectural ceramic lamp with a matte black finish casting a soft warm glow against a muted gray wall in a modern Scandinavian living room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTAlcDp4r9cFaNJJe9MMwcMWZ-eXsoa5H1CluN5SIHBReAFiPjM9a_u-U5MipNHYGb06PI9a_JfDL-UVhntLq8mpSz-cjG2HQNBOLz3M3O4KVOa21PIORt8loeUfOTk42mmsfHdo1OWy6wInkaURhNJTI49WfM-RxjZfyyEFCdr-prHPYGlZ0HZovS5IU-lSXFFHhkdTw0WX1sy_XIcvROwTp3OBhOOsZ12J4CdVph"/>
+<span class="text-body-sm font-bold text-on-surface truncate w-full text-center">Minimalist Desk Lamp</span>
+<span class="text-body-sm text-secondary font-semibold">$65.00</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant rounded-lg p-2 flex flex-col items-center">
+<img class="w-full h-24 object-cover rounded mb-2" data-alt="A sleek stainless steel insulated water bottle with a pristine matte emerald green finish standing upright on a clean granite counter with soft ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_XGwPHwi-71iQx7aFukb_7evTd8EY-hk-s5x_yHTCSfTO60_x6aN_9KpHkUsmFaxPTUJX4YbpLYb6JBf5LOsgP5TXuo11OqUU8oN34KfZ0pHKW2oYt1MBX8tJ-ILOfoDyF5KpXg3ex6yZoqYFmbe7wc29HTSoPg9t2jefuVIxAp_sU6updRGjzlubNKAqBWPXVSpAbU8QEmtfTtT-rwzOwAN2N9UhtvuRxSRkvNww"/>
+<span class="text-body-sm font-bold text-on-surface truncate w-full text-center">Insulated Steel Bottle</span>
+<span class="text-body-sm text-secondary font-semibold">$34.00</span>
+</div>
+</div>
+</div>
+<button class="mt-space-md w-full bg-primary text-on-primary py-2 rounded-lg text-label-md font-bold hover:bg-primary/90 transition-colors">
+              Move All to Cart
+            </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant mt-margin">
+<div class="flex flex-col justify-between w-full px-gutter py-margin max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row items-center justify-between mb-space-lg">
+<div class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary mb-4 md:mb-0">YOUR STORE</div>
+<div class="flex flex-wrap justify-center gap-space-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm" href="#">Contact Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm" href="#">FAQ</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-sm" href="#">Store Locator</a>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center justify-between pt-space-md border-t border-outline-variant/50 text-on-surface-variant text-label-sm">
+<p>© 2023 YOUR STORE. All rights reserved.</p>
+<p class="mt-2 md:mt-0">Secure Multi-Category Retail Enterprise Experience</p>
+</div>
+</div>
+</footer>
+</body></html>

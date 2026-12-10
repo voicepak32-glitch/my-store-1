@@ -1,0 +1,518 @@
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Notifications - YOUR STORE Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "outline": "#74777e",
+            "tertiary-container": "#391f00",
+            "surface-container": "#eceef1",
+            "on-secondary-fixed": "#002116",
+            "secondary-container": "#88f4c9",
+            "tertiary-fixed-dim": "#ffb869",
+            "surface-container-highest": "#e0e3e6",
+            "surface-bright": "#f7f9fc",
+            "surface-variant": "#e0e3e6",
+            "tertiary-fixed": "#ffdcbb",
+            "surface-container-low": "#f2f4f7",
+            "on-error": "#ffffff",
+            "tertiary": "#1c0d00",
+            "on-secondary": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "primary": "#001126",
+            "secondary": "#006c4f",
+            "on-tertiary-fixed": "#2b1700",
+            "primary-fixed": "#d4e3ff",
+            "surface-container-high": "#e6e8eb",
+            "secondary-fixed-dim": "#6edab1",
+            "inverse-primary": "#b6c8e5",
+            "on-secondary-container": "#007153",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#c57c18",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-error-container": "#93000a",
+            "background": "#f7f9fc",
+            "on-background": "#191c1e",
+            "error": "#ba1a1a",
+            "outline-variant": "#c4c6cd",
+            "secondary-fixed": "#8bf7cc",
+            "on-secondary-fixed-variant": "#00513b",
+            "surface-dim": "#d8dadd",
+            "primary-container": "#14263d",
+            "on-primary": "#ffffff",
+            "on-tertiary-fixed-variant": "#673d00",
+            "inverse-surface": "#2d3133",
+            "on-primary-fixed": "#091c33",
+            "surface": "#f7f9fc",
+            "on-surface": "#191c1e",
+            "on-primary-container": "#7c8da9",
+            "surface-tint": "#4e5f79",
+            "error-container": "#ffdad6",
+            "on-surface-variant": "#44474d",
+            "inverse-on-surface": "#eff1f4",
+            "on-primary-fixed-variant": "#374860"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "space-xs": "4px",
+            "space-xl": "32px",
+            "space-sm": "8px",
+            "margin": "32px",
+            "gutter": "24px",
+            "space-md": "16px"
+          },
+          "fontFamily": {
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col">
+<!-- TOP APP BAR -->
+<header class="bg-surface dark:bg-surface shadow-sm w-full sticky top-0 z-40">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto h-16 flex-row items-center">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">YOUR STORE</span>
+<span class="hidden md:inline-block text-xs bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full font-label-sm">Admin Workspace</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg pl-9 pr-4 py-1.5 text-body-md text-on-surface focus:outline-none focus:border-primary w-64 transition-all" placeholder="Search orders, stock, system..." type="text"/>
+</div>
+<button class="relative p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-3 pl-2 border-l border-outline-variant">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Professional corporate headshot of a male admin user with short dark hair, wearing a navy blue button-down shirt, smiling warmly against a bright neutral office background with soft lighting, reflecting a trustworthy institutional enterprise aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzZ37AqvX-ZKZpq424mE15JI6Y9yTf5nFwRNidC1Fs74I--utR2TiK0V9_GNiaUvdALuPFnj74uer-8ZKoA5L_9loTuxN_5fHR8i-inOTFUtIdELDssH-GiIs9eCBp1P-vSGFzPCXCisqPiUkIbH2s1PaMNG3nR-JvvJc_M3-PvCCwKtoxrhQNj92IX1ch6UccjBpYdDm4KSXwk89qy218eeewni2OBEAFGdGob_jn"/>
+<span class="hidden md:block text-label-md font-label-md text-on-surface">Alex Morgan</span>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 max-w-7xl w-full mx-auto">
+<!-- PERSISTENT SIDEBAR NAVIGATION -->
+<aside class="w-64 bg-surface-container-low dark:bg-surface-container-low hidden md:flex flex-col justify-between p-space-lg border-r border-outline-variant shrink-0">
+<nav class="flex flex-col gap-1">
+<div class="text-xs font-label-sm text-outline uppercase tracking-wider mb-2 px-3">Management</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-body-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-body-md">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-body-md">Customers</span>
+</a>
+<div class="text-xs font-label-sm text-outline uppercase tracking-wider mt-6 mb-2 px-3">System</div>
+<!-- Active Nav Item -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container text-on-primary-container font-bold shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="text-body-md">Notifications</span>
+<span class="ml-auto bg-error text-on-error text-xs px-1.5 py-0.5 rounded-full font-label-sm">4</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-body-md">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-body-md">Settings</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-outline-variant">
+<div class="bg-surface-container p-3 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">shield</span>
+<div>
+<div class="text-xs font-bold text-on-surface">Secure Session</div>
+<div class="text-[10px] text-outline">Encrypted TLS 1.3</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- MAIN CONTENT CANVAS -->
+<main class="flex-1 p-space-xl overflow-y-auto">
+<!-- PAGE HEADER & ACTIONS -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-space-lg">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Admin Notifications</h1>
+<p class="text-body-md text-on-surface-variant mt-1">Real-time operational alerts, system health warnings, and customer activity logs.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded-lg font-label-md transition-colors flex items-center gap-2" onclick="markAllAsRead()">
+<span class="material-symbols-outlined text-sm">done_all</span>
+<span>Mark all as read</span>
+</button>
+<button class="px-4 py-2 bg-secondary text-on-secondary hover:bg-opacity-90 rounded-lg font-label-md transition-colors flex items-center gap-2 shadow-sm" onclick="togglePreferences()">
+<span class="material-symbols-outlined text-sm">tune</span>
+<span>Preferences</span>
+</button>
+</div>
+</div>
+<!-- FILTER CONTROLS -->
+<div class="flex flex-wrap items-center gap-2 mb-space-lg pb-4 border-b border-outline-variant">
+<button class="filter-btn px-4 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-sm transition-all" data-filter="all" onclick="filterNotifications('all')">All (12)</button>
+<button class="filter-btn px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest font-label-md text-sm transition-all" data-filter="unread" onclick="filterNotifications('unread')">Unread (4)</button>
+<button class="filter-btn px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest font-label-md text-sm transition-all" data-filter="orders" onclick="filterNotifications('orders')">Orders (5)</button>
+<button class="filter-btn px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest font-label-md text-sm transition-all" data-filter="stock" onclick="filterNotifications('stock')">Stock (3)</button>
+<button class="filter-btn px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest font-label-md text-sm transition-all" data-filter="system" onclick="filterNotifications('system')">System (4)</button>
+</div>
+<!-- NOTIFICATION PREFERENCES PANEL (HIDDEN BY DEFAULT) -->
+<div class="hidden mb-space-xl bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg shadow-sm transition-all" id="preferences-panel">
+<div class="flex items-center justify-between mb-4">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">Notification Preferences</h3>
+<p class="text-body-sm text-on-surface-variant">Customize what alerts are pushed to your dashboard and mobile device.</p>
+</div>
+<button class="text-on-surface-variant hover:text-on-surface" onclick="togglePreferences()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+<div class="space-y-4">
+<h4 class="text-label-md font-label-md text-primary">Orders & Checkout</h4>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="text-body-md text-on-surface">New Order Placed</span>
+<input checked="" class="rounded border-outline text-secondary focus:ring-secondary w-4 h-4" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="text-body-md text-on-surface">WhatsApp Confirmations</span>
+<input checked="" class="rounded border-outline text-secondary focus:ring-secondary w-4 h-4" type="checkbox"/>
+</label>
+</div>
+<div class="space-y-4">
+<h4 class="text-label-md font-label-md text-primary">Inventory & Stock</h4>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="text-body-md text-on-surface">Low Stock Warning (< 5)</span>
+<input checked="" class="rounded border-outline text-secondary focus:ring-secondary w-4 h-4" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="text-body-md text-on-surface">Out of Stock Alerts</span>
+<input checked="" class="rounded border-outline text-secondary focus:ring-secondary w-4 h-4" type="checkbox"/>
+</label>
+</div>
+<div class="space-y-4">
+<h4 class="text-label-md font-label-md text-primary">System & Security</h4>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="text-body-md text-on-surface">Payment Gateway Failures</span>
+<input checked="" class="rounded border-outline text-secondary focus:ring-secondary w-4 h-4" type="checkbox"/>
+</label>
+<label class="flex items-center justify-between cursor-pointer">
+<span class="text-body-md text-on-surface">Admin Login Alerts</span>
+<input class="rounded border-outline text-secondary focus:ring-secondary w-4 h-4" type="checkbox"/>
+</label>
+</div>
+</div>
+</div>
+<!-- NOTIFICATION FEED / LIST -->
+<div class="space-y-space-xl">
+<!-- TODAY SECTION -->
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Today</h2>
+<div class="h-px bg-outline-variant flex-1"></div>
+</div>
+<!-- Notification Item 1 - Critical Stock -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex items-start gap-4 relative overflow-hidden" data-category="stock" data-unread="true">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="w-10 h-10 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">warning</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2 mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate">Critical Stock Level: Ergonomic Mesh Office Chair</h3>
+</div>
+<span class="text-body-sm text-outline shrink-0">12:42 PM</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-3">Inventory count has dropped to 2 units remaining across warehouses. Immediate restock recommended to prevent fulfillment delays.</p>
+<div class="flex items-center gap-4">
+<a class="inline-flex items-center gap-1.5 text-label-md font-label-md text-secondary hover:underline" href="#">
+<span>Review Low Stock</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<button class="text-body-sm text-outline hover:text-on-surface" onclick="dismissNotification(this)">Dismiss</button>
+</div>
+</div>
+</div>
+<!-- Notification Item 2 - New Order / WhatsApp -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex items-start gap-4 relative overflow-hidden" data-category="orders" data-unread="true">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">shopping_cart</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2 mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate">New High-Value Order #YS-94821</h3>
+</div>
+<span class="text-body-sm text-outline shrink-0">11:15 AM</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-3">Customer Sarah Jenkins placed an order worth $1,240.00. WhatsApp payment confirmation verified successfully.</p>
+<div class="flex items-center gap-4">
+<a class="inline-flex items-center gap-1.5 text-label-md font-label-md text-secondary hover:underline" href="#">
+<span>View Order #YS-94821</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<button class="text-body-sm text-outline hover:text-on-surface" onclick="dismissNotification(this)">Dismiss</button>
+</div>
+</div>
+</div>
+<!-- Notification Item 3 - System Alert -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex items-start gap-4 relative overflow-hidden" data-category="system" data-unread="true">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-tertiary-fixed-dim"></div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">dns</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2 mb-1">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate">Payment Gateway Latency Warning</h3>
+</div>
+<span class="text-body-sm text-outline shrink-0">09:30 AM</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-3">Stripe API response times exceeded 800ms for 3 consecutive minutes. Automatic failover protocols standing by.</p>
+<div class="flex items-center gap-4">
+<a class="inline-flex items-center gap-1.5 text-label-md font-label-md text-secondary hover:underline" href="#">
+<span>Check System Status</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<button class="text-body-sm text-outline hover:text-on-surface" onclick="dismissNotification(this)">Dismiss</button>
+</div>
+</div>
+</div>
+</div>
+<!-- YESTERDAY SECTION -->
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Yesterday</h2>
+<div class="h-px bg-outline-variant flex-1"></div>
+</div>
+<!-- Notification Item 4 - Order Confirmation -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex items-start gap-4 relative overflow-hidden opacity-90" data-category="orders" data-unread="false">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">local_shipping</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2 mb-1">
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate">Batch Fulfillment Completed</h3>
+<span class="text-body-sm text-outline shrink-0">Yesterday, 4:45 PM</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-3">48 orders from the morning batch were successfully scanned and dispatched via DHL Express.</p>
+<div class="flex items-center gap-4">
+<a class="inline-flex items-center gap-1.5 text-label-md font-label-md text-secondary hover:underline" href="#">
+<span>View Shipment Manifest</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<button class="text-body-sm text-outline hover:text-on-surface" onclick="dismissNotification(this)">Dismiss</button>
+</div>
+</div>
+</div>
+<!-- Notification Item 5 - System Backup -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex items-start gap-4 relative overflow-hidden opacity-90" data-category="system" data-unread="false">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">cloud_done</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2 mb-1">
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate">Database Snapshot Completed</h3>
+<span class="text-body-sm text-outline shrink-0">Yesterday, 2:00 AM</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-3">Weekly encrypted backup archive generated successfully (Size: 4.8 GB). Stored securely in primary cloud bucket.</p>
+<div class="flex items-center gap-4">
+<a class="inline-flex items-center gap-1.5 text-label-md font-label-md text-secondary hover:underline" href="#">
+<span>Verify Backup Integrity</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<button class="text-body-sm text-outline hover:text-on-surface" onclick="dismissNotification(this)">Dismiss</button>
+</div>
+</div>
+</div>
+</div>
+<!-- EARLIER SECTION -->
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Earlier</h2>
+<div class="h-px bg-outline-variant flex-1"></div>
+</div>
+<!-- Notification Item 6 - Review Alert -->
+<div class="notification-card bg-surface-container-lowest border border-outline-variant rounded-xl p-space-md shadow-sm hover:shadow-md transition-all flex items-start gap-4 relative overflow-hidden opacity-90" data-category="orders" data-unread="false">
+<div class="w-10 h-10 rounded-full bg-surface-container-high text-on-surface-variant flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">star</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between gap-2 mb-1">
+<h3 class="text-headline-sm font-headline-sm text-on-surface truncate">New 5-Star Customer Review</h3>
+<span class="text-body-sm text-outline shrink-0">Oct 24</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-3">"Absolute top-tier quality! The delivery was lightning-fast and customer support via WhatsApp answered instantly."</p>
+<div class="flex items-center gap-4">
+<a class="inline-flex items-center gap-1.5 text-label-md font-label-md text-secondary hover:underline" href="#">
+<span>Manage Reviews</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+<button class="text-body-sm text-outline hover:text-on-surface" onclick="dismissNotification(this)">Dismiss</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- EMPTY STATE (HIDDEN BY DEFAULT FOR TOGGLE DEMO) -->
+<div class="hidden text-center py-16 px-4" id="empty-state">
+<div class="w-16 h-16 bg-surface-container-high text-outline rounded-full flex items-center justify-center mx-auto mb-4">
+<span class="material-symbols-outlined text-3xl">notifications_off</span>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-1">All caught up!</h3>
+<p class="text-body-md text-on-surface-variant max-w-sm mx-auto mb-6">There are no new notifications matching your selected filter criteria.</p>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-lg font-label-md transition-colors" onclick="filterNotifications('all')">View All Notifications</button>
+</div>
+</main>
+</div>
+<!-- FOOTER -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant w-full mt-auto">
+<div class="flex flex-col md:flex-row items-center justify-between w-full px-gutter py-margin max-w-7xl mx-auto gap-4">
+<div class="flex items-center gap-6">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">YOUR STORE</span>
+<span class="text-label-sm font-label-sm text-on-surface-variant">© 2023 YOUR STORE. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap items-center gap-6 text-label-sm font-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">FAQ</a>
+<a class="hover:text-primary transition-colors" href="#">Store Locator</a>
+</div>
+</div>
+</footer>
+<script>
+    function togglePreferences() {
+      const panel = document.getElementById('preferences-panel');
+      panel.classList.toggle('hidden');
+    }
+
+    function markAllAsRead() {
+      const cards = document.querySelectorAll('.notification-card');
+      cards.forEach(card => {
+        card.setAttribute('data-unread', 'false');
+        card.style.opacity = '0.9';
+        const unreadDot = card.querySelector('.w-2.h-2.rounded-full.bg-secondary');
+        if (unreadDot) unreadDot.remove();
+      });
+      // Update unread count badge in sidebar / filter
+      const unreadBtn = document.querySelector('[data-filter="unread"]');
+      if (unreadBtn) unreadBtn.textContent = 'Unread (0)';
+    }
+
+    function dismissNotification(btn) {
+      const card = btn.closest('.notification-card');
+      card.style.transition = 'all 0.3s ease';
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(-10px)';
+      setTimeout(() => {
+        card.remove();
+        checkEmptyState();
+      }, 300);
+    }
+
+    function filterNotifications(category) {
+      // Update active button styles
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = "filter-btn px-4 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest font-label-md text-sm transition-all";
+      });
+      const activeBtn = document.querySelector(`[data-filter="${category}"]`);
+      if (activeBtn) {
+        activeBtn.className = "filter-btn px-4 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-sm transition-all";
+      }
+
+      const cards = document.querySelectorAll('.notification-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        const isUnread = card.getAttribute('data-unread') === 'true';
+
+        if (category === 'all') {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else if (category === 'unread') {
+          if (isUnread) {
+            card.style.display = 'flex';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        } else {
+          if (cat === category) {
+            card.style.display = 'flex';
+            visibleCount++;
+          } else {
+            card.style.display = 'none';
+          }
+        }
+      });
+
+      checkEmptyState(visibleCount);
+    }
+
+    function checkEmptyState(count) {
+      const visibleCards = document.querySelectorAll('.notification-card[style*="display: flex"], .notification-card:not([style*="display: none"])');
+      const emptyState = document.getElementById('empty-state');
+      if (visibleCards.length === 0) {
+        emptyState.classList.remove('hidden');
+      } else {
+        emptyState.classList.add('hidden');
+      }
+    }
+  </script>
+</body></html>

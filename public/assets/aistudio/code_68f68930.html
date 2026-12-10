@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YOUR STORE - WhatsApp Order Handoff</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#091c33",
+            "on-surface-variant": "#44474d",
+            "inverse-primary": "#b6c8e5",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-secondary-container": "#007153",
+            "secondary-fixed": "#8bf7cc",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#391f00",
+            "surface-container-low": "#f2f4f7",
+            "outline": "#74777e",
+            "tertiary-fixed": "#ffdcbb",
+            "secondary-fixed-dim": "#6edab1",
+            "on-error": "#ffffff",
+            "secondary-container": "#88f4c9",
+            "inverse-surface": "#2d3133",
+            "on-primary": "#ffffff",
+            "tertiary": "#1c0d00",
+            "surface-bright": "#f7f9fc",
+            "primary-fixed": "#d4e3ff",
+            "on-secondary-fixed-variant": "#00513b",
+            "on-tertiary": "#ffffff",
+            "background": "#f7f9fc",
+            "surface-container-high": "#e6e8eb",
+            "on-background": "#191c1e",
+            "inverse-on-surface": "#eff1f4",
+            "on-secondary-fixed": "#002116",
+            "error": "#ba1a1a",
+            "secondary": "#006c4f",
+            "surface": "#f7f9fc",
+            "on-tertiary-container": "#c57c18",
+            "on-tertiary-fixed-variant": "#673d00",
+            "on-primary-fixed-variant": "#374860",
+            "on-surface": "#191c1e",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#7c8da9",
+            "tertiary-fixed-dim": "#ffb869",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#2b1700",
+            "primary": "#001126",
+            "surface-tint": "#4e5f79",
+            "primary-container": "#14263d",
+            "surface-container": "#eceef1",
+            "surface-dim": "#d8dadd",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#e0e3e6",
+            "surface-container-highest": "#e0e3e6",
+            "outline-variant": "#c4c6cd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "space-md": "16px",
+            "space-sm": "8px",
+            "space-xs": "4px",
+            "space-xl": "32px",
+            "gutter": "24px",
+            "margin": "32px"
+          },
+          "fontFamily": {
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col justify-between">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto py-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-lg">
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight" href="#">YOUR STORE</a>
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Electronics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Fashion</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Groceries</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Home & Living</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Beauty</a>
+</nav>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="relative hidden sm:block">
+<input class="bg-surface-container border border-outline-variant rounded-lg px-space-md py-1.5 text-body-md focus:outline-none focus:border-primary" placeholder="Search..." type="text"/>
+</div>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-space-xs font-label-md" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="hidden lg:inline">Wishlist</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center gap-space-xs font-label-md" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="hidden lg:inline">Account</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-7xl mx-auto px-gutter py-margin">
+<div class="max-w-4xl mx-auto">
+<!-- Header & Status -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-xl">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-primary mb-space-xs">Your order details are ready</h1>
+<p class="text-body-lg text-on-surface-variant">Complete your order handover securely via WhatsApp.</p>
+</div>
+<div>
+<span class="inline-flex items-center gap-space-xs bg-tertiary-fixed text-on-tertiary-fixed font-label-md px-space-md py-2 rounded-full border border-outline-variant">
+<span class="material-symbols-outlined text-base" data-weight="fill">schedule</span>
+            Awaiting WhatsApp Confirmation
+          </span>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-lg mb-space-xl">
+<!-- Primary WhatsApp Action Box (Spans 2 cols) -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-xl p-space-xl border border-outline-variant flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-[#25D366]/10 rounded-full blur-2xl -mr-10 -mt-10 pointer-events-none"></div>
+<div>
+<div class="flex items-center gap-space-sm mb-space-md">
+<div class="w-10 h-10 rounded-full bg-[#25D366]/20 flex items-center justify-center text-[#25D366]">
+<span class="material-symbols-outlined" data-weight="fill">chat</span>
+</div>
+<div>
+<h3 class="text-headline-sm font-headline-sm text-primary">Instant WhatsApp Hand-off</h3>
+<p class="text-body-sm text-on-surface-variant">Ref: #YS-849203</p>
+</div>
+</div>
+<p class="text-body-md text-on-background mb-space-lg">
+              Clicking the button below will open WhatsApp with your complete order message pre-loaded. 
+              <strong class="text-primary font-semibold">You must press 'Send'</strong> in WhatsApp to dispatch your order to our store team.
+            </p>
+</div>
+<div>
+<a class="w-full bg-[#25D366] hover:bg-[#22bf5b] text-white font-label-md py-4 px-space-lg rounded-lg flex items-center justify-center gap-space-sm transition-all shadow-md text-body-lg" href="https://wa.me/?text=Hello%20YOUR%20STORE,%20I%20would%20like%20to%20confirm%20my%20order%20%23YS-849203" target="_blank">
+<span class="material-symbols-outlined text-2xl" data-weight="fill">send</span>
+              Open WhatsApp & Send Message
+            </a>
+<div class="mt-space-md p-space-md bg-error-container/40 rounded-lg border border-error/20 flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-error text-xl mt-0.5">info</span>
+<p class="text-body-sm text-on-error-container font-medium">
+                Your order is not confirmed until our store team replies and confirms it on WhatsApp.
+              </p>
+</div>
+</div>
+</div>
+<!-- Order Summary & Total -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg border border-outline-variant flex flex-col justify-between shadow-sm">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-space-md pb-space-xs border-b border-outline-variant">Order Summary</h3>
+<div class="space-y-space-sm mb-space-lg">
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Items Subtotal</span>
+<span class="font-medium">$124.50</span>
+</div>
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Shipping Fee</span>
+<span class="font-medium">$5.00</span>
+</div>
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Tax</span>
+<span class="font-medium">$12.45</span>
+</div>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-space-md">
+<div class="flex justify-between items-center mb-space-md">
+<span class="text-body-lg font-bold text-primary">Order Total</span>
+<span class="text-headline-md font-headline-md text-primary">$141.95</span>
+</div>
+<div class="text-body-sm text-on-surface-variant bg-surface-container-low p-space-sm rounded">
+              Payment Preference: <span class="font-medium text-on-background">Cash on Delivery / WhatsApp Pay</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Details Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg mb-space-xl">
+<!-- Items Breakdown -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg border border-outline-variant shadow-sm">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-space-md pb-space-xs border-b border-outline-variant">Demo Order Items</h3>
+<div class="space-y-space-md">
+<div class="flex items-center gap-space-md">
+<img class="w-16 h-16 object-cover rounded-lg border border-outline-variant" data-alt="A detailed close-up product photograph of a modern wireless noise-canceling headphone resting on a clean wooden desk surface, featuring sleek matte black textures, soft ear cushions, and subtle metallic accents under soft natural studio lighting in a minimalist, modern light-mode interior setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBghJ3y9k40aWiUa_mZ2kbDxdYi59y5_yq4SU9XMzG2zr-SOp4TQrL1fKRJsw8zbWb8enB1-tbyDziOUnaOG3oq7eNCLVEP15PNRAXqA9QXeqL7xu5plS4A6Hx7O2HpJpi9b-HA47Ok6BkZjomYJP88Ry3oJ4nfubds_9psuMwEI9M7WTwUUzSVJLOV4lMzT7Kox3hZ4oIA94-evTcZz8R0VawTbPNJDYr-KKxKU32w"/>
+<div class="flex-grow">
+<h4 class="font-label-md text-on-background">Pro Wireless Headphones</h4>
+<p class="text-body-sm text-on-surface-variant">Qty: 1 x $89.99</p>
+</div>
+<span class="font-semibold text-primary">$89.99</span>
+</div>
+<div class="flex items-center gap-space-md">
+<img class="w-16 h-16 object-cover rounded-lg border border-outline-variant" data-alt="A detailed commercial product photograph of a sleek ergonomic stainless steel water bottle in a clean minimalist kitchen setting, illuminated by bright daylight casting soft shadows on a polished quartz countertop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwZ__K30ZYlZrYcXDzTYfqIs40YWNQbw-Vzg14ZRgw9Yiq4wEW0V1FY2_cvUenej7RY1j5QD9_usW-d4KPCAph7Um4v5PKJbWO2mcRziCykZr0_061zdJ4yCZmjylvbCcZEu8CbATRcL1N5w3-MDZuSXoysCtQNKBsP_dbmt0F-6SJn6wBKcA895XYHnCRno3R4EDy3xowsGNcFt3O-X4VxMXJKDUByxeuQYQWAbgj"/>
+<div class="flex-grow">
+<h4 class="font-label-md text-on-background">Stainless Steel Insulated Bottle</h4>
+<p class="text-body-sm text-on-surface-variant">Qty: 1 x $34.51</p>
+</div>
+<span class="font-semibold text-primary">$34.51</span>
+</div>
+</div>
+</div>
+<!-- Customer Contact & Address Summary -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<h3 class="text-headline-sm font-headline-sm text-primary mb-space-md pb-space-xs border-b border-outline-variant">Customer & Delivery Info</h3>
+<div class="space-y-space-md text-body-md">
+<div>
+<span class="text-body-sm text-on-surface-variant block">Customer Contact</span>
+<span class="font-medium text-on-background">Alex Morgan (+1 555-0192)</span>
+</div>
+<div>
+<span class="text-body-sm text-on-surface-variant block">Delivery Address</span>
+<span class="font-medium text-on-background">742 Evergreen Terrace, Suite 4B, Springfield, OR 97477</span>
+</div>
+</div>
+</div>
+<div class="mt-space-lg pt-space-md border-t border-outline-variant flex gap-space-md">
+<button class="flex-1 bg-surface-container hover:bg-surface-container-high text-primary font-label-md py-2.5 px-space-md rounded-lg border border-outline-variant transition-all flex items-center justify-center gap-space-xs" onclick="alert('Order details copied to clipboard!')">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+              Copy Order Details
+            </button>
+</div>
+</div>
+</div>
+<!-- Tertiary Actions Row -->
+<div class="flex flex-wrap items-center justify-center gap-space-md pt-space-md border-t border-outline-variant">
+<a class="text-primary hover:text-on-surface-variant font-label-md py-2 px-space-md transition-colors flex items-center gap-space-xs" href="#">
+<span class="material-symbols-outlined text-sm">receipt_long</span>
+          View Order Status
+        </a>
+<span class="text-outline-variant">•</span>
+<a class="text-primary hover:text-on-surface-variant font-label-md py-2 px-space-md transition-colors flex items-center gap-space-xs" href="#">
+<span class="material-symbols-outlined text-sm">storefront</span>
+          Back to Store
+        </a>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant">
+<div class="flex flex-col justify-between w-full px-gutter py-margin max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-center gap-space-md mb-space-lg">
+<div class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">YOUR STORE</div>
+<div class="flex flex-wrap gap-space-md text-on-surface-variant font-label-sm">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">FAQ</a>
+<a class="hover:text-primary transition-colors" href="#">Store Locator</a>
+</div>
+</div>
+<div class="text-center text-body-sm text-on-surface-variant pt-space-md border-t border-outline-variant/50">
+        © 2023 YOUR STORE. All rights reserved.
+      </div>
+</div>
+</footer>
+</body></html>

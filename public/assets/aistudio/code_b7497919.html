@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Sign In - YOUR STORE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#391f00",
+            "on-secondary-fixed-variant": "#00513b",
+            "primary-container": "#14263D",
+            "on-background": "#191c1e",
+            "surface-variant": "#e0e3e6",
+            "on-error": "#ffffff",
+            "outline-variant": "#c4c6cd",
+            "on-surface": "#191c1e",
+            "on-primary-container": "#7c8da9",
+            "surface-tint": "#4e5f79",
+            "surface-container-high": "#e6e8eb",
+            "inverse-primary": "#b6c8e5",
+            "surface-container": "#eceef1",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#374860",
+            "surface": "#f7f9fc",
+            "inverse-on-surface": "#eff1f4",
+            "tertiary-fixed-dim": "#ffb869",
+            "surface-dim": "#d8dadd",
+            "secondary-fixed": "#8bf7cc",
+            "primary": "#001126",
+            "secondary-fixed-dim": "#6edab1",
+            "on-tertiary-fixed-variant": "#673d00",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "outline": "#74777e",
+            "surface-container-low": "#f2f4f7",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#2b1700",
+            "on-error-container": "#93000a",
+            "secondary-container": "#88f4c9",
+            "surface-container-highest": "#e0e3e6",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-secondary-container": "#007153",
+            "primary-fixed": "#d4e3ff",
+            "tertiary-fixed": "#ffdcbb",
+            "secondary": "#006c4f",
+            "on-tertiary-container": "#c57c18",
+            "background": "#f7f9fc",
+            "on-primary-fixed": "#091c33",
+            "error-container": "#ffdad6",
+            "surface-bright": "#f7f9fc",
+            "on-surface-variant": "#44474d",
+            "tertiary": "#1c0d00",
+            "inverse-surface": "#2d3133",
+            "on-secondary-fixed": "#002116"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "4px",
+            "space-xl": "32px",
+            "gutter": "24px",
+            "space-md": "16px",
+            "space-lg": "24px",
+            "margin": "32px",
+            "space-sm": "8px"
+          },
+          "fontFamily": {
+            "body-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-xl": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-lg": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "body-lg": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "label-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-sm": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "body-sm": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "label-sm": ["Inter, Noto Naskh Arabic, sans-serif"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="h-full bg-background font-body-md text-on-background flex flex-col justify-between antialiased selection:bg-[#0B8F6B] selection:text-white">
+<!-- Top Accent Bar -->
+<div class="w-full h-1 bg-[#14263D]"></div>
+<main class="flex-grow flex items-center justify-center px-4 py-12">
+<div class="w-full max-w-md bg-surface border border-[#E2E8F0] rounded-xl shadow-sm p-8 space-y-8">
+<!-- Brand & Header -->
+<div class="text-center space-y-2">
+<div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#14263D] text-white mb-2 shadow-sm">
+<span class="material-symbols-outlined text-2xl" data-icon="admin_panel_settings">admin_panel_settings</span>
+</div>
+<h1 class="text-headline-md font-headline-md text-primary tracking-tight">YOUR STORE</h1>
+<div class="inline-block bg-[#14263D]/1D px-3 py-1 rounded-full text-[#14263D] font-label-md text-xs font-semibold tracking-wide uppercase">
+          Store Admin Portal
+        </div>
+</div>
+<!-- Login Form -->
+<form class="space-y-6" onsubmit="event.preventDefault(); window.location.href='#';">
+<div class="space-y-1">
+<label class="block text-label-sm font-label-sm text-on-surface-variant" for="email">Email or Username</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-xl" data-icon="mail">mail</span>
+</span>
+<input autocomplete="username" class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-[#E2E8F0] rounded-lg text-body-md text-on-surface placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0B8F6B] focus:border-transparent transition-all" id="email" placeholder="admin@yourstore.pk" required="" type="text"/>
+</div>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<label class="block text-label-sm font-label-sm text-on-surface-variant" for="password">Password</label>
+<a class="text-label-sm font-label-sm text-[#0B8F6B] hover:underline" href="#">Forgot password?</a>
+</div>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-xl" data-icon="lock">lock</span>
+</span>
+<input autocomplete="current-path" class="w-full pl-10 pr-12 py-3 bg-surface-container-low border border-[#E2E8F0] rounded-lg text-body-md text-on-surface placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#0B8F6B] focus:border-transparent transition-all" id="password" placeholder="••••••••••••" required="" type="password"/>
+<button class="absolute inset-y-0 right-0 pr-3 flex items-center text-[#64748B] hover:text-on-surface" onclick="togglePassword()" type="button">
+<span class="material-symbols-outlined text-xl" data-icon="visibility" id="toggle-icon">visibility</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<label class="flex items-center space-x-2 cursor-pointer">
+<input class="w-4 h-4 text-[#0B8F6B] border-[#E2E8F0] rounded focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="text-body-md text-on-surface-variant select-none">Remember device</span>
+</label>
+</div>
+<button class="w-full py-3 px-4 bg-[#0B8F6B] hover:bg-[#087456] text-white font-label-md rounded-lg shadow-sm transition-all duration-200 active:scale-[0.98] flex items-center justify-center space-x-2" type="submit">
+<span>Sign In to Dashboard</span>
+<span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</form>
+<!-- Security Notice -->
+<div class="pt-4 border-t border-[#E2E8F0] flex items-start space-x-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-xl text-[#0B8F6B] flex-shrink-0 mt-0.5" data-icon="security">security</span>
+<p class="text-body-sm text-[#64748B]">
+          Authorized personnel only. All access attempts are logged and monitored under strict corporate security compliance.
+        </p>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-6 text-center text-body-sm text-[#64748B] border-t border-[#E2E8F0] bg-surface-container-low">
+<div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+<p>© 2023 YOUR STORE. All rights reserved.</p>
+<div class="flex items-center space-x-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">System Support</a>
+</div>
+</div>
+</footer>
+<script>
+    function togglePassword() {
+      const passwordInput = document.getElementById('password');
+      const toggleIcon = document.getElementById('toggle-icon');
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        toggleIcon.textContent = 'visibility_off';
+      } else {
+        passwordInput.type = 'password';
+        toggleIcon.textContent = 'visibility';
+      }
+    }
+  </script>
+</body></html>

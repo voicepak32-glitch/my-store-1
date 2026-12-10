@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Analytics & Reports - YOUR STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f2f4f7",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#8bf7cc",
+            "tertiary-fixed": "#ffdcbb",
+            "surface-bright": "#f7f9fc",
+            "primary-fixed": "#d4e3ff",
+            "secondary": "#006c4f",
+            "primary": "#001126",
+            "secondary-container": "#88f4c9",
+            "surface-variant": "#e0e3e6",
+            "inverse-surface": "#2d3133",
+            "error-container": "#ffdad6",
+            "on-background": "#191c1e",
+            "outline": "#74777e",
+            "surface-container-highest": "#e0e3e6",
+            "background": "#f7f9fc",
+            "inverse-primary": "#b6c8e5",
+            "on-surface": "#191c1e",
+            "tertiary": "#1c0d00",
+            "on-secondary-fixed-variant": "#00513b",
+            "on-tertiary-fixed-variant": "#673d00",
+            "primary-container": "#14263d",
+            "outline-variant": "#c4c6cd",
+            "on-surface-variant": "#44474d",
+            "secondary-fixed-dim": "#6edab1",
+            "surface-tint": "#4e5f79",
+            "on-secondary-fixed": "#002116",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-primary-container": "#7c8da9",
+            "on-error": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#2b1700",
+            "surface-container-high": "#e6e8eb",
+            "surface-container": "#eceef1",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface": "#f7f9fc",
+            "surface-dim": "#d8dadd",
+            "tertiary-container": "#391f00",
+            "on-primary-fixed-variant": "#374860",
+            "tertiary-fixed-dim": "#ffb869",
+            "inverse-on-surface": "#eff1f4",
+            "on-primary-fixed": "#091c33",
+            "on-secondary-container": "#007153",
+            "on-tertiary-container": "#c57c18",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "32px",
+            "space-xl": "32px",
+            "space-xs": "4px",
+            "space-sm": "8px",
+            "gutter": "24px",
+            "space-md": "16px",
+            "space-lg": "24px"
+          },
+          "fontFamily": {
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface shadow-sm border-b border-outline-variant sticky top-0 z-30 w-full">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto h-16 flex-row items-center">
+<div class="flex items-center gap-space-md">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">YOUR STORE</span>
+<span class="text-label-sm px-2.5 py-1 bg-primary-fixed text-on-primary-fixed rounded-full font-label-sm">Admin Workspace</span>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="relative hidden md:block w-72">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="w-full pl-9 pr-4 py-1.5 bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Search reports, orders..." type="text"/>
+</div>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-on-surface-variant hover:text-primary transition-colors hover:bg-surface-container-low">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-2 pl-2 border-l border-outline-variant">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Professional studio portrait of an administrative manager in a corporate office setting, wearing professional attire with a neutral expression, soft natural lighting highlighting the face, shallow depth of field with a blurred modern office background, clean light-mode aesthetic emphasizing trust and efficiency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAC4kY3VLXAOx4pBjS0cPWNbZ528_y3wUMDC6QYSPZY96aQqgzL9XayxT5p5YKyJkXvon4lttOF3GD8Y_uiRLRV6EPW_8uhVIgk60CfJKkTaZTqTnvwHWWXqnEA8ca_GQb6-rKAieUZGUb2NWBaTIiHUx4cckDzaHBeatrIz5gWPLp20oUFrtYrf_kcrDlnUiL1ifuTJ-mioRA0850RQatejba4CZDu3qGayBerTATj"/>
+<span class="text-label-md font-label-md hidden md:inline">Admin User</span>
+</div>
+</div>
+</div>
+</header>
+<div class="flex flex-1 w-full max-w-7xl mx-auto">
+<!-- Admin Sidebar -->
+<aside class="w-64 bg-primary-container text-inverse-on-surface flex flex-col justify-between py-margin px-4 hidden md:flex shrink-0 min-h-[calc(100vh-4rem)]">
+<div class="flex flex-col gap-6">
+<div class="text-label-sm text-on-primary-container uppercase px-3 tracking-wider font-label-sm">Navigation</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-body-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-body-md">Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface text-primary font-bold shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="text-body-md">Analytics & Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-body-md">Settings</span>
+</a>
+</nav>
+</div>
+<div class="pt-6 border-t border-primary-fixed/20 flex flex-col gap-2">
+<div class="px-3 py-2 text-label-sm text-on-primary-container">System Status</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-surface/5 rounded text-xs text-secondary-fixed">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>API Connected</span>
+</div>
+</div>
+</aside>
+<!-- Main Canvas Content -->
+<main class="flex-1 px-gutter py-margin flex flex-col gap-margin max-w-full overflow-hidden">
+<!-- Page Header & Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-primary">Analytics & Reports</h1>
+<p class="text-body-md text-on-surface-variant">Comprehensive sales, performance, and channel breakdown analytics.</p>
+</div>
+<div class="flex items-center gap-3 flex-wrap">
+<!-- Date Range Selector -->
+<div class="flex items-center bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-body-md">
+<span class="material-symbols-outlined text-sm mr-2 text-on-surface-variant">calendar_today</span>
+<span class="font-medium">Oct 01, 2023 - Oct 31, 2023</span>
+<span class="material-symbols-outlined text-sm ml-2 text-on-surface-variant">arrow_drop_down</span>
+</div>
+<!-- CSV Export Action -->
+<button class="flex items-center gap-2 bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md hover:bg-primary-container transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-sm">download</span>
+<span>Export CSV</span>
+</button>
+</div>
+</div>
+<!-- KPI Summary Cards Bento Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Sales Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-3">
+<span class="text-label-md font-label-md">Total Sales</span>
+<span class="p-2 bg-primary-fixed text-on-primary-fixed rounded-lg material-symbols-outlined">payments</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-primary">$124,592.80</div>
+<div class="flex items-center gap-1 text-xs text-secondary mt-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-bold">+12.4%</span> vs last month
+            </div>
+</div>
+</div>
+<!-- Orders Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-3">
+<span class="text-label-md font-label-md">Total Orders</span>
+<span class="p-2 bg-primary-fixed text-on-primary-fixed rounded-lg material-symbols-outlined">receipt_long</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-primary">1,428</div>
+<div class="flex items-center gap-1 text-xs text-secondary mt-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-bold">+8.1%</span> vs last month
+            </div>
+</div>
+</div>
+<!-- AOV Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-3">
+<span class="text-label-md font-label-md">Average Order Value (AOV)</span>
+<span class="p-2 bg-primary-fixed text-on-primary-fixed rounded-lg material-symbols-outlined">shopping_cart</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-primary">$87.25</div>
+<div class="flex items-center gap-1 text-xs text-secondary mt-1">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span class="font-bold">+2.3%</span> vs last month
+            </div>
+</div>
+</div>
+<!-- Delivered Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-3">
+<span class="text-label-md font-label-md">Delivered Orders</span>
+<span class="p-2 bg-secondary-container text-on-secondary-container rounded-lg material-symbols-outlined">local_shipping</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-primary">1,310 <span class="text-xs text-on-surface-variant font-normal">(91.7%)</span></div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 91.7%"></div>
+</div>
+</div>
+</div>
+<!-- Cancelled/Returned Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-3">
+<span class="text-label-md font-label-md">Cancelled / Returned</span>
+<span class="p-2 bg-error-container text-on-error-container rounded-lg material-symbols-outlined">cancel</span>
+</div>
+<div>
+<div class="text-headline-md font-headline-md text-primary">118 <span class="text-xs text-on-surface-variant font-normal">(8.3%)</span></div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 8.3%"></div>
+</div>
+</div>
+</div>
+<!-- Channel Split Card -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-surface-variant mb-3">
+<span class="text-label-md font-label-md">Channel Split</span>
+<span class="p-2 bg-tertiary-fixed text-on-tertiary-fixed rounded-lg material-symbols-outlined">hub</span>
+</div>
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="text-body-sm text-on-surface-variant">Web → WhatsApp</span>
+<span class="text-body-sm font-bold text-primary">64%</span>
+</div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-body-sm text-on-surface-variant">Direct WhatsApp</span>
+<span class="text-body-sm font-bold text-primary">36%</span>
+</div>
+<div class="w-full bg-surface-container-high h-1.5 rounded-full overflow-hidden flex">
+<div class="bg-primary h-full" style="width: 64%"></div>
+<div class="bg-secondary h-full" style="width: 36%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Visualisations Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter">
+<!-- Sales Over Time Chart (Span 2) -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-primary">Sales Over Time</h2>
+<p class="text-body-sm text-on-surface-variant">Daily revenue breakdown for the selected range</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 bg-surface-container-low text-primary rounded text-xs font-medium border border-outline-variant">Daily</button>
+<button class="px-3 py-1 text-on-surface-variant rounded text-xs font-medium hover:bg-surface-container-low">Weekly</button>
+</div>
+</div>
+<!-- Chart Area Placeholder (Simulated Bar/Line visualization) -->
+<div class="h-64 flex items-end gap-3 pt-6 pb-2 px-2 border-b border-outline-variant relative">
+<!-- Simulated grid lines -->
+<div class="absolute inset-x-0 top-0 border-t border-outline-variant/35 flex justify-between text-[10px] text-on-surface-variant"><span>$6k</span></div>
+<div class="absolute inset-x-0 top-1/4 border-t border-outline-variant/35 flex justify-between text-[10px] text-on-surface-variant"><span>$4.5k</span></div>
+<div class="absolute inset-x-0 top-2/4 border-t border-outline-variant/35 flex justify-between text-[10px] text-on-surface-variant"><span>$3k</span></div>
+<div class="absolute inset-x-0 top-3/4 border-t border-outline-variant/35 flex justify-between text-[10px] text-on-surface-variant"><span>$1.5k</span></div>
+<!-- Bars -->
+<div class="flex-1 bg-primary-fixed/40 hover:bg-primary transition-colors rounded-t h-[45%] relative group"></div>
+<div class="flex-1 bg-primary-fixed/40 hover:bg-primary transition-colors rounded-t h-[60%] relative group"></div>
+<div class="flex-1 bg-primary-fixed/40 hover:bg-primary transition-colors rounded-t h-[35%] relative group"></div>
+<div class="flex-1 bg-primary-fixed/40 hover:bg-primary transition-colors rounded-t h-[80%] relative group"></div>
+<div class="flex-1 bg-primary-fixed/40 hover:bg-primary transition-colors rounded-t h-[65%] relative group"></div>
+<div class="flex-1 bg-primary-fixed/40 hover:bg-primary transition-colors rounded-t h-[90%] relative group"></div>
+<div class="flex-1 bg-primary-fixed/40 hover:bg-primary transition-colors rounded-t h-[75%] relative group"></div>
+<div class="flex-1 bg-primary-fixed/40 hover:bg-primary transition-colors rounded-t h-[55%] relative group"></div>
+<div class="flex-1 bg-primary-fixed/40 hover:bg-primary transition-colors rounded-t h-[85%] relative group"></div>
+<div class="flex-1 bg-primary hover:bg-primary-container transition-colors rounded-t h-[95%] relative group"></div>
+</div>
+<div class="flex justify-between text-xs text-on-surface-variant mt-2">
+<span>Oct 1</span>
+<span>Oct 8</span>
+<span>Oct 15</span>
+<span>Oct 22</span>
+<span>Oct 31</span>
+</div>
+</div>
+<!-- Channel Breakdown (Website->WhatsApp vs Direct WhatsApp) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-primary mb-1">Channel Breakdown</h2>
+<p class="text-body-sm text-on-surface-variant mb-6">Attribution of customer orders</p>
+</div>
+<!-- Visual Donut representation using CSS conic-gradient -->
+<div class="flex flex-col items-center justify-center my-auto">
+<div class="w-40 h-40 rounded-full flex items-center justify-center relative shadow-inner" style="background: conic-gradient(#001126 0deg 230deg, #006c4f 230deg 360deg);">
+<div class="w-28 h-28 bg-surface-container-lowest rounded-full flex flex-col items-center justify-center">
+<span class="text-headline-sm font-headline-sm text-primary">100%</span>
+<span class="text-xs text-on-surface-variant">Channels</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-3 mt-6">
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-on-surface">Website → WhatsApp</span>
+</div>
+<span class="font-bold text-primary">64% ($79.7k)</span>
+</div>
+<div class="flex items-center justify-between text-body-sm">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-on-surface">Direct WhatsApp</span>
+</div>
+<span class="font-bold text-primary">36% ($44.8k)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Top Products Table Section -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden mb-margin">
+<div class="p-6 border-b border-outline-variant flex items-center justify-between">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-primary">Top Performing Products</h2>
+<p class="text-body-sm text-on-surface-variant">Products ranked by total revenue and volume</p>
+</div>
+<button class="text-primary text-label-md font-label-md hover:underline">View All Products</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant text-label-sm uppercase tracking-wider">
+<th class="py-3 px-6 font-semibold">Product Name</th>
+<th class="py-3 px-6 font-semibold">Category</th>
+<th class="py-3 px-6 font-semibold">Units Sold</th>
+<th class="py-3 px-6 font-semibold">Revenue</th>
+<th class="py-3 px-6 font-semibold">Channel Performance</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-md">
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-outline-variant" data-alt="High-resolution product shot of a sleek modern wireless noise-cancelling headphone resting on a textured concrete surface, soft studio lighting reflecting off the matte black chassis, minimalist commercial design aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNm2GroK9pAjxkWVr87EUR1ZF3h4h95DWNREgsTK6hT1MLK6oS-y8-ze8PCySmafWZVJkyM8m2Wgz_8l6NVNLJGNkr_ZEIodNWr0cKe-t80a37v-YoziEy0tGHJxQINxaYj4QU0PD4iiRUHjVkT1fISWtfDy6Zr8e57OyhpI6sqQ9HVfKhDKupbiHQcYl2p442yUJt4BYtmfLimn7b0QZdTdj3sn4wSqGP9THmBEgi"/>
+<span class="font-medium text-primary">Ultra Wireless Headphones Pro</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Electronics</td>
+<td class="py-4 px-6 font-medium">342</td>
+<td class="py-4 px-6 font-bold text-primary">$34,165.00</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-xs px-2 py-0.5 bg-primary-fixed text-on-primary-fixed rounded">Web 70%</span>
+<span class="text-xs px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded">WA 30%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-outline-variant" data-alt="Minimalist product photography of a premium stainless steel smart water bottle on a clean white background, elegant metallic finish with soft ambient lighting and subtle reflections, modern retail catalog style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmkjkgShMGX-WbfXobMoYSRN5BUvAglHfZogak-S236eSFcyvZfHn4jlNExskgI8W1RFw1KXEGP_RunsxfG6_ME0RldJeUMk7spNkNcdXn9igOpbYXKENsk1duAuO5YlKAnULfMHJYEEP_e_RT8rVzCdAR2s6fMR2F4sOANfEtjqQfWRs6EnOx-fYfUgIPnZcm7ZyyO-5mYWpzSBvan9Np64a-u4MSYCjtC1KV7-LZ"/>
+<span class="font-medium text-primary">Smart Temperature Water Bottle</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Home & Living</td>
+<td class="py-4 px-6 font-medium">289</td>
+<td class="py-4 px-6 font-bold text-primary">$14,425.00</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-xs px-2 py-0.5 bg-primary-fixed text-on-primary-fixed rounded">Web 55%</span>
+<span class="text-xs px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded">WA 45%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-outline-variant" data-alt="Close up product shot of a minimalist mechanical keyboard with backlit keys, placed on a dark wooden desk, subtle warm accent light glowing from beneath the keys, high-end tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYL4ZPUOoC4At6GYCjUwsHUDePXdfCCLP-Ynk1xLeKT6wSLPuBLqOBSFURqLrr7S63IUZ-35bXlbf6Rf-U2ZnrvOxLshfmG4qPpfhUOr1dWSAmM63-Kh1HExoApIcq0xXWoWf1o4AFe396NeSt_afiCO7x7ie13-sL3c9ab2cqlVqNd2Pip0fj_Hc24mKqpAO-Ka8kLM9xrxQ0Jsv1ulmERM0HzzbUV_h52SosEpQT"/>
+<span class="font-medium text-primary">Ergonomic Mechanical Keyboard</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Electronics</td>
+<td class="py-4 px-6 font-medium">210</td>
+<td class="py-4 px-6 font-bold text-primary">$26,250.00</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-xs px-2 py-0.5 bg-primary-fixed text-on-primary-fixed rounded">Web 80%</span>
+<span class="text-xs px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded">WA 20%</span>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-6 flex items-center gap-3">
+<img class="w-10 h-10 rounded-lg object-cover border border-outline-variant" data-alt="Commercial product photography of a natural organic cotton canvas backpack in neutral earth tone beige, displayed against an architectural minimalist concrete wall with soft sunlight shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZCOqo39FWL0hRBnHHo6pOU8wbfKiphP5Y0JGbEWFwTRpSGssZI6F_uqOyTL2vcsHaFNuU4_HJUVBtv3x67AP7oO3CY1gLTwArAYcsu8P0xFso1QNmBfHZ__KHFno3-hfHurd8wCdfnIxXiD36gyi0egSrzdNmK2NWrgzSqvgPL_pJPQVgRfM7LegSeY8-5FBedv5f9PUW7wmLQ_sHBZ4Ln3NfQqpV5EEuVPG5a_dN"/>
+<span class="font-medium text-primary">Organic Cotton Daily Backpack</span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant">Fashion</td>
+<td class="py-4 px-6 font-medium">185</td>
+<td class="py-4 px-6 font-bold text-primary">$16,650.00</td>
+<td class="py-4 px-6">
+<div class="flex items-center gap-2">
+<span class="text-xs px-2 py-0.5 bg-primary-fixed text-on-primary-fixed rounded">Web 40%</span>
+<span class="text-xs px-2 py-0.5 bg-secondary-container text-on-secondary-container rounded">WA 60%</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant mt-auto">
+<div class="flex flex-col sm:flex-row items-center justify-between w-full px-gutter py-margin max-w-7xl mx-auto gap-4">
+<div class="flex items-center gap-2">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">YOUR STORE</span>
+<span class="text-on-surface-variant text-label-sm">© 2023 YOUR STORE. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap gap-6 text-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">FAQ</a>
+<a class="hover:text-primary transition-colors" href="#">Store Locator</a>
+</div>
+</div>
+</footer>
+</body></html>

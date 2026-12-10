@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Checkout - YOUR STORE</title>
+<!-- Tailwind CSS Configuration -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#091c33",
+            "on-surface-variant": "#44474d",
+            "inverse-primary": "#b6c8e5",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-secondary-container": "#007153",
+            "secondary-fixed": "#8bf7cc",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#391f00",
+            "surface-container-low": "#f2f4f7",
+            "outline": "#74777e",
+            "tertiary-fixed": "#ffdcbb",
+            "secondary-fixed-dim": "#6edab1",
+            "on-error": "#ffffff",
+            "secondary-container": "#88f4c9",
+            "inverse-surface": "#2d3133",
+            "on-primary": "#ffffff",
+            "tertiary": "#1c0d00",
+            "surface-bright": "#f7f9fc",
+            "primary-fixed": "#d4e3ff",
+            "on-secondary-fixed-variant": "#00513b",
+            "on-tertiary": "#ffffff",
+            "background": "#f7f9fc",
+            "surface-container-high": "#e6e8eb",
+            "on-background": "#191c1e",
+            "inverse-on-surface": "#eff1f4",
+            "on-secondary-fixed": "#002116",
+            "error": "#ba1a1a",
+            "secondary": "#006c4f",
+            "surface": "#f7f9fc",
+            "on-tertiary-container": "#c57c18",
+            "on-tertiary-fixed-variant": "#673d00",
+            "on-primary-fixed-variant": "#374860",
+            "on-surface": "#191c1e",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#7c8da9",
+            "tertiary-fixed-dim": "#ffb869",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#2b1700",
+            "primary": "#001126",
+            "surface-tint": "#4e5f79",
+            "primary-container": "#14263d",
+            "surface-container": "#eceef1",
+            "surface-dim": "#d8dadd",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#e0e3e6",
+            "surface-container-highest": "#e0e3e6",
+            "outline-variant": "#c4c6cd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "space-md": "16px",
+            "space-sm": "8px",
+            "space-xs": "4px",
+            "space-xl": "32px",
+            "gutter": "24px",
+            "margin": "32px"
+          },
+          "fontFamily": {
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }]
+          }
+        },
+      },
+    }
+  </script>
+<!-- Google Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col justify-between selection:bg-secondary selection:text-on-secondary">
+<!-- TopAppBar (Suppressed destination shell per rules for linear checkout, but retaining clean corporate brand anchor) -->
+<header class="bg-surface dark:bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto py-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">YOUR STORE</span>
+<span class="text-xs bg-surface-container-high px-2.5 py-1 rounded-full text-on-surface-variant font-label-sm">Secure Checkout</span>
+</div>
+<div class="flex items-center space-x-2 text-on-surface-variant text-label-sm">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">lock</span>
+<span>Encrypted Session</span>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-7xl mx-auto px-gutter py-margin">
+<!-- Progress Indicator -->
+<div class="mb-10 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between max-w-2xl mx-auto">
+<!-- Step 1: Cart -->
+<div class="flex flex-col items-center space-y-2">
+<div class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-bold text-label-md shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<span class="text-label-sm font-semibold text-secondary">Cart</span>
+</div>
+<div class="flex-1 h-1 bg-secondary mx-4 rounded"></div>
+<!-- Step 2: Details -->
+<div class="flex flex-col items-center space-y-2">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-label-md ring-4 ring-primary-container/20">
+            2
+          </div>
+<span class="text-label-sm font-bold text-primary">Details</span>
+</div>
+<div class="flex-1 h-1 bg-outline-variant mx-4 rounded"></div>
+<!-- Step 3: WhatsApp Confirmation -->
+<div class="flex flex-col items-center space-y-2">
+<div class="w-10 h-10 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-bold text-label-md">
+            3
+          </div>
+<span class="text-label-sm font-medium text-on-surface-variant">WhatsApp Confirmation</span>
+</div>
+</div>
+</div>
+<!-- Checkout Grid Layout (Desktop 1440px optimized) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Form & Payment -->
+<div class="lg:col-span-7 space-y-8">
+<!-- Customer Details Card -->
+<section class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-outline-variant">
+<h2 class="text-headline-sm font-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">person_pin</span>
+              Customer Information
+            </h2>
+<span class="text-xs text-on-surface-variant">All fields required</span>
+</div>
+<form class="space-y-6" id="checkout-form">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Full Name -->
+<div class="space-y-2">
+<label class="block text-label-md font-label-md text-on-surface">Full Name</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">badge</span>
+</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="Muhammad Ali" required="" type="text"/>
+</div>
+</div>
+<!-- Mobile Number -->
+<div class="space-y-2">
+<label class="block text-label-md font-label-md text-on-surface">Mobile Number (WhatsApp)</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant font-semibold text-xs">
+                    +92
+                  </span>
+<input class="w-full pl-14 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="300 1234567" required="" type="tel"/>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Email -->
+<div class="space-y-2">
+<label class="block text-label-md font-label-md text-on-surface">Email Address</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">mail</span>
+</span>
+<input class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="name@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- City Selection -->
+<div class="space-y-2">
+<label class="block text-label-md font-label-md text-on-surface">City</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">location_city</span>
+</span>
+<select class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all appearance-none" required="">
+<option disabled="" selected="" value="">Select your city</option>
+<option value="karachi">Karachi</option>
+<option value="lahore">Lahore</option>
+<option value="islamabad">Islamabad</option>
+<option value="rawalpindi">Rawalpindi</option>
+<option value="faisalabad">Faisalabad</option>
+<option value="multan">Multan</option>
+<option value="peshawar">Peshawar</option>
+<option value="quetta">Quetta</option>
+<option value="other">Other City</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Full Address -->
+<div class="space-y-2">
+<label class="block text-label-md font-label-md text-on-surface">Complete Street Address</label>
+<div class="relative">
+<span class="absolute top-3 left-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">home</span>
+</span>
+<textarea class="w-full pl-10 pr-4 py-3 bg-surface-container-low border border-outline-variant rounded-lg text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary transition-all" placeholder="House / Apartment no., Street name, Area / Landmark" required="" rows="3"></textarea>
+</div>
+</div>
+</form>
+</section>
+<!-- Payment Method Card -->
+<section class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-6 pb-4 border-b border-outline-variant">
+<h2 class="text-headline-sm font-headline-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">payments</span>
+              Payment Method
+            </h2>
+</div>
+<div class="space-y-4">
+<!-- COD Active Option -->
+<label class="flex items-start p-4 rounded-xl border-2 border-secondary bg-secondary/5 cursor-pointer transition-all">
+<input checked="" class="mt-1 text-secondary focus:ring-secondary h-4 w-4" name="payment_method" type="radio"/>
+<div class="ml-4 flex-grow">
+<div class="flex items-center justify-between">
+<span class="font-bold text-on-surface text-body-lg">Cash on Delivery (COD)</span>
+<span class="bg-secondary text-on-secondary text-xs px-2.5 py-0.5 rounded-full font-label-sm">Active</span>
+</div>
+<p class="text-on-surface-variant text-body-sm mt-1">Pay with cash securely when your package arrives at your doorstep anywhere in Pakistan.</p>
+</div>
+</label>
+<!-- Online Payment Disabled Option -->
+<label class="flex items-start p-4 rounded-xl border border-outline-variant bg-surface-container-low opacity-60 cursor-not-allowed">
+<input class="mt-1 text-outline focus:ring-0 h-4 w-4" disabled="" name="payment_method" type="radio"/>
+<div class="ml-4 flex-grow">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-on-surface-variant text-body-lg">Online Payment (Cards / JazzCash / Easypaisa)</span>
+<span class="bg-surface-variant text-on-surface-variant text-xs px-2.5 py-0.5 rounded-full font-label-sm">Available soon</span>
+</div>
+<p class="text-on-surface-variant text-body-sm mt-1">Digital gateway integration is currently undergoing seasonal maintenance.</p>
+</div>
+</label>
+</div>
+</section>
+</div>
+<!-- Right Column: Order Summary Sidebar -->
+<div class="lg:col-span-5 space-y-6 sticky top-24">
+<div class="bg-surface-container-lowest p-8 rounded-xl border border-outline-variant shadow-sm space-y-6">
+<h2 class="text-headline-sm font-headline-sm text-primary pb-4 border-b border-outline-variant flex items-center justify-between">
+<span>Order Summary</span>
+<span class="text-xs font-normal text-on-surface-variant">3 Items</span>
+</h2>
+<!-- Item list preview -->
+<div class="space-y-4 max-h-64 overflow-y-auto pr-2">
+<!-- Product Item 1 -->
+<div class="flex items-center space-x-4">
+<div class="w-16 h-16 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 border border-outline-variant">
+<div class="w-full h-full bg-cover bg-center" data-alt="Close up photograph of a sleek premium wireless headphone resting on a textured wooden table. Studio lighting accentuates the matte black finish and brushed metal accents. High-end retail e-commerce style, crisp details, soft shadows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJvNVdeP8BPm87r5rOQozuJocWhjV9wTFLU6CFqdt4mVUMjeaQWnArOciKrvaWLg0i6iSAZwRAOVaFUb_4PK38OqgkzckaCUy_G9LNzObov36tXeeAl6boeZvutb_O54OUYg4XN4T7ugQ5VGYHT_SKTbTFeJFyYZ1637ARNIMxPQN1xreKrWFHaZSWAmLRN5MTHuhclcyrkLFuxVwcZxdbQfMH3QmUXHgZN1RM6jlQ')"></div>
+</div>
+<div class="flex-grow">
+<h4 class="text-body-md font-semibold text-on-surface line-clamp-1">Wireless Noise Canceling Headphones</h4>
+<p class="text-body-sm text-on-surface-variant">Qty: 1</p>
+</div>
+<div class="text-right font-semibold text-primary">
+                Rs. 18,500
+              </div>
+</div>
+<!-- Product Item 2 -->
+<div class="flex items-center space-x-4">
+<div class="w-16 h-16 rounded-lg bg-surface-container overflow-hidden flex-shrink-0 border border-outline-variant">
+<div class="w-full h-full bg-cover bg-center" data-alt="Minimalist stainless steel smart water bottle with LED temperature display on a clean white background. Modern tech accessory design, professional retail product photography, bright balanced lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCARIGnGKo-Wk2i_001iudZ8zA51hlO1TZmxPPK5tW7kY6nZjiohGHxvllaxDfTgKpzcqPAnNnYNuxKyvEMa7c7qxf_PI4s8TcjK8kTTXpyHonVhSGaXZJwnRWGwaw5XmBQUsTDOP-10UGvvqBadkYEUpJCno-TUxeG1bxLUv-1N3oj7K9I4H0lJwMfJ609jbj9FgXTSq7a7jFLxTocHl1shMibSOY5FAsRDnb4Aw4v')"></div>
+</div>
+<div class="flex-grow">
+<h4 class="text-body-md font-semibold text-on-surface line-clamp-1">Smart LED Thermal Bottle</h4>
+<p class="text-body-sm text-on-surface-variant">Qty: 2</p>
+</div>
+<div class="text-right font-semibold text-primary">
+                Rs. 6,400
+              </div>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-4 space-y-3">
+<div class="flex justify-between text-body-md text-on-surface-variant">
+<span>Subtotal</span>
+<span class="font-medium text-on-surface">Rs. 24,900</span>
+</div>
+<div class="flex justify-between text-body-md text-secondary">
+<span>Seasonal Discount</span>
+<span class="font-medium">- Rs. 1,500</span>
+</div>
+<div class="flex justify-between text-body-md text-on-surface-variant items-center">
+<span class="flex items-center gap-1">
+                Delivery Charge
+                <span class="material-symbols-outlined text-xs text-outline cursor-help" title="Calculated based on city and package weight">info</span>
+</span>
+<span class="text-xs italic bg-surface-container px-2 py-1 rounded text-on-surface-variant">Calculated from address / confirmed by store</span>
+</div>
+</div>
+<!-- Total Calculation -->
+<div class="border-t border-outline-variant pt-4 flex items-center justify-between">
+<div>
+<span class="text-body-lg font-bold text-primary">Estimated Total</span>
+<p class="text-body-sm text-on-surface-variant">Excluding delivery</p>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-headline-md text-primary">Rs. 23,400</span>
+</div>
+</div>
+<!-- Primary CTA Button -->
+<div class="pt-2 space-y-3">
+<button class="w-full bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold py-4 px-6 rounded-lg shadow-md transition-all duration-200 flex items-center justify-center space-x-3 group active:scale-[0.98]" form="checkout-form" type="submit">
+<!-- WhatsApp SVG Icon -->
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24">
+<path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.148-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"></path>
+</svg>
+<span class="text-body-lg">Continue to WhatsApp to Confirm Order</span>
+</button>
+<!-- Helper Text -->
+<p class="text-body-sm text-center text-on-surface-variant px-2">
+<span class="font-semibold text-primary">Note:</span> Your order remains pending until verified and confirmed directly by our store representative via WhatsApp.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant mt-20">
+<div class="flex flex-col justify-between w-full px-gutter py-margin max-w-7xl mx-auto space-y-6">
+<div class="flex flex-col md:flex-row items-center justify-between gap-4">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">YOUR STORE</span>
+<div class="flex flex-wrap gap-6 text-on-surface-variant text-label-sm">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">FAQ</a>
+<a class="hover:text-primary transition-colors" href="#">Store Locator</a>
+</div>
+</div>
+<div class="border-t border-outline-variant/60 pt-6 flex flex-col md:flex-row items-center justify-between text-body-sm text-on-surface-variant">
+<p>© 2023 YOUR STORE. All rights reserved.</p>
+<p class="mt-2 md:mt-0 flex items-center gap-1">
+          Crafted with excellence for Pakistani Shoppers 
+          <span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">verified</span>
+</p>
+</div>
+</div>
+</footer>
+</body></html>

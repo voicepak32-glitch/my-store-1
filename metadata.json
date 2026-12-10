@@ -1,0 +1,6 @@
+{
+  "name": "YOUR STORE",
+  "description": "Responsive multi-category e-commerce storefront and unified order management platform for Pakistan (PKR), supporting Website Checkout, WhatsApp Order Handoff, and English/Urdu RTL.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

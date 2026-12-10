@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YOUR STORE - Order Tracking</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-primary-fixed": "#091c33",
+            "on-surface-variant": "#44474d",
+            "inverse-primary": "#b6c8e5",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-secondary-container": "#007153",
+            "secondary-fixed": "#8bf7cc",
+            "on-error-container": "#93000a",
+            "tertiary-container": "#391f00",
+            "surface-container-low": "#f2f4f7",
+            "outline": "#74777e",
+            "tertiary-fixed": "#ffdcbb",
+            "secondary-fixed-dim": "#6edab1",
+            "on-error": "#ffffff",
+            "secondary-container": "#88f4c9",
+            "inverse-surface": "#2d3133",
+            "on-primary": "#ffffff",
+            "tertiary": "#1c0d00",
+            "surface-bright": "#f7f9fc",
+            "primary-fixed": "#d4e3ff",
+            "on-secondary-fixed-variant": "#00513b",
+            "on-tertiary": "#ffffff",
+            "background": "#f7f9fc",
+            "surface-container-high": "#e6e8eb",
+            "on-background": "#191c1e",
+            "inverse-on-surface": "#eff1f4",
+            "on-secondary-fixed": "#002116",
+            "error": "#ba1a1a",
+            "secondary": "#006c4f",
+            "surface": "#f7f9fc",
+            "on-tertiary-container": "#c57c18",
+            "on-tertiary-fixed-variant": "#673d00",
+            "on-primary-fixed-variant": "#374860",
+            "on-surface": "#191c1e",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#7c8da9",
+            "tertiary-fixed-dim": "#ffb869",
+            "error-container": "#ffdad6",
+            "on-tertiary-fixed": "#2b1700",
+            "primary": "#001126",
+            "surface-tint": "#4e5f79",
+            "primary-container": "#14263d",
+            "surface-container": "#eceef1",
+            "surface-dim": "#d8dadd",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#e0e3e6",
+            "surface-container-highest": "#e0e3e6",
+            "outline-variant": "#c4c6cd"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "space-md": "16px",
+            "space-sm": "8px",
+            "space-xs": "4px",
+            "space-xl": "32px",
+            "gutter": "24px",
+            "margin": "32px"
+          },
+          "fontFamily": {
+            "body-lg": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "body-sm": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "body-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-xl": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "label-sm": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-lg": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "label-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-sm": ["Inter, Noto Naskh Arabic, sans-serif"]
+          },
+          "fontSize": {
+            "body-lg": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "body-sm": ["12px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "body-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+            "headline-xl": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+            "label-sm": ["12px", {"lineHeight": "1.4", "fontWeight": "500"}],
+            "headline-lg": ["32px", {"lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+            "label-md": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
+            "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+            "headline-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col justify-between">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto py-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-lg">
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight" href="#">YOUR STORE</a>
+<nav class="hidden md:flex items-center gap-space-lg">
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Electronics</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Fashion</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Groceries</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Home & Living</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Beauty</a>
+</nav>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="relative hidden lg:block w-64">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 text-body-sm text-on-surface focus:outline-none focus:border-primary" placeholder="Search products..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-outline text-sm">search</span>
+</div>
+<a class="flex items-center gap-space-xs text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="hidden md:inline">Wishlist</span>
+</a>
+<a class="flex items-center gap-space-xs text-on-surface-variant hover:text-primary transition-colors text-label-sm font-label-sm" href="#">
+<span class="material-symbols-outlined">account_circle</span>
+<span class="hidden md:inline">Account</span>
+</a>
+<a class="flex items-center gap-space-xs text-primary hover:text-primary-container transition-colors text-label-sm font-label-sm relative" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute -top-2 -right-2 bg-secondary text-on-secondary rounded-full w-4 h-4 flex items-center justify-center text-[10px] font-bold">2</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Canvas Content -->
+<main class="flex-grow w-full max-w-7xl mx-auto px-gutter py-margin">
+<!-- Page Header -->
+<div class="mb-space-xl text-center md:text-left">
+<div class="inline-flex items-center gap-space-xs px-3 py-1 bg-surface-container-low rounded-full text-secondary text-label-sm font-label-sm mb-space-sm border border-outline-variant">
+<span class="material-symbols-outlined text-sm">local_shipping</span>
+<span>Secure Order Tracking</span>
+</div>
+<h1 class="text-headline-lg font-headline-lg text-primary tracking-tight mb-space-xs">Track Your Order</h1>
+<p class="text-body-lg text-on-surface-variant max-w-2xl">Enter your order reference number and phone number to monitor real-time fulfillment status and verification progress.</p>
+</div>
+<!-- Layout Grid: Search & Results -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Search Form Column -->
+<div class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg shadow-sm h-fit">
+<h2 class="text-headline-sm font-headline-sm text-primary mb-space-md flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary">search</span>
+          Order Lookup
+        </h2>
+<form class="space-y-space-md" onsubmit="event.preventDefault();">
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-space-xs">Order Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-outline text-lg">receipt_long</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary font-mono" placeholder="e.g. YS-XXXXXX-WA" type="text" value="YS-948201-WA"/>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-label-md text-on-surface mb-space-xs">Phone Number</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-outline text-lg">phone</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-2.5 text-body-md text-on-surface focus:outline-none focus:border-primary font-mono" placeholder="e.g. +1 234 567 8900" type="tel" value="+1 (555) 382-9100"/>
+</div>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-lg border border-outline-variant flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-outline text-lg mt-0.5">lock</span>
+<p class="text-body-sm text-on-surface-variant">Your privacy is fully protected. We require both your order reference and matching telephone number to verify authorized access to shipment details.</p>
+</div>
+<button class="w-full bg-secondary hover:bg-secondary-fixed-dim text-on-secondary font-label-md py-3 rounded-lg transition-colors flex items-center justify-center gap-space-sm shadow-sm" type="submit">
+<span class="material-symbols-outlined">track_changes</span>
+            Track Status
+          </button>
+</form>
+</div>
+<!-- Result View Column -->
+<div class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-xl p-space-lg shadow-sm">
+<!-- Order Header Meta -->
+<div class="flex flex-wrap items-center justify-between gap-space-md pb-space-lg border-b border-outline-variant">
+<div>
+<div class="flex items-center gap-space-sm mb-1">
+<span class="font-mono text-headline-sm font-headline-sm text-primary">YS-948201-WA</span>
+<!-- Channel Badge: Website -> WhatsApp -->
+<span class="inline-flex items-center gap-1 bg-secondary-container text-on-secondary-container px-2.5 py-0.5 rounded-full text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-xs">globe</span>
+<span>Website</span>
+<span class="material-symbols-outlined text-xs">arrow_forward</span>
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span>WhatsApp</span>
+</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Placed on October 24, 2023 at 04:15 PM</p>
+</div>
+<div class="text-right">
+<div class="inline-flex items-center gap-space-xs px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed rounded-full text-label-sm font-label-sm">
+<span class="material-symbols-outlined text-sm">hourglass_top</span>
+<span>Pending Confirmation</span>
+</div>
+</div>
+</div>
+<!-- Pending State Alert -->
+<div class="my-space-md p-space-md bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-space-md">
+<span class="material-symbols-outlined text-amber-700 text-xl mt-0.5">info</span>
+<div>
+<h4 class="text-label-md font-label-md text-amber-900 mb-1">Store Confirmation Awaited</h4>
+<p class="text-body-sm text-amber-800">Your order has been successfully transmitted via our WhatsApp bridge. Our fulfillment team is currently reviewing your order details and payment receipt. You will receive a direct WhatsApp notification as soon as confirmation is finalized.</p>
+</div>
+</div>
+<!-- Vertical Progress Timeline -->
+<div class="mt-space-lg">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-space-lg">Fulfillment Timeline</h3>
+<div class="relative pl-6 space-y-space-lg before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-0.5 before:bg-outline-variant">
+<!-- Step 1: Pending WhatsApp Confirmation (Active) -->
+<div class="relative flex items-start gap-space-md">
+<div class="absolute -left-6 w-5 h-5 rounded-full bg-secondary text-on-secondary flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-xs">radio_button_checked</span>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-lg border border-outline-variant w-full">
+<div class="flex items-center justify-between mb-1">
+<h4 class="text-label-md font-label-md text-primary font-bold">Pending WhatsApp Confirmation</h4>
+<span class="text-body-sm text-secondary font-medium">In Progress</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Awaiting manual validation by YOUR STORE representative over WhatsApp chat.</p>
+</div>
+</div>
+<!-- Step 2: Confirmed (Upcoming) -->
+<div class="relative flex items-start gap-space-md opacity-60">
+<div class="absolute -left-6 w-5 h-5 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-xs">check</span>
+</div>
+<div class="p-space-md rounded-lg border border-transparent w-full">
+<div class="flex items-center justify-between mb-1">
+<h4 class="text-label-md font-label-md text-on-surface">Confirmed</h4>
+<span class="text-body-sm text-outline">Upcoming</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Order verified and locked into the queue for warehouse picking.</p>
+</div>
+</div>
+<!-- Step 3: Processing (Upcoming) -->
+<div class="relative flex items-start gap-space-md opacity-60">
+<div class="absolute -left-6 w-5 h-5 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-xs">inventory_2</span>
+</div>
+<div class="p-space-md rounded-lg border border-transparent w-full">
+<div class="flex items-center justify-between mb-1">
+<h4 class="text-label-md font-label-md text-on-surface">Processing</h4>
+<span class="text-body-sm text-outline">Upcoming</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Items are being inspected, carefully packaged, and labeled.</p>
+</div>
+</div>
+<!-- Step 4: Shipped (Upcoming) -->
+<div class="relative flex items-start gap-space-md opacity-60">
+<div class="absolute -left-6 w-5 h-5 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-xs">local_shipping</span>
+</div>
+<div class="p-space-md rounded-lg border border-transparent w-full">
+<div class="flex items-center justify-between mb-1">
+<h4 class="text-label-md font-label-md text-on-surface">Shipped</h4>
+<span class="text-body-sm text-outline">Upcoming</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Handed over to our premier logistics partner for transit.</p>
+</div>
+</div>
+<!-- Step 5: Out for Delivery (Upcoming) -->
+<div class="relative flex items-start gap-space-md opacity-60">
+<div class="absolute -left-6 w-5 h-5 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-xs">directions_bike</span>
+</div>
+<div class="p-space-md rounded-lg border border-transparent w-full">
+<div class="flex items-center justify-between mb-1">
+<h4 class="text-label-md font-label-md text-on-surface">Out for Delivery</h4>
+<span class="text-body-sm text-outline">Upcoming</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Courier is en route to your specified destination address.</p>
+</div>
+</div>
+<!-- Step 6: Delivered (Upcoming) -->
+<div class="relative flex items-start gap-space-md opacity-60">
+<div class="absolute -left-6 w-5 h-5 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center ring-4 ring-surface-container-lowest">
+<span class="material-symbols-outlined text-xs">done_all</span>
+</div>
+<div class="p-space-md rounded-lg border border-transparent w-full">
+<div class="flex items-center justify-between mb-1">
+<h4 class="text-label-md font-label-md text-on-surface">Delivered</h4>
+<span class="text-body-sm text-outline">Upcoming</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Package successfully delivered and handed over.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Action footer inside card -->
+<div class="mt-space-xl pt-space-md border-t border-outline-variant flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary">support_agent</span>
+<span class="text-body-sm text-on-surface-variant">Need help with your order?</span>
+</div>
+<button class="bg-primary hover:bg-primary-container text-on-primary text-label-sm font-label-sm px-4 py-2 rounded-lg transition-colors flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">chat</span>
+            Chat on WhatsApp
+          </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant mt-margin">
+<div class="flex flex-col justify-between w-full px-gutter py-margin max-w-7xl mx-auto gap-space-lg">
+<div class="flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">YOUR STORE</div>
+<div class="flex flex-wrap justify-center gap-space-lg">
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">FAQ</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Store Locator</a>
+</div>
+</div>
+<div class="flex flex-col md:flex-row items-center justify-between pt-space-md border-t border-outline-variant text-body-sm text-on-surface-variant">
+<p>© 2023 YOUR STORE. All rights reserved.</p>
+<p>Enterprise Order Tracking & Fulfillment System</p>
+</div>
+</div>
+</footer>
+</body></html>

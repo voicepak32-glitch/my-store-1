@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Order Details - YOUR STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#391f00",
+            "on-secondary-fixed-variant": "#00513b",
+            "primary-container": "#14263D",
+            "on-background": "#191c1e",
+            "surface-variant": "#e0e3e6",
+            "on-error": "#ffffff",
+            "outline-variant": "#c4c6cd",
+            "on-surface": "#191c1e",
+            "on-primary-container": "#7c8da9",
+            "surface-tint": "#4e5f79",
+            "surface-container-high": "#e6e8eb",
+            "inverse-primary": "#b6c8e5",
+            "surface-container": "#eceef1",
+            "error": "#ba1a1a",
+            "on-primary-fixed-variant": "#374860",
+            "surface": "#f7f9fc",
+            "inverse-on-surface": "#eff1f4",
+            "tertiary-fixed-dim": "#ffb869",
+            "surface-dim": "#d8dadd",
+            "secondary-fixed": "#8bf7cc",
+            "primary": "#14263D",
+            "secondary-fixed-dim": "#6edab1",
+            "on-tertiary-fixed-variant": "#673d00",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "outline": "#74777e",
+            "surface-container-low": "#f2f4f7",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#2b1700",
+            "on-error-container": "#93000a",
+            "secondary-container": "#88f4c9",
+            "surface-container-highest": "#e0e3e6",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-secondary-container": "#007153",
+            "primary-fixed": "#d4e3ff",
+            "tertiary-fixed": "#ffdcbb",
+            "secondary": "#0B8F6B",
+            "on-tertiary-container": "#c57c18",
+            "background": "#F6F8FB",
+            "on-primary-fixed": "#091c33",
+            "error-container": "#ffdad6",
+            "surface-bright": "#f7f9fc",
+            "on-surface-variant": "#44474d",
+            "tertiary": "#1c0d00",
+            "inverse-surface": "#2d3133",
+            "on-secondary-fixed": "#002116",
+            "whatsapp": "#25D366"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "4px",
+            "space-xl": "32px",
+            "gutter": "24px",
+            "space-md": "16px",
+            "space-lg": "24px",
+            "margin": "32px",
+            "space-sm": "8px"
+          },
+          "fontFamily": {
+            "body-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-xl": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-lg": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "body-lg": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "label-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-md": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "headline-sm": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "body-sm": ["Inter, Noto Naskh Arabic, sans-serif"],
+            "label-sm": ["Inter, Noto Naskh Arabic, sans-serif"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-full flex flex-col justify-between">
+<!-- Top Announcement Bar -->
+<div class="bg-primary text-on-primary py-space-xs px-gutter text-center font-label-sm text-xs">
+<span>Enjoy nationwide shipping across Pakistan. Cash on Delivery and WhatsApp order confirmation available.</span>
+</div>
+<!-- Top App Bar Shell -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-inverse-primary shadow-sm sticky top-0 z-50">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto py-space-md">
+<div class="flex items-center justify-between">
+<!-- Brand Logo -->
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight" href="#">YOUR STORE</a>
+<!-- Search Bar (Desktop) -->
+<div class="hidden md:flex items-center flex-1 max-w-md mx-space-xl relative">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-body-md focus:outline-none focus:border-primary" placeholder="Search products, categories..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant" style="font-variation-settings: 'FILL' 0;">search</span>
+</div>
+<!-- Trailing Actions -->
+<div class="flex items-center space-x-space-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center space-x-1" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="hidden md:inline font-label-sm">Wishlist</span>
+</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors flex items-center space-x-1" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="hidden md:inline font-label-sm">Cart</span>
+</a>
+<a class="text-primary font-bold flex items-center space-x-1 pb-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+<span class="hidden md:inline font-label-sm">Account</span>
+</a>
+</div>
+</div>
+<!-- Navigation Links -->
+<nav class="hidden md:flex items-center space-x-space-lg mt-space-md pt-space-sm border-t border-outline-variant">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Electronics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Fashion</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Groceries</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Home & Living</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-md" href="#">Beauty</a>
+</nav>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full max-w-7xl mx-auto px-gutter py-margin">
+<!-- Breadcrumb & Header -->
+<nav class="flex items-center space-x-2 text-label-sm text-on-surface-variant mb-space-md">
+<a class="hover:text-primary" href="#">Home</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<a class="hover:text-primary" href="#">Account</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<a class="hover:text-primary" href="#">Orders</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-bold">YS-94821</span>
+</nav>
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-space-lg gap-4">
+<div>
+<div class="flex items-center space-x-3 mb-1">
+<h1 class="text-headline-lg font-headline-lg text-primary">Order YS-94821</h1>
+<span class="bg-surface-container-high text-on-surface-variant font-label-sm px-3 py-1 rounded-full flex items-center gap-1 border border-outline-variant">
+<span class="material-symbols-outlined text-xs">sync_alt</span> Website -> WhatsApp
+          </span>
+</div>
+<p class="text-secondary text-body-sm">Placed on October 24, 2023 at 04:15 PM</p>
+</div>
+<div class="flex items-center space-x-space-sm">
+<button class="bg-surface border border-outline text-primary font-label-md px-4 py-2 rounded-lg hover:bg-surface-container transition flex items-center gap-2" onclick="window.print()">
+<span class="material-symbols-outlined text-sm">print</span> Print / Download Invoice
+        </button>
+<button class="bg-secondary text-on-secondary font-label-md px-4 py-2 rounded-lg hover:bg-opacity-90 transition flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">refresh</span> Reorder Items
+        </button>
+</div>
+</div>
+<!-- WhatsApp Pending Banner Alert -->
+<div class="bg-amber-50 border border-amber-200 rounded-xl p-space-md mb-space-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+<div class="flex items-start space-x-space-md">
+<div class="p-2 bg-amber-100 text-amber-800 rounded-lg">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-amber-900">Awaiting WhatsApp Confirmation</h2>
+<p class="text-body-md text-amber-700 mt-1">Your order was successfully submitted from the website. However, the store still needs to confirm your order details via WhatsApp before processing.</p>
+</div>
+</div>
+<a class="bg-[#25D366] text-white font-label-md px-5 py-3 rounded-lg hover:opacity-90 transition flex items-center gap-2 shrink-0 shadow-sm" href="https://wa.me/923000000000?text=Hello%2C%20I%20want%20to%20confirm%20my%20order%20YS-94821" target="_blank">
+<span class="material-symbols-outlined">chat</span> Continue on WhatsApp
+      </a>
+</div>
+<!-- Layout Grid: Details & Summary -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Left Column: Status Timeline & Items List -->
+<div class="lg:col-span-2 space-y-space-lg">
+<!-- Status Timeline Card -->
+<div class="bg-surface rounded-xl border border-outline-variant p-space-lg shadow-sm">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-space-md">Order Status Timeline</h3>
+<div class="relative pl-6 space-y-8 before:absolute before:left-2 before:top-2 before:bottom-2 before:w-0.5 before:bg-outline-variant">
+<!-- Step 1: Active/Current -->
+<div class="relative flex items-start space-x-4">
+<div class="absolute -left-6 w-4 h-4 rounded-full bg-amber-500 ring-4 ring-white"></div>
+<div>
+<h4 class="text-label-md font-bold text-amber-700">Awaiting WhatsApp Confirmation</h4>
+<p class="text-body-sm text-secondary">Pending customer message confirmation with store team.</p>
+<span class="text-xs text-secondary mt-1 block">Oct 24, 2023 - 04:16 PM</span>
+</div>
+</div>
+<!-- Step 2: Future -->
+<div class="relative flex items-start space-x-4 opacity-60">
+<div class="absolute -left-6 w-4 h-4 rounded-full bg-outline-variant ring-4 ring-white"></div>
+<div>
+<h4 class="text-label-md font-semibold text-on-surface">Confirmed</h4>
+<p class="text-body-sm text-secondary">Store has verified order details and stock availability.</p>
+</div>
+</div>
+<!-- Step 3: Future -->
+<div class="relative flex items-start space-x-4 opacity-60">
+<div class="absolute -left-6 w-4 h-4 rounded-full bg-outline-variant ring-4 ring-white"></div>
+<div>
+<h4 class="text-label-md font-semibold text-on-surface">Processing</h4>
+<p class="text-body-sm text-secondary">Items are being packed and prepared for dispatch.</p>
+</div>
+</div>
+<!-- Step 4: Future -->
+<div class="relative flex items-start space-x-4 opacity-60">
+<div class="absolute -left-6 w-4 h-4 rounded-full bg-outline-variant ring-4 ring-white"></div>
+<div>
+<h4 class="text-label-md font-semibold text-on-surface">Shipped</h4>
+<p class="text-body-sm text-secondary">Handed over to courier partner for delivery.</p>
+</div>
+</div>
+<!-- Step 5: Future -->
+<div class="relative flex items-start space-x-4 opacity-60">
+<div class="absolute -left-6 w-4 h-4 rounded-full bg-outline-variant ring-4 ring-white"></div>
+<div>
+<h4 class="text-label-md font-semibold text-on-surface">Out for Delivery</h4>
+<p class="text-body-sm text-secondary">Courier is out to deliver your package.</p>
+</div>
+</div>
+<!-- Step 6: Future -->
+<div class="relative flex items-start space-x-4 opacity-60">
+<div class="absolute -left-6 w-4 h-4 rounded-full bg-outline-variant ring-4 ring-white"></div>
+<div>
+<h4 class="text-label-md font-semibold text-on-surface">Delivered</h4>
+<p class="text-body-sm text-secondary">Package successfully delivered.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Ordered Items Card -->
+<div class="bg-surface rounded-xl border border-outline-variant p-space-lg shadow-sm">
+<h3 class="text-headline-sm font-headline-sm text-primary mb-space-md">Order Items (2)</h3>
+<div class="divide-y divide-outline-variant">
+<!-- Item 1 -->
+<div class="py-space-md flex items-center justify-between gap-4">
+<div class="flex items-center space-x-space-md">
+<img class="w-16 h-16 object-cover rounded-lg border border-outline-variant" data-alt="A detailed product photograph of a modern wireless noise-canceling headphone in matte black finish, placed on a clean neutral gray surface with soft studio lighting. High-end e-commerce style with crisp details and professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHQb8YahoETbgoQQOj7Tmqiw79b16NYk6fR_ruvxoyfhMs7tzr69rOyTvtC2F_GQytOzXtmKbReGYwv3_LRg8Fm4VJ-1_u_wkap-xF1XtbaqnhvTD4T8xPhLsPq4JpcMxNV5VFkjOCLBfjm5dofDHMqu_bfagD-flvEWF2MN2p_hilMQg4fLZHSS6WeY2HJDsDlF6rC6mebzXO5gDSRQC-li5J9mL0ObgFEW8D5VT3"/>
+<div>
+<h4 class="text-body-lg font-semibold text-on-background">Wireless Noise-Canceling Headphones</h4>
+<p class="text-body-sm text-secondary">Variant: Matte Black</p>
+<p class="text-body-sm text-secondary">Qty: 1</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-body-lg font-bold text-primary">Rs. 18,500</span>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="py-space-md flex items-center justify-between gap-4">
+<div class="flex items-center space-x-space-md">
+<img class="w-16 h-16 object-cover rounded-lg border border-outline-variant" data-alt="A clean product shot of an ergonomic minimalist aluminum laptop stand in silver finish, set against a bright, modern white tabletop with soft natural window light. Professional e-commerce style showcasing high material quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzTkz13OM90p0b_YeNphxabhbwwN_s6RX9k7DsoDpwhGyibvmhxCtxHQZUxP1Dr9zHKDOxdmCrS9Oy7mO5TSFf0A3FVqNCvNC9L4EgmIC2Ke5pYGy_VKNf0ihl9Mkxs3lyDXbmWHA9n3Do06KMqAnQbghGj1GIxPH00C9Hsl1WnGNxRnv3APXaoB6OzWrMRdqP77WhT4po9wpnpR7lq82a7GTdGO5hik-9_G7e0rq9"/>
+<div>
+<h4 class="text-body-lg font-semibold text-on-background">Ergonomic Aluminum Laptop Stand</h4>
+<p class="text-body-sm text-secondary">Variant: Silver</p>
+<p class="text-body-sm text-secondary">Qty: 1</p>
+</div>
+</div>
+<div class="text-right">
+<span class="text-body-lg font-bold text-primary">Rs. 4,200</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Summary & Addresses -->
+<div class="space-y-space-lg">
+<!-- Payment & Delivery Info -->
+<div class="bg-surface rounded-xl border border-outline-variant p-space-lg shadow-sm space-y-space-md">
+<h3 class="text-headline-sm font-headline-sm text-primary">Payment & Delivery</h3>
+<div class="space-y-space-sm text-body-md">
+<div class="flex justify-between py-1 border-b border-outline-variant">
+<span class="text-secondary">Payment Method</span>
+<span class="font-semibold text-on-background">Cash on Delivery</span>
+</div>
+<div class="flex justify-between py-1 border-b border-outline-variant">
+<span class="text-secondary">Order Channel</span>
+<span class="font-semibold text-on-background">Website -> WhatsApp</span>
+</div>
+</div>
+<div class="pt-space-sm">
+<h4 class="text-label-md font-bold text-primary mb-1">Delivery Address</h4>
+<p class="text-body-sm text-secondary">
+              Ahmad Khan<br/>
+              House # 123, Street 4, Sector G-8/2<br/>
+              Islamabad, Pakistan<br/>
+              Phone: +92 300 1234567
+            </p>
+</div>
+</div>
+<!-- Cost Breakdown Card -->
+<div class="bg-surface rounded-xl border border-outline-variant p-space-lg shadow-sm space-y-space-md">
+<h3 class="text-headline-sm font-headline-sm text-primary">Order Summary</h3>
+<div class="space-y-2 text-body-md">
+<div class="flex justify-between">
+<span class="text-secondary">Subtotal</span>
+<span class="font-medium">Rs. 22,700</span>
+</div>
+<div class="flex justify-between">
+<span class="text-secondary">Discount</span>
+<span class="font-medium text-secondary">- Rs. 0</span>
+</div>
+<div class="flex justify-between">
+<span class="text-secondary">Shipping</span>
+<span class="font-medium">Rs. 250</span>
+</div>
+<div class="border-t border-outline-variant pt-3 flex justify-between text-headline-sm font-headline-sm text-primary">
+<span>Total</span>
+<span>Rs. 22,950</span>
+</div>
+</div>
+</div>
+<!-- Help & Support -->
+<div class="bg-surface-container-low rounded-xl border border-outline-variant p-space-md text-center">
+<p class="text-body-sm text-secondary mb-2">Need assistance with your order?</p>
+<a class="text-primary font-label-md hover:underline inline-flex items-center gap-1" href="#">
+<span class="material-symbols-outlined text-sm">help</span> Visit Help Center & FAQs
+          </a>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low text-on-surface border-t border-outline-variant mt-margin">
+<div class="flex flex-col justify-between w-full px-gutter py-margin max-w-7xl mx-auto space-y-space-lg">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">YOUR STORE</span>
+<p class="text-body-sm text-secondary mt-1">Multi-category online shopping across Pakistan.</p>
+</div>
+<div class="flex flex-wrap gap-x-space-lg gap-y-space-sm">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="#">Contact Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="#">FAQ</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-label-sm" href="#">Store Locator</a>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-space-md flex flex-col md:flex-row justify-between items-center text-body-sm text-secondary">
+<p>© 2023 YOUR STORE. All rights reserved.</p>
+<p class="mt-2 md:mt-0">Provisional currency: PKR (Rs.)</p>
+</div>
+</div>
+</footer>
+</body></html>

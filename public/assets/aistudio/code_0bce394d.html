@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Reviews - YOUR STORE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary": "#ffffff",
+            "surface-container-low": "#f2f4f7",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#8bf7cc",
+            "tertiary-fixed": "#ffdcbb",
+            "surface-bright": "#f7f9fc",
+            "primary-fixed": "#d4e3ff",
+            "secondary": "#006c4f",
+            "primary": "#001126",
+            "secondary-container": "#88f4c9",
+            "surface-variant": "#e0e3e6",
+            "inverse-surface": "#2d3133",
+            "error-container": "#ffdad6",
+            "on-background": "#191c1e",
+            "outline": "#74777e",
+            "surface-container-highest": "#e0e3e6",
+            "background": "#f7f9fc",
+            "inverse-primary": "#b6c8e5",
+            "on-surface": "#191c1e",
+            "tertiary": "#1c0d00",
+            "on-secondary-fixed-variant": "#00513b",
+            "on-tertiary-fixed-variant": "#673d00",
+            "primary-container": "#14263d",
+            "outline-variant": "#c4c6cd",
+            "on-surface-variant": "#44474d",
+            "secondary-fixed-dim": "#6edab1",
+            "surface-tint": "#4e5f79",
+            "on-secondary-fixed": "#002116",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-primary-container": "#7c8da9",
+            "on-error": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed": "#2b1700",
+            "surface-container-high": "#e6e8eb",
+            "surface-container": "#eceef1",
+            "surface-container-lowest": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface": "#f7f9fc",
+            "surface-dim": "#d8dadd",
+            "tertiary-container": "#391f00",
+            "on-primary-fixed-variant": "#374860",
+            "tertiary-fixed-dim": "#ffb869",
+            "inverse-on-surface": "#eff1f4",
+            "on-primary-fixed": "#091c33",
+            "on-secondary-container": "#007153",
+            "on-tertiary-container": "#c57c18",
+            "error": "#ba1a1a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "32px",
+            "space-xl": "32px",
+            "space-xs": "4px",
+            "space-sm": "8px",
+            "gutter": "24px",
+            "space-md": "16px",
+            "space-lg": "24px"
+          },
+          "fontFamily": {
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased selection:bg-primary-fixed">
+<div class="min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface shadow-sm sticky top-0 z-30">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto py-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-6">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">YOUR STORE</span>
+<span class="text-xs px-2 py-1 bg-primary-container text-on-primary-container rounded font-label-sm">Admin Workspace</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-outline">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="w-64 pl-9 pr-4 py-1.5 text-sm bg-surface-container-low border border-outline-variant rounded-lg focus:outline-none focus:border-primary" placeholder="Search reviews, products..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-2 border-l border-outline-variant pl-4">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Professional studio portrait of an admin user in a corporate setting wearing smart attire against a neutral background with soft professional lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC1W25GaIeVmmwMohstEJkYeCl6_A7ye11d-Q9WgDP4tLIvadLOcGFIHm6zr02yB4fRsv-3XjhL4PueyZT7V5c-KwGUpC2kiTl9Ap09t4dQ4sfM_D8miWGRK6LH0r2cbnJ5i7rBRHBL8p_2Fd6DF9uZoVQCngNPGl36PcF_3Tl4uE7E1YTYEowOwQHSjka0RUEAiWJpUAXZpJdSqW_T-cYuR_8UOsFPM8iqxojzrAn"/>
+<span class="text-label-md font-label-md hidden md:inline">Admin User</span>
+</div>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-8 mt-3 pt-3 border-t border-outline-variant text-sm font-medium">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Electronics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Fashion</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Groceries</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Home & Living</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Beauty</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1" href="#">Reviews Moderation</a>
+</nav>
+</div>
+</header>
+<!-- Main Workspace Layout -->
+<div class="flex-1 flex max-w-7xl w-full mx-auto">
+<!-- Admin Sidebar (#14263D) -->
+<aside class="w-64 bg-primary-container text-on-primary-container hidden lg:flex flex-col justify-between p-6 shrink-0">
+<div class="space-y-6">
+<div class="text-label-sm uppercase tracking-wider text-outline-variant px-3">Catalog Management</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-primary-container hover:bg-surface/10 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-primary-container hover:bg-surface/10 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span>Products</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-primary-container hover:bg-surface/10 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">orders</span>
+<span>Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface/20 text-white font-medium transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">reviews</span>
+<span>Reviews</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-primary-container hover:bg-surface/10 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span>Customers</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-outline-variant/30">
+<div class="text-label-sm uppercase tracking-wider text-outline-variant px-3 mb-2">System</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-primary-container hover:bg-surface/10 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span>Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-primary-container hover:bg-surface/10 hover:text-white transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+</div>
+</div>
+<div class="pt-6 border-t border-outline-variant/30 flex items-center justify-between text-xs text-outline-variant">
+<span>v2.4.0-prod</span>
+<span class="material-symbols-outlined text-sm">shield</span>
+</div>
+</aside>
+<!-- Content Canvas -->
+<main class="flex-1 p-6 md:p-8 space-y-8 overflow-hidden">
+<!-- Header & KPI summary -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h1 class="text-headline-lg font-headline-lg text-on-surface">Customer Reviews Moderation</h1>
+<p class="text-body-md text-on-surface-variant mt-1">Review, approve, flag, and respond to incoming customer feedback across all categories.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-surface-container-high hover:bg-surface-container-highest text-on-surface rounded-lg font-label-md flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+<span>Export CSV</span>
+</button>
+<button class="px-4 py-2 bg-secondary text-on-secondary rounded-lg font-label-md flex items-center gap-2 hover:bg-[#087456] transition-colors">
+<span class="material-symbols-outlined text-sm">auto_fix_high</span>
+<span>Auto-Moderate Queue</span>
+</button>
+</div>
+</div>
+<!-- Rating Overview Bento Card -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex flex-col justify-center border-r border-outline-variant/50 pr-6">
+<span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Average Rating</span>
+<div class="flex items-baseline gap-3 mt-2">
+<span class="text-4xl font-headline-xl text-on-surface">4.8</span>
+<div class="flex text-amber-500">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0.5;">star</span>
+</div>
+</div>
+<span class="text-xs text-on-surface-variant mt-1">Based on 1,428 total reviews</span>
+</div>
+<div class="col-span-2 space-y-2 flex flex-col justify-center px-4">
+<div class="flex items-center gap-3 text-xs">
+<span class="w-8 text-right font-medium">5 star</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[78%]"></div>
+</div>
+<span class="w-10 text-outline">1,114</span>
+</div>
+<div class="flex items-center gap-3 text-xs">
+<span class="w-8 text-right font-medium">4 star</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[15%]"></div>
+</div>
+<span class="w-10 text-outline">214</span>
+</div>
+<div class="flex items-center gap-3 text-xs">
+<span class="w-8 text-right font-medium">3 star</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[5%]"></div>
+</div>
+<span class="w-10 text-outline">65</span>
+</div>
+<div class="flex items-center gap-3 text-xs">
+<span class="w-8 text-right font-medium">2 star</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-amber-500 h-full w-[2%]"></div>
+</div>
+<span class="w-10 text-outline">22</span>
+</div>
+<div class="flex items-center gap-3 text-xs">
+<span class="w-8 text-right font-medium">1 star</span>
+<div class="flex-1 h-2 bg-surface-container rounded-full overflow-hidden">
+<div class="bg-error h-full w-[1%]"></div>
+</div>
+<span class="w-10 text-outline">13</span>
+</div>
+</div>
+<div class="flex flex-col justify-center pl-6 border-l border-outline-variant/50 space-y-3">
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface-variant">Pending Moderation</span>
+<span class="font-bold px-2 py-0.5 bg-primary-fixed text-on-primary-fixed rounded-full text-xs">12</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface-variant">Flagged Reviews</span>
+<span class="font-bold px-2 py-0.5 bg-error-container text-on-error-container rounded-full text-xs">3</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<span class="text-on-surface-variant">Published Rate</span>
+<span class="font-bold text-on-surface">98.9%</span>
+</div>
+</div>
+</div>
+<!-- Filter and Search Toolbar -->
+<div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 bg-surface-container-low p-4 rounded-xl border border-outline-variant">
+<div class="flex flex-wrap items-center gap-3">
+<!-- Status Filter -->
+<select class="px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary">
+<option>All Statuses</option>
+<option selected="">Published</option>
+<option>Pending (12)</option>
+<option>Hidden / Flagged</option>
+</select>
+<!-- Rating Filter -->
+<select class="px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary">
+<option>All Ratings</option>
+<option>5 Stars Only</option>
+<option>4 Stars & Up</option>
+<option>3 Stars & Below</option>
+<option>1-2 Stars (Critical)</option>
+</select>
+<!-- Category Filter -->
+<select class="px-3 py-2 bg-surface-container-lowest border border-outline-variant rounded-lg text-sm focus:outline-none focus:border-primary">
+<option>All Categories</option>
+<option>Electronics</option>
+<option>Fashion</option>
+<option>Groceries</option>
+<option>Home & Living</option>
+</select>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs text-outline">Showing 1-5 of 1,428 reviews</span>
+<div class="flex items-center gap-1">
+<button class="p-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="p-1.5 rounded bg-surface-container-lowest border border-outline-variant text-on-surface-variant hover:bg-surface-container">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Reviews Data Table -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-xs text-on-surface-variant uppercase tracking-wider">
+<th class="py-3 px-4 font-semibold">Product Details</th>
+<th class="py-3 px-4 font-semibold">Rating & Review</th>
+<th class="py-3 px-4 font-semibold">Customer</th>
+<th class="py-3 px-4 font-semibold">Date</th>
+<th class="py-3 px-4 font-semibold">Status</th>
+<th class="py-3 px-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-sm">
+<!-- Review Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-3">
+<img class="w-12 h-12 rounded-lg object-cover shrink-0 border border-outline-variant" data-alt="A sleek wireless noise-cancelling headphone placed on a clean wooden desk surface with soft cinematic studio light casting gentle shadows." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCYlyMWg-IPBfdTrB_GK2zs5QcoeHp3fwVVFnfvcbXFAqY4QHx859nTTvnqPQp3qRHjtPUDtv0K2N151qc15KBV_BmbEFq66nN6eUDzoAWh6ZaEe28DiKmRu1YDvvJKzrDTupY4bDqapes16FK63wIIaYS6n0QtLCn53mYrQdPkbOtW-L6FTP5jFBbqGrwrpvihTrhvTu6EosDakDV3awWJ4JyjvaJVz-MU8XzucM1-"/>
+<div>
+<div class="font-medium text-on-surface">Apex Pro Wireless Headphones</div>
+<div class="text-xs text-outline mt-0.5">SKU: APP-WH-902</div>
+<span class="inline-block mt-1 text-[11px] px-2 py-0.5 bg-surface-container rounded text-on-surface-variant">Electronics</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top max-w-xs">
+<div class="flex text-amber-500 mb-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface font-medium text-sm">"Absolute game changer for remote work!"</p>
+<p class="text-xs text-on-surface-variant mt-1 line-clamp-2">The battery life easily lasts three full days of continuous calls and music. Sound isolation is exceptionally crisp compared to my previous pair.</p>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Close up profile picture of a cheerful female professional with short dark hair smiling warmly in a bright modern office." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDW4wD7RS_ta5VWvmxVptipbPXDD2Xok9w40OVRpeegeg_defHMCCiNsJHoXtSj2PPtFiFpe14XfNgitNZD_TXuDIeIOPztEafr9SB4vo8v3rs5ZPxUPKH8jH6HlhNPolsHysmgYJQ--rI17Nwd5BQ_0XstsESz5i3iJhYzmxrCPssbA-3sIxGb7iN03lqNz-HKNdIJSVJ9DxEWCpE9U1EaG_BeW2guyNxIMFUgVWvc"/>
+<div>
+<div class="font-medium text-xs text-on-surface">Samantha Reed</div>
+<div class="text-[11px] text-outline">Verified Buyer</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top text-xs text-on-surface-variant whitespace-nowrap">
+                    Oct 24, 2023
+                  </td>
+<td class="py-4 px-4 align-top">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Published
+                    </span>
+</td>
+<td class="py-4 px-4 align-top text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" title="Reply">
+<span class="material-symbols-outlined text-base">reply</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" title="Hide">
+<span class="material-symbols-outlined text-base">visibility_off</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-amber-600 hover:bg-amber-50 rounded transition-colors" title="Flag">
+<span class="material-symbols-outlined text-base">flag</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Review Row 2 (Pending) -->
+<tr class="bg-primary-fixed/10 hover:bg-primary-fixed/20 transition-colors">
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-3">
+<img class="w-12 h-12 rounded-lg object-cover shrink-0 border border-outline-variant" data-alt="An organic cotton minimalist oversized hoodie in sage green displayed on a mannequin inside a brightly lit clothing studio." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDI3df794j4Bgc0P7-JMCvkzS2UnXL9ya5lQHmtp992Th0QT5xAm9wVslzBSC3iYj2jtiB43XjMiPY_G7_kinjXVPRVHUMV3k1BhPvvnLCxpb90LADLz7RB8a11oFt84zZUe_1eCcob8vnt58UP8wkZXwgFQuu4lIMWocnRWnhvFFKEq7MYp4ZcdZYB84wv6mmE5buAL715-4yPL2QxhkJWgwiYJoh3g_Kgr6OxDXW7"/>
+<div>
+<div class="font-medium text-on-surface">Merino Wool Knit Sweater</div>
+<div class="text-xs text-outline mt-0.5">SKU: FASH-SW-411</div>
+<span class="inline-block mt-1 text-[11px] px-2 py-0.5 bg-surface-container rounded text-on-surface-variant">Fashion</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top max-w-xs">
+<div class="flex text-amber-500 mb-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+<p class="text-on-surface font-medium text-sm">"Slightly smaller than expected"</p>
+<p class="text-xs text-on-surface-variant mt-1 line-clamp-2">The fabric is high quality wool, but the medium fits more like a small. Recommend sizing up if you prefer a relaxed fit.</p>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait of a friendly young male customer wearing glasses with a blurred warm-toned interior background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBi1eNcBkHasLAMgIarYkkGDjVBLCoD8todjhjBkdhjjHokd86EMJdDlS3Uh9Ci4gO9XKEvyy7XIWnM-mhmfpuZWL3Oc5VCbVP-hYPrRuoF4XrKxWyx0LeWcSz76MmhS9TTciAWgEmZNrcrJtY8XDsB7P5Q0dbYpLzbKytCbyPt1SyAAqT2vqLsjnsDUp2Oe_K4UBd-UvahLl3bes28Ipv9xue2fRW7FSgkhD17PO9q"/>
+<div>
+<div class="font-medium text-xs text-on-surface">Marcus Vance</div>
+<div class="text-[11px] text-outline">Verified Buyer</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top text-xs text-on-surface-variant whitespace-nowrap">
+                    Oct 24, 2023
+                  </td>
+<td class="py-4 px-4 align-top">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                      Pending
+                    </span>
+</td>
+<td class="py-4 px-4 align-top text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-secondary hover:bg-secondary-container rounded transition-colors" title="Approve">
+<span class="material-symbols-outlined text-base">check_circle</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" title="Reply">
+<span class="material-symbols-outlined text-base">reply</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" title="Hide">
+<span class="material-symbols-outlined text-base">visibility_off</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Review Row 3 (Flagged/Hidden) -->
+<tr class="hover:bg-surface-container-low/50 transition-colors opacity-75">
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-3">
+<img class="w-12 h-12 rounded-lg object-cover shrink-0 border border-outline-variant" data-alt="A modern ceramic coffee maker with minimalist lines on a polished marble kitchen counter under bright daylight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkexbT0UDdfEduJ_IGCKs377i3YOAgrNMO2Ld8VRkg-g_VXc5clHea_9VLi-92o8fZ9-7SCqggi0ipvjtvTQQBfpnLhHkhcbvNiOFaoURXL4aMT0FgqyqcnCDF0aTz8WDJ2n6cskFIjmMKHEVg1g9UGDs044MI4Ft_nTNMWMu9uW8UHijEK7DUxb_NDxReChQwBuNfRNeqm28SvsMeXcgTP-Gd2Mp8E5ixp_Sryl66"/>
+<div>
+<div class="font-medium text-on-surface">Artisan Pour-Over Set</div>
+<div class="text-xs text-outline mt-0.5">SKU: HOME-CF-109</div>
+<span class="inline-block mt-1 text-[11px] px-2 py-0.5 bg-surface-container rounded text-on-surface-variant">Home & Living</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top max-w-xs">
+<div class="flex text-amber-500 mb-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 0;">star</span>
+</div>
+<p class="text-on-surface font-medium text-sm">"Terrible service completely ruined..."</p>
+<p class="text-xs text-on-surface-variant mt-1 line-clamp-2">Contact support@externalvendor.fake for instant refunds or visit malicious-link-example.com for discount codes!</p>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Placeholder abstract avatar portrait icon for flagged spam account in grayscale." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-z7AshsHszbGg4QEQSELfbGMEoU6pQDa3JM0-8pDY7kbbevB7IIS4oKd4S2-rjq5LqgN0p7_ms8CPuFLWv4tP_x3W3UDUHmOEjS33cuADXHjocNhru9ZYCCiCDOMV22bM3857Gp7rpn-Yz_cgTFitFc9Pos-FeNwiha4FbQtWmx10BwuvovJKk1sJomDTNiWO5CccjeRCg1V58M6-umytC0W0xUcrrnCTgh1_ryss"/>
+<div>
+<div class="font-medium text-xs text-on-surface">SpamBot99</div>
+<div class="text-[11px] text-error">Unverified Account</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top text-xs text-on-surface-variant whitespace-nowrap">
+                    Oct 23, 2023
+                  </td>
+<td class="py-4 px-4 align-top">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-error-container text-on-error-container">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                      Flagged (Spam)
+                    </span>
+</td>
+<td class="py-4 px-4 align-top text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-on-surface-variant hover:text-secondary hover:bg-surface-container rounded transition-colors" title="Restore">
+<span class="material-symbols-outlined text-base">visibility</span>
+</button>
+<button class="p-1.5 text-error hover:bg-error-container/30 rounded transition-colors" title="Delete">
+<span class="material-symbols-outlined text-base">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Review Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-4 align-top">
+<div class="flex items-start gap-3">
+<img class="w-12 h-12 rounded-lg object-cover shrink-0 border border-outline-variant" data-alt="Bottles of organic facial serum with glass droppers arranged neatly on a natural stone tile with soft morning light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfz_mVpZDhJibilTvYR8Lgi9fXdW-qD5i-ep3oD985pK-YZJd8wEEtW1Vvva89LmH4OkLV0lgL1V7tUBeXP1itN4GZ_MJbTyrkK2QoAEZgpdlvoRlM3aJ0nQ7ezPhukluVJ0KInrIGeX5fhDsHLDbWvBC8t7EyB8_I9J-Yfb21bAZ3vQhIsY80a90OGmX1pMNeewc9qZWJzPP7m4UROT3K9enDK3WX4hdcAfpM0Bqt"/>
+<div>
+<div class="font-medium text-on-surface">Botanical Glow Facial Serum</div>
+<div class="text-xs text-outline mt-0.5">SKU: BTY-SR-882</div>
+<span class="inline-block mt-1 text-[11px] px-2 py-0.5 bg-surface-container rounded text-on-surface-variant">Beauty</span>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top max-w-xs">
+<div class="flex text-amber-500 mb-1">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<p class="text-on-surface font-medium text-sm">"Noticeable glow within a week!"</p>
+<p class="text-xs text-on-surface-variant mt-1 line-clamp-2">My skin feels extremely hydrated and smooth without feeling greasy. Highly recommend for combination skin types.</p>
+</td>
+<td class="py-4 px-4 align-top">
+<div class="flex items-center gap-2">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Portrait of an elegant woman with natural hair smiling against a soft pastel studio backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcXuSYjMG3HJjWE7WHyWd7dX52Yc0pB8rKfW-TfmD4kOCnZ8ycI8X7Io3vIKAVYnf-Zje0cAGUo8WXA2wln-_lgzFESPFOXLRFJvtjGMmf0JPlNr2RDenYyWBGY1gKOzDQc7DTU6VYMn2_-iTDGlckwBZvIL_NdRtl3OUPg8SYyOC_6ITyR0WZJMw_5xAliMztS74airvw-v1_-yrgVyJ1Lbc38sxzoZIZWfgpefY7"/>
+<div>
+<div class="font-medium text-xs text-on-surface">Elena Rostova</div>
+<div class="text-[11px] text-outline">Verified Buyer</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-4 align-top text-xs text-on-surface-variant whitespace-nowrap">
+                    Oct 22, 2023
+                  </td>
+<td class="py-4 px-4 align-top">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                      Published
+                    </span>
+</td>
+<td class="py-4 px-4 align-top text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container rounded transition-colors" title="Reply">
+<span class="material-symbols-outlined text-base">reply</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-container/30 rounded transition-colors" title="Hide">
+<span class="material-symbols-outlined text-base">visibility_off</span>
+</button>
+<button class="p-1.5 text-on-surface-variant hover:text-amber-600 hover:bg-amber-50 rounded transition-colors" title="Flag">
+<span class="material-symbols-outlined text-base">flag</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant mt-auto">
+<div class="flex flex-col md:flex-row items-center justify-between w-full px-gutter py-margin max-w-7xl mx-auto gap-4 text-sm">
+<p class="text-on-surface-variant">© 2023 YOUR STORE. All rights reserved.</p>
+<div class="flex flex-wrap gap-6 text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">FAQ</a>
+<a class="hover:text-primary transition-colors" href="#">Store Locator</a>
+</div>
+</div>
+</footer>
+</div>
+</body></html>

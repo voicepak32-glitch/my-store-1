@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard - YOUR STORE</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d8dadd",
+            "on-secondary-container": "#007153",
+            "tertiary-fixed-dim": "#ffb869",
+            "inverse-on-surface": "#eff1f4",
+            "surface-bright": "#f7f9fc",
+            "surface": "#f7f9fc",
+            "tertiary": "#1c0d00",
+            "surface-container-high": "#e6e8eb",
+            "on-surface-variant": "#44474d",
+            "surface-variant": "#e0e3e6",
+            "on-surface": "#191c1e",
+            "on-primary-fixed-variant": "#374860",
+            "primary-fixed-dim": "#b6c8e5",
+            "secondary-fixed": "#8bf7cc",
+            "on-primary-fixed": "#091c33",
+            "secondary-fixed-dim": "#6edab1",
+            "on-background": "#191c1e",
+            "primary-container": "#14263D",
+            "on-tertiary-fixed": "#2b1700",
+            "tertiary-container": "#391f00",
+            "secondary": "#006c4f",
+            "on-secondary-fixed-variant": "#00513b",
+            "surface-tint": "#4e5f79",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f2f4f7",
+            "on-tertiary-fixed-variant": "#673d00",
+            "secondary-container": "#88f4c9",
+            "primary": "#001126",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e0e3e6",
+            "inverse-primary": "#b6c8e5",
+            "on-secondary": "#ffffff",
+            "outline": "#74777e",
+            "on-primary-container": "#7c8da9",
+            "surface-container": "#eceef1",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002116",
+            "inverse-surface": "#2d3133",
+            "outline-variant": "#c4c6cd",
+            "background": "#f7f9fc",
+            "tertiary-fixed": "#ffdcbb",
+            "on-error": "#ffffff",
+            "primary-fixed": "#d4e3ff",
+            "on-tertiary-container": "#c57c18"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "margin": "32px",
+            "space-md": "16px",
+            "gutter": "24px",
+            "space-sm": "8px",
+            "space-xs": "4px",
+            "space-xl": "32px"
+          },
+          "fontFamily": {
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex">
+<!-- Sidebar -->
+<aside class="w-64 bg-[#14263D] text-white flex flex-col fixed inset-y-0 z-20 shadow-lg">
+<div class="p-gutter border-b border-[#1f3552] flex items-center justify-between">
+<span class="font-headline-md font-extrabold tracking-tight text-white">YOUR STORE</span>
+<span class="text-xs bg-emerald-600 text-white px-2 py-0.5 rounded font-label-sm">Admin</span>
+</div>
+<nav class="flex-1 overflow-y-auto px-4 py-4 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-surface/10 text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard</span>
+        Dashboard
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+        Products
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">category</span>
+        Categories
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+        Orders
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors relative" href="#">
+<span class="material-symbols-outlined text-emerald-400">chat</span>
+        WhatsApp Orders
+        <span class="ml-auto bg-emerald-500 text-white text-[10px] px-1.5 py-0.5 rounded-full font-bold">18</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">warehouse</span>
+        Inventory
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+        Customers
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">local_offer</span>
+        Coupons
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">article</span>
+        Content
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">star</span>
+        Reviews
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+        Reports
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+        Settings
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">badge</span>
+        Team
+      </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-surface/5 hover:text-white font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined">notifications</span>
+        Notifications
+      </a>
+</nav>
+<div class="p-4 border-t border-[#1f3552] flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="A professional portrait photo of a South Asian male store manager wearing a formal button-down shirt, smiling slightly, set against a soft neutral studio background with corporate lighting and high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXaCaLTvnU-K_KqRWaVKHhop8XSIsMxquta9buCnWfz672UaOG2wdZnjEQSfOy3axHCwm3BayxcwbLfLY5feNkYOt300eIdP9cgOLVrs2GjGXSkrZKHrzmWpg_ISK02oWGpdtzqKCRlkpxotbKrPPdSsiTdvPWsOCYNc_ZSWRC-bJUb9n2WZvvSdwyN1LMQX7_MiT2TjwbWGMW1MlvNyIjzhqv5I0XC7FopLp6hlZt"/>
+<div class="overflow-hidden">
+<p class="font-label-md text-white truncate">Ali Hassan</p>
+<p class="text-xs text-slate-400 truncate">Store Manager</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- Top Header -->
+<header class="h-16 bg-surface-container-lowest border-b border-outline-variant px-gutter flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-4">
+<h1 class="font-headline-md text-on-surface">Dashboard</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative w-72">
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-outline text-sm">search</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-9 pr-4 py-1.5 text-body-md focus:outline-none focus:border-primary" placeholder="Search orders, products, customers..." type="text"/>
+</div>
+<button class="relative p-2 text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<div class="flex items-center gap-2 pl-2 border-l border-outline-variant">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="A professional portrait photo of a South Asian male store manager wearing a formal button-down shirt, smiling slightly, set against a soft neutral studio background with corporate lighting and high clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAisGHj-PU9ATAMNKWpsByRxuuitXNMBcBLANUOLmywVjUTQoo2_t80AeyYEEzEDtL0940lMZdFE1bgKpxR2LBt0RvuBncdwC-4i-XbFvhtea3qnXbN3VnPWBqfqimNPmroCh1pB0co6DashRk-ftfimc0ChDEej4Gl9QUKNWg6iKcoRHXjLmoezBiiYAyyDlCWIek4BYLJJN3rwmrEuFpOiIigNjHT_0SrJ63U_XSl"/>
+<span class="font-label-md text-on-surface">Ali Hassan</span>
+<span class="material-symbols-outlined text-outline text-sm">expand_more</span>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<main class="flex-1 p-margin space-y-space-lg">
+<!-- Quick Action Buttons -->
+<div class="flex flex-wrap items-center justify-between gap-4 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm">
+<div>
+<h2 class="font-headline-sm text-on-surface">Quick Actions</h2>
+<p class="text-body-sm text-on-surface-variant">Frequently used administrative shortcuts</p>
+</div>
+<div class="flex flex-wrap gap-3">
+<button class="bg-[#0B8F6B] hover:bg-[#087456] text-white px-4 py-2 rounded-lg font-label-md flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+            Add Product
+          </button>
+<button class="bg-primary-container text-white px-4 py-2 rounded-lg font-label-md flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-sm">list_alt</span>
+            View Orders
+          </button>
+<button class="bg-surface-container border border-outline-variant text-on-surface px-4 py-2 rounded-lg font-label-md flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">inventory</span>
+            Update Stock
+          </button>
+<button class="bg-surface-container border border-outline-variant text-on-surface px-4 py-2 rounded-lg font-label-md flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm">local_offer</span>
+            Create Coupon
+          </button>
+</div>
+</div>
+<!-- KPI Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+<!-- Gross Sales -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-md">Gross Sales</span>
+<span class="material-symbols-outlined text-[#0B8F6B]">trending_up</span>
+</div>
+<p class="font-headline-md text-on-surface">Rs. 4,850,200</p>
+</div>
+<div class="mt-4 flex items-center text-xs text-[#0B8F6B] font-bold">
+<span>+12.4%</span>
+<span class="text-on-surface-variant font-normal ml-1">vs last month</span>
+</div>
+</div>
+<!-- Total Orders -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-md">Total Orders</span>
+<span class="material-symbols-outlined text-primary-container">shopping_cart</span>
+</div>
+<p class="font-headline-md text-on-surface">1,420</p>
+</div>
+<div class="mt-4 flex items-center text-xs text-[#0B8F6B] font-bold">
+<span>+8.1%</span>
+<span class="text-on-surface-variant font-normal ml-1">vs last month</span>
+</div>
+</div>
+<!-- Average Order Value -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-md">Average Order Value</span>
+<span class="material-symbols-outlined text-primary-container">payments</span>
+</div>
+<p class="font-headline-md text-on-surface">Rs. 3,415</p>
+</div>
+<div class="mt-4 flex items-center text-xs text-error font-bold">
+<span>-2.3%</span>
+<span class="text-on-surface-variant font-normal ml-1">vs last month</span>
+</div>
+</div>
+<!-- Pending WhatsApp Confirmation -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-md">Pending WhatsApp</span>
+<span class="material-symbols-outlined text-emerald-600">chat</span>
+</div>
+<p class="font-headline-md text-emerald-600">18</p>
+</div>
+<div class="mt-4 flex items-center text-xs text-on-surface-variant">
+<span>Requires immediate action</span>
+</div>
+</div>
+<!-- Low Stock Products -->
+<div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-on-surface-variant mb-2">
+<span class="font-label-md">Low Stock Items</span>
+<span class="material-symbols-outlined text-error">warning</span>
+</div>
+<p class="font-headline-md text-error">5</p>
+</div>
+<div class="mt-4 flex items-center text-xs text-on-surface-variant">
+<span>Restock required soon</span>
+</div>
+</div>
+</div>
+<!-- Attention Panel & Sales Trend Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Sales Trend Chart Section -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between mb-6">
+<div>
+<h2 class="font-headline-sm text-on-surface">Sales Trend & Order Volume</h2>
+<p class="text-body-sm text-on-surface-variant">Daily performance overview across channels</p>
+</div>
+<div class="flex items-center gap-2 bg-surface-container px-3 py-1.5 rounded-lg border border-outline-variant">
+<span class="material-symbols-outlined text-sm text-on-surface-variant">calendar_today</span>
+<span class="font-label-md text-on-surface">Last 30 Days</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- Chart Mock Visual -->
+<div class="h-64 w-full flex items-end justify-between gap-2 pt-8 pb-2 px-2 border-b border-outline-variant">
+<!-- Bars representing days -->
+<div class="w-full bg-surface-container hover:bg-primary-container/20 h-[40%] rounded-t transition-all relative group"></div>
+<div class="w-full bg-surface-container hover:bg-primary-container/20 h-[55%] rounded-t transition-all relative group"></div>
+<div class="w-full bg-surface-container hover:bg-primary-container/20 h-[50%] rounded-t transition-all relative group"></div>
+<div class="w-full bg-surface-container hover:bg-primary-container/20 h-[65%] rounded-t transition-all relative group"></div>
+<div class="w-full bg-primary-container h-[80%] rounded-t transition-all relative group"></div>
+<div class="w-full bg-surface-container hover:bg-primary-container/20 h-[70%] rounded-t transition-all relative group"></div>
+<div class="w-full bg-surface-container hover:bg-primary-container/20 h-[75%] rounded-t transition-all relative group"></div>
+<div class="w-full bg-surface-container hover:bg-primary-container/20 h-[60%] rounded-t transition-all relative group"></div>
+<div class="w-full bg-surface-container hover:bg-primary-container/20 h-[85%] rounded-t transition-all relative group"></div>
+<div class="w-full bg-primary-container h-[95%] rounded-t transition-all relative group"></div>
+</div>
+<div class="flex items-center justify-between pt-4 text-xs text-on-surface-variant">
+<span>Order Status Breakdown: <strong>1,200 Delivered</strong>, <strong>180 Shipped</strong>, <strong>40 Pending</strong></span>
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-primary-container rounded-sm"></span> Website Orders</span>
+<span class="flex items-center gap-1.5"><span class="w-3 h-3 bg-emerald-500 rounded-sm"></span> Direct WhatsApp</span>
+</div>
+</div>
+</div>
+<!-- Attention Panel -->
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant shadow-sm flex flex-col">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-sm text-on-surface">Attention Required</h2>
+<span class="material-symbols-outlined text-error">priority_high</span>
+</div>
+<div class="space-y-4 flex-1 overflow-y-auto">
+<!-- Alert Item 1 -->
+<div class="p-3 bg-error-container/40 border border-error/20 rounded-lg">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-on-surface">18 Pending WhatsApp Confirmations</span>
+<span class="text-xs text-error font-bold">Action Needed</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-2">Customers placed orders via website but have not confirmed delivery details on WhatsApp.</p>
+<button class="text-xs bg-primary-container text-white px-3 py-1.5 rounded font-label-md hover:bg-primary transition-colors">Review Queue</button>
+</div>
+<!-- Alert Item 2 -->
+<div class="p-3 bg-surface-container border border-outline-variant rounded-lg">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-md text-on-surface">5 Low Stock Products</span>
+<span class="text-xs text-error font-bold">Critical</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-2">Items like "Wireless Earbuds Pro" and "Smart Fitness Band" are running low on inventory.</p>
+<button class="text-xs bg-surface-container-highest text-on-surface px-3 py-1.5 rounded font-label-md hover:bg-outline-variant/30 transition-colors">Manage Inventory</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Orders Table Section -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden">
+<div class="p-6 border-b border-outline-variant flex items-center justify-between">
+<div>
+<h2 class="font-headline-sm text-on-surface">Recent Orders</h2>
+<p class="text-body-sm text-on-surface-variant">Latest transactions across all customer touchpoints</p>
+</div>
+<button class="text-primary font-label-md hover:underline flex items-center gap-1">
+            View All Orders
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-on-surface-variant font-label-md text-xs uppercase tracking-wider">
+<th class="py-3 px-6">Order Reference</th>
+<th class="py-3 px-6">Customer Name</th>
+<th class="py-3 px-6">Amount (PKR)</th>
+<th class="py-3 px-6">Channel</th>
+<th class="py-3 px-6">Status</th>
+<th class="py-3 px-6">Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-4 px-6 font-bold text-primary">YS-94821</td>
+<td class="py-4 px-6 text-on-surface">Muhammad Ahmed</td>
+<td class="py-4 px-6 text-on-surface">Rs. 4,500</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">
+                    Website -> WhatsApp
+                  </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                    Awaiting WhatsApp Confirmation
+                  </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant text-sm">24 Oct 2023, 14:22</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-4 px-6 font-bold text-primary">YS-94820</td>
+<td class="py-4 px-6 text-on-surface">Fatima Noor</td>
+<td class="py-4 px-6 text-on-surface">Rs. 12,800</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                    Direct WhatsApp
+                  </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                    Confirmed
+                  </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant text-sm">24 Oct 2023, 13:50</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-4 px-6 font-bold text-primary">YS-94819</td>
+<td class="py-4 px-6 text-on-surface">Zainab Khan</td>
+<td class="py-4 px-6 text-on-surface">Rs. 2,150</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">
+                    Website -> WhatsApp
+                  </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                    Shipped
+                  </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant text-sm">24 Oct 2023, 11:15</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-4 px-6 font-bold text-primary">YS-94818</td>
+<td class="py-4 px-6 text-on-surface">Bilal Ahmed</td>
+<td class="py-4 px-6 text-on-surface">Rs. 7,490</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800">
+                    Direct WhatsApp
+                  </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    Delivered
+                  </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant text-sm">23 Oct 2023, 18:05</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container/50 transition-colors">
+<td class="py-4 px-6 font-bold text-primary">YS-94817</td>
+<td class="py-4 px-6 text-on-surface">Ayesha Malik</td>
+<td class="py-4 px-6 text-on-surface">Rs. 3,200</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-primary-fixed text-on-primary-fixed">
+                    Website -> WhatsApp
+                  </span>
+</td>
+<td class="py-4 px-6">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                    Delivered
+                  </span>
+</td>
+<td class="py-4 px-6 text-on-surface-variant text-sm">23 Oct 2023, 16:40</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low px-gutter py-6 border-t border-outline-variant flex items-center justify-between text-on-surface-variant text-body-sm">
+<p>© 2023 YOUR STORE. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+</div>
+</footer>
+</div>
+</body></html>

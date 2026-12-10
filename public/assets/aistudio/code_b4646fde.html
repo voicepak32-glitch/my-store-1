@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin WhatsApp Orders - YOUR STORE</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed": "#8bf7cc",
+            "primary": "#001126",
+            "primary-container": "#14263d",
+            "on-primary-fixed-variant": "#374860",
+            "surface-container-high": "#e6e8eb",
+            "tertiary-fixed": "#ffdcbb",
+            "outline-variant": "#c4c6cd",
+            "error-container": "#ffdad6",
+            "surface": "#f7f9fc",
+            "surface-container-lowest": "#ffffff",
+            "surface-bright": "#f7f9fc",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed-variant": "#00513b",
+            "surface-dim": "#d8dadd",
+            "on-tertiary-fixed-variant": "#673d00",
+            "on-background": "#191c1e",
+            "secondary-fixed-dim": "#6edab1",
+            "on-tertiary-container": "#c57c18",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002116",
+            "on-tertiary-fixed": "#2b1700",
+            "outline": "#74777e",
+            "surface-container": "#eceef1",
+            "on-primary": "#ffffff",
+            "primary-fixed": "#d4e3ff",
+            "on-surface": "#191c1e",
+            "secondary-container": "#88f4c9",
+            "surface-tint": "#4e5f79",
+            "primary-fixed-dim": "#b6c8e5",
+            "on-primary-fixed": "#091c33",
+            "on-error": "#ffffff",
+            "inverse-primary": "#b6c8e5",
+            "on-error-container": "#93000a",
+            "secondary": "#006c4f",
+            "surface-container-highest": "#e0e3e6",
+            "on-surface-variant": "#44474d",
+            "surface-container-low": "#f2f4f7",
+            "tertiary-fixed-dim": "#ffb869",
+            "inverse-surface": "#2d3133",
+            "surface-variant": "#e0e3e6",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#7c8da9",
+            "on-secondary-container": "#007153",
+            "tertiary": "#1c0d00",
+            "inverse-on-surface": "#eff1f4",
+            "tertiary-container": "#391f00",
+            "background": "#f7f9fc"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "margin": "32px",
+            "space-xl": "32px",
+            "space-lg": "24px",
+            "gutter": "24px",
+            "space-sm": "8px",
+            "space-md": "16px",
+            "space-xs": "4px"
+          },
+          "fontFamily": {
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar Shell Mapping -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-inverse-primary shadow-sm w-full sticky top-0 z-30">
+<div class="flex flex-col justify-between w-full px-gutter max-w-[1440px] mx-auto h-16 flex-row items-center">
+<div class="flex items-center gap-space-lg">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">YOUR STORE</span>
+<span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full text-label-sm bg-secondary-container text-on-secondary-container">Admin Workspace</span>
+</div>
+<div class="hidden md:flex items-center flex-1 max-w-md mx-gutter">
+<div class="relative w-full">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:outline-none focus:border-primary" placeholder="Search orders, customers, WhatsApp refs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex items-center gap-space-sm bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-label-sm font-label-sm text-on-surface">Manual Sync Mode</span>
+</div>
+<div class="flex items-center gap-space-sm pl-2 border-l border-outline-variant">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md">AD</div>
+<div class="hidden lg:block text-left">
+<div class="text-label-md font-label-md leading-none">Admin User</div>
+<div class="text-body-sm text-on-surface-variant mt-0.5">Operations</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Layout Container -->
+<div class="flex-1 flex max-w-[1440px] w-full mx-auto">
+<!-- Admin Sidebar -->
+<aside class="hidden lg:flex flex-col w-64 bg-surface-container-low border-r border-outline-variant p-space-lg gap-space-xl">
+<nav class="flex flex-col gap-space-xs">
+<div class="text-label-sm font-label-sm text-on-surface-variant px-3 py-2 uppercase tracking-wider">Main Navigation</div>
+<a class="flex items-center gap-space-md px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-body-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-space-md px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">shopping_bag</span>
+<span class="text-body-md">Orders</span>
+</a>
+<a class="flex items-center gap-space-md px-3 py-2.5 rounded-lg bg-primary-container text-on-primary font-bold shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="text-body-md">WhatsApp Orders</span>
+<span class="ml-auto bg-secondary text-on-secondary px-2 py-0.5 rounded-full text-body-sm">24</span>
+</a>
+<a class="flex items-center gap-space-md px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-body-md">Products</span>
+</a>
+<a class="flex items-center gap-space-md px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-body-md">Customers</span>
+</a>
+</nav>
+<nav class="flex flex-col gap-space-xs mt-auto">
+<div class="text-label-sm font-label-sm text-on-surface-variant px-3 py-2 uppercase tracking-wider">System</div>
+<a class="flex items-center gap-space-md px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-body-md">Settings</span>
+</a>
+<a class="flex items-center gap-space-md px-3 py-2.5 rounded-lg text-error hover:bg-error-container/20 transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-body-md">Log out</span>
+</a>
+</nav>
+</aside>
+<!-- Content Canvas -->
+<main class="flex-1 flex flex-col p-gutter overflow-hidden">
+<!-- Top Banner / Notice -->
+<div class="bg-surface-container-lowest border border-outline-variant p-4 rounded-xl mb-gutter flex items-start gap-space-md shadow-sm">
+<div class="p-2 bg-secondary-container text-on-secondary-container rounded-lg">
+<span class="material-symbols-outlined">info</span>
+</div>
+<div>
+<h2 class="text-headline-sm font-headline-sm text-primary mb-1">WhatsApp Order Tracking Work Queue</h2>
+<p class="text-body-md text-on-surface-variant">
+            Explicit note: This is an admin tracking/work queue (no automated WhatsApp API live sync). Use the actions panel to manually verify messages and update customer order statuses accordingly.
+          </p>
+</div>
+</div>
+<!-- Filter Tabs -->
+<div class="flex items-center gap-2 overflow-x-auto pb-4 border-b border-outline-variant mb-gutter">
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary font-label-md flex items-center gap-2 shadow-sm whitespace-nowrap">
+<span>Website Handoff Pending</span>
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full text-body-sm font-bold">18</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md flex items-center gap-2 transition-colors whitespace-nowrap border border-outline-variant">
+<span>Direct WhatsApp Orders</span>
+<span class="bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded-full text-body-sm">6</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md flex items-center gap-2 transition-colors whitespace-nowrap border border-outline-variant">
+<span>Awaiting Reply</span>
+<span class="bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded-full text-body-sm">4</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md flex items-center gap-2 transition-colors whitespace-nowrap border border-outline-variant">
+<span>Confirmed</span>
+<span class="bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded-full text-body-sm">42</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-surface-container-low text-on-surface hover:bg-surface-container font-label-md flex items-center gap-2 transition-colors whitespace-nowrap border border-outline-variant">
+<span>All</span>
+<span class="bg-surface-container-highest text-on-surface-variant px-2 py-0.5 rounded-full text-body-sm">70</span>
+</button>
+</div>
+<!-- Two-Column Layout Workspace -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter flex-1 min-h-0">
+<!-- Left Column: Order / Conversation List -->
+<div class="lg:col-span-5 flex flex-col bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="p-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<span class="text-label-md font-label-md text-on-surface">Conversations Queue (18)</span>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">sort</span>
+<span class="text-body-sm">Newest first</span>
+</div>
+</div>
+<div class="overflow-y-auto flex-1 divide-y divide-outline-variant">
+<!-- Selected List Item (YS-94821) -->
+<div class="p-4 bg-primary-fixed/20 border-l-4 border-secondary cursor-pointer transition-all">
+<div class="flex items-center justify-between mb-1">
+<span class="font-bold text-primary">YS-94821</span>
+<span class="text-body-sm text-on-surface-variant">10:42 AM Today</span>
+</div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-on-surface">Muhammad Ali Khan</span>
+<span class="font-bold text-primary">Rs. 4,500</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-body-sm bg-secondary-fixed-dim/30 text-on-secondary-fixed font-label-sm">
+                  Website -> WhatsApp
+                </span>
+<span class="text-xs text-error font-semibold bg-error-container px-2 py-0.5 rounded">Awaiting WhatsApp Confirmation</span>
+</div>
+</div>
+<!-- Other List Items -->
+<div class="p-4 hover:bg-surface-container-low cursor-pointer transition-all">
+<div class="flex items-center justify-between mb-1">
+<span class="font-bold text-primary">YS-94820</span>
+<span class="text-body-sm text-on-surface-variant">09:15 AM Today</span>
+</div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-on-surface">Ayesha Malik</span>
+<span class="font-bold text-primary">Rs. 12,800</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-body-sm bg-surface-container text-on-surface-variant font-label-sm">
+                  Direct WhatsApp
+                </span>
+<span class="text-xs text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">Awaiting Reply</span>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-container-low cursor-pointer transition-all">
+<div class="flex items-center justify-between mb-1">
+<span class="font-bold text-primary">YS-94815</span>
+<span class="text-body-sm text-on-surface-variant">Yesterday</span>
+</div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-on-surface">Usman Tariq</span>
+<span class="font-bold text-primary">Rs. 3,200</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-body-sm bg-secondary-fixed-dim/30 text-on-secondary-fixed font-label-sm">
+                  Website -> WhatsApp
+                </span>
+<span class="text-xs text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">Awaiting WhatsApp Confirmation</span>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-container-low cursor-pointer transition-all">
+<div class="flex items-center justify-between mb-1">
+<span class="font-bold text-primary">YS-94811</span>
+<span class="text-body-sm text-on-surface-variant">Yesterday</span>
+</div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-on-surface">Fatima Noor</span>
+<span class="font-bold text-primary">Rs. 7,900</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-body-sm bg-surface-container text-on-surface-variant font-label-sm">
+                  Direct WhatsApp
+                </span>
+<span class="text-xs text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">Awaiting Reply</span>
+</div>
+</div>
+<div class="p-4 hover:bg-surface-container-low cursor-pointer transition-all">
+<div class="flex items-center justify-between mb-1">
+<span class="font-bold text-primary">YS-94805</span>
+<span class="text-body-sm text-on-surface-variant">2 days ago</span>
+</div>
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-md text-on-surface">Bilal Ahmed</span>
+<span class="font-bold text-primary">Rs. 15,400</span>
+</div>
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-body-sm bg-secondary-fixed-dim/30 text-on-secondary-fixed font-label-sm">
+                  Website -> WhatsApp
+                </span>
+<span class="text-xs text-on-surface-variant bg-surface-container px-2 py-0.5 rounded">Awaiting WhatsApp Confirmation</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Selected Order Detail Preview -->
+<div class="lg:col-span-7 flex flex-col bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<!-- Detail Panel Header -->
+<div class="p-4 border-b border-outline-variant bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="text-headline-sm font-headline-sm text-primary">YS-94821</span>
+<span class="inline-flex items-center px-2.5 py-1 rounded-full text-label-sm bg-secondary text-on-secondary">Website -> WhatsApp</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+<span>Copy Summary</span>
+</button>
+</div>
+</div>
+<!-- Detail Panel Content -->
+<div class="overflow-y-auto flex-1 p-space-lg space-y-space-lg">
+<!-- Customer & Address Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Customer Details</div>
+<div class="font-headline-sm text-primary mb-1">Muhammad Ali Khan</div>
+<div class="text-body-md text-on-surface flex items-center gap-1.5 mb-1">
+<span class="material-symbols-outlined text-sm text-secondary">phone</span>
+<span>+92 300 1234567</span>
+</div>
+<div class="text-body-sm text-on-surface-variant">Verified WhatsApp Account</div>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider mb-2">Shipping Address</div>
+<div class="text-body-md text-on-surface font-medium mb-1">House 42, Street 15, Sector F-8/2</div>
+<div class="text-body-sm text-on-surface-variant">Islamabad, Pakistan</div>
+<div class="text-body-sm text-secondary font-medium mt-1">Cash on Delivery (COD)</div>
+</div>
+</div>
+<!-- Item Summary -->
+<div class="border border-outline-variant rounded-lg overflow-hidden">
+<div class="bg-surface-container-low px-4 py-2.5 border-b border-outline-variant font-label-md text-on-surface">Order Item Summary</div>
+<div class="p-4 space-y-3">
+<div class="flex items-center justify-between pb-3 border-b border-outline-variant">
+<div class="flex items-center gap-3">
+<img class="w-12 h-12 object-cover rounded-md border border-outline-variant" data-alt="Product photograph of a premium wireless noise-canceling headphone in matte black finish, resting on a clean concrete surface under soft directional studio lighting. The image emphasizes the modern tech aesthetic with sharp focus and deep contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGRQ0f51T7oP5VQ08S7avQqvXRfN0sz-GpO4RLaB7tSuPNCDB3Qbfekxndvo-ZpVxvuxn7CQdFcDA9uLtBzwyNEiCtgSB5KgdvhqN6EzsUsRPvJo_5Flh9DyhxzhY_LbmqxpguagNjDclX8P05yBsm1D6kY47S9nu1phkH7VAzfVWoCrstUaIUEIxFgSDyKkyliD2lDt0NZCNv4vfFejJO8vUp9OnS_91jT47X99AR"/>
+<div>
+<div class="font-medium text-primary">UltraSound Pro Wireless Headphones</div>
+<div class="text-body-sm text-on-surface-variant">Color: Matte Black | Qty: 1</div>
+</div>
+</div>
+<div class="font-bold text-primary">Rs. 4,500</div>
+</div>
+</div>
+<div class="bg-surface-container-low px-4 py-3 flex items-center justify-between border-t border-outline-variant">
+<span class="font-label-md text-on-surface">Total Amount</span>
+<span class="text-headline-sm font-headline-sm text-primary">Rs. 4,500</span>
+</div>
+</div>
+<!-- WhatsApp Message Preview -->
+<div class="border border-outline-variant rounded-lg overflow-hidden">
+<div class="bg-surface-container-low px-4 py-2.5 border-b border-outline-variant flex items-center justify-between">
+<span class="font-label-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span>WhatsApp Handoff Message Preview</span>
+</span>
+<span class="text-body-sm text-on-surface-variant">Generated from cart</span>
+</div>
+<div class="p-4 bg-surface text-on-surface font-body-sm whitespace-pre-line border-l-4 border-secondary font-mono">
+                "Hello! I would like to confirm my order from YOUR STORE.
+                
+                Order Ref: YS-94821
+                Item: UltraSound Pro Wireless Headphones (Rs. 4,500)
+                Shipping Address: House 42, Street 15, Sector F-8/2, Islamabad
+                Payment Method: Cash on Delivery
+                
+                Please confirm dispatch!"
+              </div>
+</div>
+<!-- Admin Internal Notes -->
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Internal Admin Notes</span>
+<button class="text-secondary text-body-sm font-medium hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">add</span> Add Note
+                </button>
+</div>
+<div class="text-body-md text-on-surface bg-surface-container-lowest p-3 rounded border border-outline-variant mb-2">
+<div class="flex items-center justify-between text-body-sm text-on-surface-variant mb-1">
+<span class="font-medium text-primary">Admin User (Operations)</span>
+<span>10:45 AM Today</span>
+</div>
+                Customer reached via website checkout handoff button. Awaiting manual confirmation reply on WhatsApp.
+              </div>
+</div>
+</div>
+<!-- Action Footer Bar -->
+<div class="p-4 border-t border-outline-variant bg-surface-container-low flex flex-wrap items-center justify-between gap-3">
+<div class="flex items-center gap-2">
+<button class="px-4 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-sm">sticky_note_2</span>
+<span>Add Note</span>
+</button>
+<button class="px-4 py-2.5 bg-surface-container-lowest border border-outline-variant rounded-lg text-label-md font-label-md text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>Mark WhatsApp Message Received</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<a class="px-4 py-2.5 bg-[#25D366] text-white rounded-lg text-label-md font-label-md hover:opacity-90 transition-opacity flex items-center gap-2 shadow-sm" href="https://wa.me/923001234567" target="_blank">
+<span class="material-symbols-outlined text-sm">open_in_new</span>
+<span>Open WhatsApp Chat</span>
+</a>
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-lg text-label-md font-label-md hover:opacity-90 transition-opacity flex items-center gap-2 shadow-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">done_all</span>
+<span>Confirm Order</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer Shell Mapping -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low text-primary dark:text-inverse-primary border-t border-outline-variant w-full">
+<div class="flex flex-col md:flex-row items-center justify-between w-full px-gutter py-margin max-w-[1440px] mx-auto gap-4">
+<div class="flex items-center gap-space-lg">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary">YOUR STORE</span>
+<span class="text-body-sm text-on-surface-variant">© 2023 YOUR STORE. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap items-center gap-space-md text-label-sm font-label-sm text-on-surface-variant">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">FAQ</a>
+<a class="hover:text-primary transition-colors" href="#">Store Locator</a>
+</div>
+</div>
+</footer>
+</body></html>

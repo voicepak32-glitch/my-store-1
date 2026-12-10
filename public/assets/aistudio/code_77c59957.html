@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>YOUR STORE - Electronics</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container": "#eceef1",
+            "on-secondary-container": "#007153",
+            "on-secondary-fixed": "#002116",
+            "secondary-container": "#88f4c9",
+            "on-primary-container": "#7c8da9",
+            "surface-bright": "#f7f9fc",
+            "on-tertiary-fixed": "#2b1700",
+            "tertiary-fixed-dim": "#ffb869",
+            "on-error": "#ffffff",
+            "primary-fixed-dim": "#b6c8e5",
+            "inverse-primary": "#b6c8e5",
+            "tertiary-container": "#391f00",
+            "on-surface-variant": "#44474d",
+            "surface-tint": "#4e5f79",
+            "surface": "#f7f9fc",
+            "secondary-fixed": "#8bf7cc",
+            "primary": "#001126",
+            "outline": "#74777e",
+            "on-tertiary-fixed-variant": "#673d00",
+            "surface-variant": "#e0e3e6",
+            "on-secondary-fixed-variant": "#00513b",
+            "tertiary-fixed": "#ffdcbb",
+            "secondary-fixed-dim": "#6edab1",
+            "surface-container-highest": "#e0e3e6",
+            "inverse-on-surface": "#eff1f4",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#374860",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "on-primary": "#ffffff",
+            "outline-variant": "#c4c6cd",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#091c33",
+            "surface-container-high": "#e6e8eb",
+            "surface-container-low": "#f2f4f7",
+            "on-background": "#191c1e",
+            "on-error-container": "#93000a",
+            "surface-dim": "#d8dadd",
+            "on-surface": "#191c1e",
+            "background": "#f7f9fc",
+            "primary-container": "#14263d",
+            "inverse-surface": "#2d3133",
+            "on-tertiary-container": "#c57c18",
+            "secondary": "#006c4f",
+            "primary-fixed": "#d4e3ff",
+            "tertiary": "#1c0d00",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-sm": "8px",
+            "space-lg": "24px",
+            "space-md": "16px",
+            "gutter": "24px",
+            "margin": "32px",
+            "space-xs": "4px",
+            "space-xl": "32px"
+          },
+          "fontFamily": {
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-background text-on-background font-body-md h-full flex flex-col justify-between antialiased selection:bg-secondary/20 selection:text-secondary">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface shadow-sm sticky top-0 z-50">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto py-3">
+<div class="flex items-center justify-between gap-4">
+<!-- Brand Logo -->
+<div class="flex items-center gap-6">
+<a class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight" href="#">YOUR STORE</a>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Electronics</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Fashion</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Groceries</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Home & Living</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-label-md font-label-md" href="#">Beauty</a>
+</nav>
+</div>
+<!-- Search Bar & Actions -->
+<div class="flex items-center gap-3">
+<div class="relative hidden lg:block w-64">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg pl-9 pr-4 py-1.5 text-body-sm text-on-surface focus:outline-none focus:border-primary transition-colors" placeholder="Search products..." type="text"/>
+</div>
+<a class="flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors px-2 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<span class="hidden sm:inline text-label-sm font-label-sm">Wishlist</span>
+</a>
+<a class="flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors px-2 py-1 rounded-lg" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="hidden sm:inline text-label-sm font-label-sm">Account</span>
+</a>
+<a class="relative flex items-center justify-center p-2 text-on-surface-variant hover:text-primary transition-colors rounded-lg bg-surface-container-low" href="#">
+<span class="material-symbols-outlined">shopping_cart</span>
+<span class="absolute -top-1 -right-1 bg-[#0B8F6B] text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">3</span>
+</a>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-7xl mx-auto px-gutter py-margin">
+<!-- Breadcrumb -->
+<nav class="flex items-center gap-2 text-body-sm text-on-surface-variant mb-6">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-medium">Electronics</span>
+</nav>
+<!-- Category Banner -->
+<div class="relative rounded-xl overflow-hidden mb-8 bg-[#14263D] text-white p-8 md:p-12 shadow-sm flex flex-col md:flex-row items-center justify-between gap-6" data-alt="A sophisticated banner featuring a modern electronics showcase with high-end smartphones, wireless headphones, and smart home gadgets arranged on a sleek slate-gray surface. Dramatic cool blue and emerald accent lighting creates a high-tech corporate atmosphere with soft reflections and clean minimal styling." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAAeJvc3AmbzdLyBOPQHfn5aoZG6qRSk_EatDK1_nSStcR9SC-OC7KNv90NVHIZhQIaU9u2Gl-bhiugmyEF9BsPUuoGhzKxy2NeM76PI6XZbXErXNBfebZBP98AR-Eg35LnG1r6JwNBH9uaxS875R424Fb2O9TTDK8l8zaKnqoc1dwKt_r0EQa4qBOdR_jV3P9nMU1jDrMG9MFv2pXJ2A-3JkcQs1Chh4p_uAPARlVm')">
+<div class="absolute inset-0 bg-gradient-to-r from-[#14263D] via-[#14263D]/90 to-transparent z-0"></div>
+<div class="relative z-10 max-w-xl">
+<span class="inline-block bg-[#0B8F6B] text-white text-label-sm px-3 py-1 rounded-full mb-3 font-semibold">Official Store Warranty</span>
+<h1 class="text-headline-lg font-headline-lg text-white mb-3">Electronics & Gadgets</h1>
+<p class="text-body-lg text-surface-container-high/90 mb-4 leading-relaxed">
+          Discover authentic smartphones, immersive audio gear, and cutting-edge home appliances sourced directly from verified global and Pakistani distributors.
+        </p>
+<div class="flex items-center gap-4 text-body-sm text-surface-container">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-[#0B8F6B]">verified</span> 100% Genuine</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-[#0B8F6B]">local_shipping</span> Nationwide Delivery</span>
+</div>
+</div>
+<div class="relative z-10 hidden md:block">
+<div class="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 text-center">
+<span class="block text-2xl font-bold mb-1">1,240+</span>
+<span class="text-body-sm text-surface-container">Products Available</span>
+</div>
+</div>
+</div>
+<!-- Result Count & Sort Control -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-outline-variant">
+<div>
+<h2 class="text-headline-sm font-headline-sm text-on-surface">Electronics Catalog</h2>
+<p class="text-body-sm text-on-surface-variant">Showing 1–12 of 1,240 results</p>
+</div>
+<div class="flex items-center gap-3">
+<label class="text-label-md text-on-surface-variant whitespace-nowrap" for="sort">Sort by:</label>
+<select class="bg-surface-container-low border border-outline-variant rounded-lg px-3 py-2 text-body-md text-on-surface focus:outline-none focus:border-primary transition-colors" id="sort">
+<option>Most Popular</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Customer Rating</option>
+<option>Newest Arrivals</option>
+</select>
+</div>
+</div>
+<!-- Active Filter Chips -->
+<div class="flex flex-wrap items-center gap-2 mb-8">
+<span class="text-body-sm text-on-surface-variant mr-2">Active Filters:</span>
+<div class="inline-flex items-center gap-1.5 bg-surface-container-high text-on-surface px-3 py-1 rounded-full text-label-sm border border-outline-variant">
+<span>PKR 10,000 - PKR 150,000</span>
+<button class="hover:text-error transition-colors"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+<div class="inline-flex items-center gap-1.5 bg-surface-container-high text-on-surface px-3 py-1 rounded-full text-label-sm border border-outline-variant">
+<span>Samsung & Apple</span>
+<button class="hover:text-error transition-colors"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+<div class="inline-flex items-center gap-1.5 bg-surface-container-high text-on-surface px-3 py-1 rounded-full text-label-sm border border-outline-variant">
+<span>In Stock</span>
+<button class="hover:text-error transition-colors"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+<button class="text-body-sm text-[#0B8F6B] hover:underline ml-2 font-medium">Clear All</button>
+</div>
+<!-- Main Grid Layout (Sidebar + Product Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+<!-- Left Filter Sidebar -->
+<aside class="lg:col-span-1 space-y-6">
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-6 shadow-sm">
+<div class="flex items-center justify-between pb-4 mb-4 border-b border-outline-variant">
+<h3 class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">tune</span> Filters
+            </h3>
+<button class="text-body-sm text-on-surface-variant hover:text-primary">Reset</button>
+</div>
+<!-- Price Range Filter -->
+<div class="mb-6 pb-6 border-b border-outline-variant">
+<h4 class="text-label-md font-label-md text-on-surface mb-3">Price Range (PKR)</h4>
+<div class="space-y-3">
+<div class="flex items-center gap-2">
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-body-sm text-on-surface" placeholder="Min" type="number" value="5000"/>
+<span class="text-on-surface-variant">-</span>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg px-3 py-1.5 text-body-sm text-on-surface" placeholder="Max" type="number" value="250000"/>
+</div>
+<input class="w-full accent-[#0B8F6B]" max="300000" min="0" type="range" value="150000"/>
+</div>
+</div>
+<!-- Availability Filter -->
+<div class="mb-6 pb-6 border-b border-outline-variant">
+<h4 class="text-label-md font-label-md text-on-surface mb-3">Availability</h4>
+<div class="space-y-2.5">
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="text-body-sm text-on-surface">In Stock (1,150)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Pre-Order (90)</span>
+</label>
+</div>
+</div>
+<!-- Brand Filter -->
+<div class="mb-6 pb-6 border-b border-outline-variant">
+<h4 class="text-label-md font-label-md text-on-surface mb-3">Brand</h4>
+<div class="space-y-2.5">
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Samsung (420)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Apple (310)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Xiaomi (250)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Sony (180)</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Anker (80)</span>
+</label>
+</div>
+</div>
+<!-- Rating Filter -->
+<div class="mb-6 pb-6 border-b border-outline-variant">
+<h4 class="text-label-md font-label-md text-on-surface mb-3">Rating</h4>
+<div class="space-y-2.5">
+<label class="flex items-center gap-3 cursor-pointer">
+<input checked="" class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="flex items-center text-body-sm text-on-surface">
+<span class="text-amber-500 flex mr-1">★★★★☆</span> & Up
+                </span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="flex items-center text-body-sm text-on-surface">
+<span class="text-amber-500 flex mr-1">★★★☆☆</span> & Up
+                </span>
+</label>
+</div>
+</div>
+<!-- Attributes Filter -->
+<div>
+<h4 class="text-label-md font-label-md text-on-surface mb-3">Connectivity</h4>
+<div class="space-y-2.5">
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="text-body-sm text-on-surface">5G Enabled</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Wireless Charging</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer">
+<input class="rounded border-outline-variant text-[#0B8F6B] focus:ring-[#0B8F6B]" type="checkbox"/>
+<span class="text-body-sm text-on-surface">Active Noise Cancellation</span>
+</label>
+</div>
+</div>
+</div>
+</aside>
+<!-- 3-Column Product Grid -->
+<div class="lg:col-span-3">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Product Card 1 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="relative bg-surface-container-low aspect-square overflow-hidden">
+<span class="absolute top-3 left-3 z-10 bg-[#0B8F6B] text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Best Seller</span>
+<button class="absolute top-3 right-3 z-10 p-2 bg-white/80 backdrop-blur-sm rounded-full text-on-surface hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span>
+</button>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-300" data-alt="A sleek flagship smartphone in cosmic black resting on a minimal textured surface with soft studio lighting, showcasing triple camera lenses and a vibrant OLED screen." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhToQbgVznST25cga-MnLMuhRxSt9Z4FL47lBwYiXxdTM-wKt45k_aaU_Yw-_A0EStODVbPUv-boJP1viJR6_zJiVknLKU5vUxJTVPrRHXb5YT9N3sFs9sLkCAT2ks5y49fyNBSI1You95Uh2zpij7QPlueYkozBVUaMTETy9s9gul543wUWJy16Snz8U5g5KGluHMEmrLfDA37VCefRT4u6tt-1OeSC1Ehj5d6nUF')"></div>
+</div>
+<div class="p-5 flex flex-col flex-grow justify-between">
+<div>
+<span class="text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">Samsung</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mt-1 mb-2 line-clamp-2">Galaxy S24 Ultra 5G (12GB/256GB)</h3>
+<div class="flex items-center gap-1.5 mb-3">
+<div class="flex text-amber-500 text-xs">★★★★★</div>
+<span class="text-body-sm text-on-surface-variant">(142)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-headline-sm font-bold text-primary">PKR 349,999</span>
+<span class="text-body-sm text-on-surface-variant line-through">PKR 385,000</span>
+</div>
+<button class="w-full bg-[#14263D] hover:bg-primary text-white font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors text-label-md">
+<span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+                </button>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="relative bg-surface-container-low aspect-square overflow-hidden">
+<span class="absolute top-3 left-3 z-10 bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">New Launch</span>
+<button class="absolute top-3 right-3 z-10 p-2 bg-white/80 backdrop-blur-sm rounded-full text-on-surface hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span>
+</button>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-300" data-alt="Premium wireless noise-canceling headphones in matte silver finish displayed cleanly against a neutral studio backdrop with soft atmospheric lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCKc_gVFgYEMC9Z5rWGsjJBy-oa2mL7uJBzRUBuQBg6kNo4S5niDGJxT0jFBBZqTR7mu0MhISmHF2y-gTMRUTdV2jiK76rmVAt6bQlCUQDtw8VoLeY2OZj1HscujVdhLfI6aoafWW0ZnfpSTf6s0wT5Fla2AtYc4PC9hXZFSB8ueBjSH1lzJlLn8a7kCI0UZ48AoputT2cjkeznbFURE7U2T-cySFu68QBSBk3Zakj5')"></div>
+</div>
+<div class="p-5 flex flex-col flex-grow justify-between">
+<div>
+<span class="text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">Sony</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mt-1 mb-2 line-clamp-2">WH-1000XM5 Wireless Headphones</h3>
+<div class="flex items-center gap-1.5 mb-3">
+<div class="flex text-amber-500 text-xs">★★★★★</div>
+<span class="text-body-sm text-on-surface-variant">(98)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-headline-sm font-bold text-primary">PKR 98,500</span>
+<span class="text-body-sm text-on-surface-variant line-through">PKR 110,000</span>
+</div>
+<button class="w-full bg-[#14263D] hover:bg-primary text-white font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors text-label-md">
+<span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+                </button>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="relative bg-surface-container-low aspect-square overflow-hidden">
+<span class="absolute top-3 left-3 z-10 bg-[#0B8F6B] text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">10% Off</span>
+<button class="absolute top-3 right-3 z-10 p-2 bg-white/80 backdrop-blur-sm rounded-full text-on-surface hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span>
+</button>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-300" data-alt="High-performance smartwatch with a vibrant round OLED display and durable titanium case, photographed on a clean modern desk setup." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCpy8LoYU0FoWPbURPGZwDgSwsOiNHnsLKW7cYrWr3xKK_NK7cRlfyZibYuKXkhpQ0C1hK9Tm8239K7EjblPb3pn4HdthOt2Zht9WDQRbMIcWHHCeURiAoYvR3vgxXl_fQutDadfm3Xta1cJ33VXptrgjLz2e105IUD9t8KVBrSSvkBohYK9yKfEpR5Sh1PlegdsBIAQSQJY8vph9xpxwluL7L_TbA50Z5pqypqSQrg')"></div>
+</div>
+<div class="p-5 flex flex-col flex-grow justify-between">
+<div>
+<span class="text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">Apple</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mt-1 mb-2 line-clamp-2">Apple Watch Series 9 (GPS 45mm)</h3>
+<div class="flex items-center gap-1.5 mb-3">
+<div class="flex text-amber-500 text-xs">★★★★☆</div>
+<span class="text-body-sm text-on-surface-variant">(64)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-headline-sm font-bold text-primary">PKR 145,000</span>
+<span class="text-body-sm text-on-surface-variant line-through">PKR 160,000</span>
+</div>
+<button class="w-full bg-[#14263D] hover:bg-primary text-white font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors text-label-md">
+<span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+                </button>
+</div>
+</div>
+</div>
+<!-- Product Card 4 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="relative bg-surface-container-low aspect-square overflow-hidden">
+<button class="absolute top-3 right-3 z-10 p-2 bg-white/80 backdrop-blur-sm rounded-full text-on-surface hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span>
+</button>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-300" data-alt="Compact portable bluetooth speaker in rugged charcoal mesh fabric, captured in bright natural daylight with crisp details." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC2yIarxcF_VgwdD3x0k6BOgzE_gx0m3GdBR9Tlc1geAKZsk0ykEmp_2dgoh-gNrMSesj7k8mHsk1sFWYZG4vf5S6w7u8lp67jQreTxEt0cyruP8HN6ZqMb94diNKLe9jLR8E6STaRX1KnU3D6kidr3uUW5ITdJzTQjxEu5ng5-A2b8qqbLCd31dKtHiW6HZDQZ_QXjQlU6netm8g_0mr9eTInYwusg8AwIFiBNNY1j')"></div>
+</div>
+<div class="p-5 flex flex-col flex-grow justify-between">
+<div>
+<span class="text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">JBL</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mt-1 mb-2 line-clamp-2">Charge 5 Portable Waterproof Speaker</h3>
+<div class="flex items-center gap-1.5 mb-3">
+<div class="flex text-amber-500 text-xs">★★★★★</div>
+<span class="text-body-sm text-on-surface-variant">(210)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-headline-sm font-bold text-primary">PKR 48,000</span>
+</div>
+<button class="w-full bg-[#14263D] hover:bg-primary text-white font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors text-label-md">
+<span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+                </button>
+</div>
+</div>
+</div>
+<!-- Product Card 5 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="relative bg-surface-container-low aspect-square overflow-hidden">
+<span class="absolute top-3 left-3 z-10 bg-[#0B8F6B] text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Top Rated</span>
+<button class="absolute top-3 right-3 z-10 p-2 bg-white/80 backdrop-blur-sm rounded-full text-on-surface hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span>
+</button>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-300" data-alt="Slim professional laptop with backlit keyboard and aluminum chassis shown open on a clean wooden workspace." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCp2vq76n7XgKB-0woMNycbd6Y1zQyFT9tMcnsexN-00aqWwEWD_Njqdpxflsm7UzFu8K9SBBZlM08b0ja9XC7kgB_5yo8o8nygp9jIb0FkTscUIfgxEtuJTDaDXSSf_fcCkbeLuk19-i5jmIh2ymIXdORjCxbo3iPFke8O41BYavcZO5WjOG1Qg3D-E8h0XQFNsJZ_ozxnVFqpaQfDCPOapDfqV0-U7EB9g-Og6G8W')"></div>
+</div>
+<div class="p-5 flex flex-col flex-grow justify-between">
+<div>
+<span class="text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">Apple</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mt-1 mb-2 line-clamp-2">MacBook Pro 14" M3 Pro (18GB/512GB)</h3>
+<div class="flex items-center gap-1.5 mb-3">
+<div class="flex text-amber-500 text-xs">★★★★★</div>
+<span class="text-body-sm text-on-surface-variant">(85)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-headline-sm font-bold text-primary">PKR 585,000</span>
+<span class="text-body-sm text-on-surface-variant line-through">PKR 620,000</span>
+</div>
+<button class="w-full bg-[#14263D] hover:bg-primary text-white font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors text-label-md">
+<span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+                </button>
+</div>
+</div>
+</div>
+<!-- Product Card 6 -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between group">
+<div class="relative bg-surface-container-low aspect-square overflow-hidden">
+<button class="absolute top-3 right-3 z-10 p-2 bg-white/80 backdrop-blur-sm rounded-full text-on-surface hover:text-error transition-colors">
+<span class="material-symbols-outlined text-sm">favorite</span>
+</button>
+<div class="w-full h-full bg-cover bg-center group-hover:scale-105 transition-transform duration-300" data-alt="True wireless earbuds in a compact charging case with glossy white finish and ergonomic design." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOyeSOiBAeUowMOU9Vid6gQkkIMRLclPgRvV11WoN15Od8QqidItipA9piFKJ9gPYMrJHKMg5K7adAVqaB625xajYNel9AVxGqT4rXALBo4tA-z9zN-EoMe76XA_mkf-w4s2UVw6luKOepXeBNa7AJmXeCPCFp4QxZ0uop3nqBEESLqh0rJXeZMaaXxAfcRQqejB3fltv-AUf4FzcxdydNKRdJ8WmOm64VtXUPuB8-')"></div>
+</div>
+<div class="p-5 flex flex-col flex-grow justify-between">
+<div>
+<span class="text-[11px] uppercase tracking-wider text-on-surface-variant font-semibold">Xiaomi</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface mt-1 mb-2 line-clamp-2">Redmi Buds 5 Pro Active Noise Cancellation</h3>
+<div class="flex items-center gap-1.5 mb-3">
+<div class="flex text-amber-500 text-xs">★★★★☆</div>
+<span class="text-body-sm text-on-surface-variant">(112)</span>
+</div>
+</div>
+<div>
+<div class="flex items-baseline gap-2 mb-4">
+<span class="text-headline-sm font-bold text-primary">PKR 14,999</span>
+</div>
+<button class="w-full bg-[#14263D] hover:bg-primary text-white font-medium py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition-colors text-label-md">
+<span class="material-symbols-outlined text-sm">shopping_cart</span> Add to Cart
+                </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pagination / Load More -->
+<div class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface-container-lowest border border-outline-variant p-6 rounded-xl shadow-sm">
+<p class="text-body-sm text-on-surface-variant">Showing <span class="font-medium text-on-surface">6</span> of <span class="font-medium text-on-surface">1,240</span> products</p>
+<div class="flex items-center gap-2">
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-body-sm text-on-surface-variant hover:border-primary disabled:opacity-50" disabled="">Previous</button>
+<button class="w-9 h-9 bg-primary text-white rounded-lg text-body-sm font-medium flex items-center justify-center">1</button>
+<button class="w-9 h-9 hover:bg-surface-container rounded-lg text-body-sm font-medium flex items-center justify-center text-on-surface">2</button>
+<button class="w-9 h-9 hover:bg-surface-container rounded-lg text-body-sm font-medium flex items-center justify-center text-on-surface">3</button>
+<span class="text-on-surface-variant">...</span>
+<button class="w-9 h-9 hover:bg-surface-container rounded-lg text-body-sm font-medium flex items-center justify-center text-on-surface">104</button>
+<button class="px-4 py-2 border border-outline-variant rounded-lg text-body-sm text-on-surface hover:border-primary">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant mt-20">
+<div class="flex flex-col justify-between w-full px-gutter py-margin max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+<div>
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight block mb-4">YOUR STORE</span>
+<p class="text-body-sm text-on-surface-variant leading-relaxed mb-4">
+            Pakistan’s premier multi-category retail platform delivering authenticity, speed, and premium customer service nationwide.
+          </p>
+<div class="flex items-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg">public</span>
+<span class="text-body-sm">Lahore, Karachi, Islamabad</span>
+</div>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-4">Quick Links</h4>
+<ul class="space-y-2.5">
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Contact Us</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-4">Customer Support</h4>
+<ul class="space-y-2.5">
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">FAQ</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Store Locator</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Order Tracking</a></li>
+<li><a class="text-body-sm text-on-surface-variant hover:text-primary transition-colors" href="#">Returns & Refunds</a></li>
+</ul>
+</div>
+<div>
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-4">Newsletter</h4>
+<p class="text-body-sm text-on-surface-variant mb-3">Subscribe to get special offers and once-in-a-lifetime deals.</p>
+<div class="flex gap-2">
+<input class="bg-surface-container-lowest border border-outline-variant rounded-lg px-3 py-2 text-body-sm w-full focus:outline-none focus:border-primary" placeholder="Your email address" type="email"/>
+<button class="bg-[#0B8F6B] hover:bg-[#087456] text-white px-4 py-2 rounded-lg text-label-md font-medium transition-colors">Join</button>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-outline-variant gap-4">
+<p class="text-label-sm text-on-surface-variant">© 2023 YOUR STORE. All rights reserved.</p>
+<div class="flex items-center gap-6">
+<a class="text-label-sm text-on-surface-variant hover:text-primary" href="#">Privacy Policy</a>
+<a class="text-label-sm text-on-surface-variant hover:text-primary" href="#">Terms of Service</a>
+<a class="text-label-sm text-on-surface-variant hover:text-primary" href="#">Security</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

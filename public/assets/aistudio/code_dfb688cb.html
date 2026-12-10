@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Products Catalogue - YOUR STORE Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d8dadd",
+            "on-secondary-container": "#007153",
+            "tertiary-fixed-dim": "#ffb869",
+            "inverse-on-surface": "#eff1f4",
+            "surface-bright": "#f7f9fc",
+            "surface": "#f7f9fc",
+            "tertiary": "#1c0d00",
+            "surface-container-high": "#e6e8eb",
+            "on-surface-variant": "#44474d",
+            "surface-variant": "#e0e3e6",
+            "on-surface": "#191c1e",
+            "on-primary-fixed-variant": "#374860",
+            "primary-fixed-dim": "#b6c8e5",
+            "secondary-fixed": "#8bf7cc",
+            "on-primary-fixed": "#091c33",
+            "secondary-fixed-dim": "#6edab1",
+            "on-background": "#191c1e",
+            "primary-container": "#14263d",
+            "on-tertiary-fixed": "#2b1700",
+            "tertiary-container": "#391f00",
+            "secondary": "#006c4f",
+            "on-secondary-fixed-variant": "#00513b",
+            "surface-tint": "#4e5f79",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f2f4f7",
+            "on-tertiary-fixed-variant": "#673d00",
+            "secondary-container": "#88f4c9",
+            "primary": "#001126",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e0e3e6",
+            "inverse-primary": "#b6c8e5",
+            "on-secondary": "#ffffff",
+            "outline": "#74777e",
+            "on-primary-container": "#7c8da9",
+            "surface-container": "#eceef1",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002116",
+            "inverse-surface": "#2d3133",
+            "outline-variant": "#c4c6cd",
+            "background": "#f7f9fc",
+            "tertiary-fixed": "#ffdcbb",
+            "on-error": "#ffffff",
+            "primary-fixed": "#d4e3ff",
+            "on-tertiary-container": "#c57c18"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "margin": "32px",
+            "space-md": "16px",
+            "gutter": "24px",
+            "space-sm": "8px",
+            "space-xs": "4px",
+            "space-xl": "32px"
+          },
+          "fontFamily": {
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface text-primary dark:text-inverse-primary shadow-sm sticky top-0 z-30">
+<div class="flex flex-col justify-between w-full px-gutter max-w-7xl mx-auto h-16 flex-row items-center">
+<div class="flex items-center gap-4">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">YOUR STORE</span>
+<span class="text-xs bg-surface-container px-2 py-1 rounded text-on-surface-variant font-label-sm border border-outline-variant">Admin Workspace</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="pl-9 pr-4 py-1.5 text-body-md bg-surface-container-low border border-outline-variant rounded-lg focus:outline-none focus:border-primary w-64" placeholder="Global search..." type="text"/>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full text-on-surface-variant transition-colors" data-icon="notifications">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="flex items-center gap-3 pl-2 border-l border-outline-variant">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center font-label-md">AS</div>
+<div class="hidden md:block text-left">
+<div class="text-label-md font-label-md leading-none">Admin Staff</div>
+<div class="text-body-sm text-on-surface-variant mt-0.5">Lahore Hub</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="flex-1 flex max-w-7xl w-full mx-auto">
+<!-- Persistent Admin Sidebar -->
+<aside class="w-64 bg-surface-container-low border-r border-outline-variant hidden md:flex flex-col justify-between py-6 px-4 shrink-0">
+<nav class="space-y-1">
+<div class="px-3 pb-2 text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Main Navigation</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary-container text-on-primary transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-label-md font-label-md">Products Catalogue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">orders</span>
+<span class="text-label-md font-label-md">Orders</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-label-md font-label-md">Customers</span>
+</a>
+<div class="pt-6 px-3 pb-2 text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Configuration</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">local_shipping</span>
+<span class="text-label-md font-label-md">Shipping (TCS/Leopard)</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-label-md font-label-md">Payment Gateways</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Store Settings</span>
+</a>
+</nav>
+<div class="px-3 py-3 bg-surface-container rounded-lg border border-outline-variant">
+<div class="flex items-center justify-between text-body-sm mb-1">
+<span class="text-on-surface-variant">System Status</span>
+<span class="inline-flex items-center gap-1 text-secondary font-semibold"><span class="w-2 h-2 rounded-full bg-secondary"></span> Operational</span>
+</div>
+<div class="text-body-sm text-on-surface-variant">PKR Currency Sync: Active</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 px-4 md:px-8 py-8 overflow-x-hidden">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h1 class="text-headline-md font-headline-md text-on-surface">Products Catalogue</h1>
+<p class="text-body-md text-on-surface-variant mt-1">Manage stock inventory, pricing in PKR, and product visibility across Pakistan stores.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-surface-container-high hover:bg-surface-container text-on-surface text-label-md font-label-md rounded-lg border border-outline-variant flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+            Export CSV
+          </button>
+<button class="px-4 py-2 bg-[#0B8F6B] hover:bg-[#087456] text-white text-label-md font-label-md rounded-lg shadow-sm flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+            Add New Product
+          </button>
+</div>
+</div>
+<!-- Filters & Controls Bar -->
+<div class="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm mb-6 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4">
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1">
+<!-- Search Bar -->
+<div class="relative flex-1">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined text-sm">search</span>
+</span>
+<input class="w-full pl-9 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:outline-none focus:border-primary" placeholder="Search by Product Name or SKU..." type="text"/>
+</div>
+<!-- Category Filter -->
+<select class="py-2 px-3 bg-surface-container-low border border-outline-variant rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary">
+<option value="">All Categories</option>
+<option value="electronics">Electronics & Gadgets</option>
+<option value="fashion">Men & Women Fashion</option>
+<option value="groceries">Supermarket & Groceries</option>
+<option value="home">Home & Living</option>
+<option value="beauty">Beauty & Personal Care</option>
+</select>
+<!-- Stock Status Filter -->
+<select class="py-2 px-3 bg-surface-container-low border border-outline-variant rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary">
+<option value="">Stock Status</option>
+<option value="active">Active</option>
+<option value="draft">Draft</option>
+<option value="outofstock">Out of Stock</option>
+</select>
+</div>
+<div class="flex items-center justify-between lg:justify-end gap-3 pt-3 lg:pt-0 border-t lg:border-t-0 border-outline-variant">
+<!-- Sort Dropdown -->
+<select class="py-2 px-3 bg-surface-container-low border border-outline-variant rounded-lg text-body-md text-on-surface focus:outline-none focus:border-primary">
+<option value="newest">Sort: Newest First</option>
+<option value="price-low">Price: Low to High</option>
+<option value="price-high">Price: High to Low</option>
+<option value="stock">Stock Quantity</option>
+</select>
+<div class="text-body-sm text-on-surface-variant font-label-md whitespace-nowrap">
+            Showing <span class="text-on-surface font-semibold">1-10</span> of 148
+          </div>
+</div>
+</div>
+<!-- Products Data Table -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden mb-6">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant text-body-sm font-label-md text-on-surface-variant">
+<th class="py-3 px-4 w-12 text-center"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></th>
+<th class="py-3 px-4">Thumbnail</th>
+<th class="py-3 px-4">Product Name & SKU</th>
+<th class="py-3 px-4">Category</th>
+<th class="py-3 px-4 text-right">Regular Price (PKR)</th>
+<th class="py-3 px-4 text-right">Sale Price</th>
+<th class="py-3 px-4 text-center">Stock Qty</th>
+<th class="py-3 px-4 text-center">Status</th>
+<th class="py-3 px-4 text-center">Featured</th>
+<th class="py-3 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-4 text-center"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-3 px-4">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center border border-outline-variant" data-alt="A pristine studio product photograph of a modern wireless noise-canceling headphone in matte black finish, placed against a neutral grey background with soft studio lighting. High-end e-commerce product catalog shot with sharp focus and clean editorial presentation." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhrafgS04vpQ-kMoO9JFwenr1qZBXgHJ-DvulD3krmid-W4ecyMX6ITRS7KnqDrEj1WNASnUf-xpww9YBrzT1T2UUplzMMyPq9XK_SMD3CZRcTHnQduM4wVFbwHohCdZlc1JF-B-PPvRrO1Zp4vw9L_fItaqtoELLu9GU-y0kBS8yGiTzZJ998Q97n5ERdPZr1AygSqh2wJqc4E_AujEsGS1Qnjamb4CxeqMYJK0SQ')"></div>
+</td>
+<td class="py-3 px-4">
+<div class="font-semibold text-on-surface">Sony WH-1000XM5 Wireless Headphones</div>
+<div class="text-body-sm text-on-surface-variant font-mono">SKU: SNY-XM5-BLK</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">Electronics</td>
+<td class="py-3 px-4 text-right font-mono tabular-nums">98,500</td>
+<td class="py-3 px-4 text-right font-mono tabular-nums text-secondary font-semibold">89,999</td>
+<td class="py-3 px-4 text-center font-mono tabular-nums">24</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">Active</span>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary transition-colors" title="Duplicate"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+<button class="p-1.5 hover:bg-error-container rounded text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-4 text-center"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-3 px-4">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center border border-outline-variant" data-alt="A luxurious silk embroidered Pakistani formal Kurta for men in deep emerald green tone, displayed neatly on a minimalist hanger with warm ambient lighting. Elegant cultural apparel e-commerce photography with detailed fabric texture visibility." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBoOmCmLzbn4AzoiC2fg1i97LKGQXr8V2HVWhVmioHtEllyBnjlBPC4cMrYxeTnujRi6iz5kVRr866hQYhLVQQPwC4M_9S3k_bYtphKqWB6ZPPW-oS8tz0jVDrW0GHJdjAh-BQyqB8FquIubWnJ9PoPQeAqHB2PjYG5og7NsEp0yjnS_bhvFUeffqkUP3SgLjZ4rlblWNBDg_sLUk9WQnmGksRFdR5L0Xm0Ks40GC7b')"></div>
+</td>
+<td class="py-3 px-4">
+<div class="font-semibold text-on-surface">J. Premium Embroidered Kurta Shalwar</div>
+<div class="text-body-sm text-on-surface-variant font-mono">SKU: J-KRT-EMR-42</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">Fashion</td>
+<td class="py-3 px-4 text-right font-mono tabular-nums">6,499</td>
+<td class="py-3 px-4 text-right font-mono tabular-nums text-secondary font-semibold">5,850</td>
+<td class="py-3 px-4 text-center font-mono tabular-nums">115</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">Active</span>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="material-symbols-outlined text-outline-variant">star</span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary transition-colors" title="Duplicate"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+<button class="p-1.5 hover:bg-error-container rounded text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-4 text-center"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-3 px-4">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center border border-outline-variant" data-alt="A professional stainless steel multi-cooker kitchen appliance with digital LED control panel, standing on a clean marble countertop in a bright modern kitchen. Commercial product catalog imagery with crisp reflections and professional depth of field." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBSVeBlUnL-7LdF5ZhxY5ieVemijdjTr8sKaGhO1Zl1mlWHwV9ZVHa9ycXzzY-EEnoOCgSzuQOKYlOPQEoQ6ODXhTOdqYKOSFSb3XE4LPopzspkK_mDlMn_HQCZG2FzrYZV8NROY2YqIP9sLQM2u2S1wbmP16AAIKvKyN0AeXBQyU5u07QTcpmAT6vt4Rco0trUN9Jjn6R_D5Gs9CVyheNgvfbk4VM8PfQ0NNqlPX9g')"></div>
+</td>
+<td class="py-3 px-4">
+<div class="font-semibold text-on-surface">Homage Digital Air Fryer & Multi-Cooker</div>
+<div class="text-body-sm text-on-surface-variant font-mono">SKU: HMG-AF-600L</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">Home & Living</td>
+<td class="py-3 px-4 text-right font-mono tabular-nums">28,500</td>
+<td class="py-3 px-4 text-right font-mono tabular-nums text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-center font-mono tabular-nums text-error font-semibold">0</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error-container text-on-error-container">Out of Stock</span>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="material-symbols-outlined text-tertiary-container" style="font-variation-settings: 'FILL' 1;">star</span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary transition-colors" title="Duplicate"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+<button class="p-1.5 hover:bg-error-container rounded text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-4 text-center"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-3 px-4">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center border border-outline-variant" data-alt="A premium glass jar of organic Himalayan pink rock salt fine grain, packaged with rustic artisan label and wooden spoon on a white wooden tabletop. High-key natural food product catalogue photography with clear detail." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAuOp03MVxS6NciROTLq32VL8ht5zDbDqv3YEcb7G7miCw1MRZ5XYt4TOT-lDwHeUzKcNf3NIuFyDVR6YKqAV6rh0nz_sn3dSRkBHZrqLytiWkVwFoU2AKkINqyDseY29Cr9-XUXtsbIinrL5tJ2nTxArnX4UAGSzndgy_JdDOdo9k-u1wFjP-zEGOxtITgeuYj6vR9DJJbaBLtELxeTsbmQklXYgmhcwSQLiS-W3KC')"></div>
+</td>
+<td class="py-3 px-4">
+<div class="font-semibold text-on-surface">Himalayan Chef Pink Salt Fine 1kg</div>
+<div class="text-body-sm text-on-surface-variant font-mono">SKU: HML-SLT-1KG</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">Groceries</td>
+<td class="py-3 px-4 text-right font-mono tabular-nums">280</td>
+<td class="py-3 px-4 text-right font-mono tabular-nums text-secondary font-semibold">240</td>
+<td class="py-3 px-4 text-center font-mono tabular-nums">540</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary-container text-on-secondary-container">Active</span>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="material-symbols-outlined text-outline-variant">star</span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary transition-colors" title="Duplicate"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+<button class="p-1.5 hover:bg-error-container rounded text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-3 px-4 text-center"><input class="rounded border-outline-variant text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="py-3 px-4">
+<div class="w-10 h-10 rounded-lg bg-cover bg-center border border-outline-variant" data-alt="An aesthetic cosmetic bottle of organic rose water facial toner with minimal typography and droplet effects on a soft pastel pink studio background. Clean beauty brand product catalog photography." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCqbq9ouH20koalODKONNFxYktjfQQsJnGksTqMP4Ppu9Cs4op3yzqj-TSAVOgceGvH77T_GsFqxik8Gckcb2SV5cOfacUqYSmVPqAaMErsLbTOAhH2EKgsj62DGTEmGlyUEkN7QbWs9WpxdnBVncLxfyVEh3QQd4hYZdkGWG8WFIbiGl8xKQmrptvrrOrxx96IdO0rRie_eCz8TzqPyQXVUyX9V7lqyfyMXRWtJHSM')"></div>
+</td>
+<td class="py-3 px-4">
+<div class="font-semibold text-on-surface">Saeed Ghani Pure Organic Rose Water 250ml</div>
+<div class="text-body-sm text-on-surface-variant font-mono">SKU: SG-RSW-250</div>
+</td>
+<td class="py-3 px-4 text-on-surface-variant">Beauty</td>
+<td class="py-3 px-4 text-right font-mono tabular-nums">350</td>
+<td class="py-3 px-4 text-right font-mono tabular-nums text-on-surface-variant">-</td>
+<td class="py-3 px-4 text-center font-mono tabular-nums">82</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-surface-container-high text-on-surface-variant">Draft</span>
+</td>
+<td class="py-3 px-4 text-center">
+<span class="material-symbols-outlined text-outline-variant">star</span>
+</td>
+<td class="py-3 px-4 text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary transition-colors" title="Edit"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1.5 hover:bg-surface-container rounded text-on-surface-variant hover:text-primary transition-colors" title="Duplicate"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+<button class="p-1.5 hover:bg-error-container rounded text-error transition-colors" title="Delete"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Pagination Controls -->
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface-container-lowest p-4 rounded-xl border border-outline-variant shadow-sm">
+<div class="text-body-sm text-on-surface-variant font-label-md">
+          Page <span class="font-semibold text-on-surface">1</span> of <span class="font-semibold text-on-surface">15</span> (148 total items)
+        </div>
+<div class="flex items-center gap-1">
+<button class="px-3 py-1.5 border border-outline-variant rounded-lg text-body-sm text-outline bg-surface-container-low cursor-not-allowed" disabled="">Previous</button>
+<button class="px-3 py-1.5 border border-primary bg-primary text-on-primary rounded-lg text-body-sm font-semibold">1</button>
+<button class="px-3 py-1.5 border border-outline-variant rounded-lg text-body-sm text-on-surface hover:bg-surface-container">2</button>
+<button class="px-3 py-1.5 border border-outline-variant rounded-lg text-body-sm text-on-surface hover:bg-surface-container">3</button>
+<span class="px-2 text-on-surface-variant">...</span>
+<button class="px-3 py-1.5 border border-outline-variant rounded-lg text-body-sm text-on-surface hover:bg-surface-container">15</button>
+<button class="px-3 py-1.5 border border-outline-variant rounded-lg text-body-sm text-on-surface hover:bg-surface-container">Next</button>
+</div>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="bg-surface-container-low dark:bg-surface-container-low border-t border-outline-variant mt-auto">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-gutter py-margin max-w-7xl mx-auto gap-4 text-on-surface-variant text-body-sm">
+<div class="flex items-center gap-2">
+<span class="text-headline-md font-headline-md font-extrabold text-primary dark:text-inverse-primary tracking-tight">YOUR STORE</span>
+<span class="text-body-sm">© 2023 YOUR STORE. All rights reserved.</span>
+</div>
+<div class="flex flex-wrap gap-6 text-label-sm font-label-sm">
+<a class="hover:text-primary transition-colors" href="#">About Us</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Us</a>
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">FAQ</a>
+<a class="hover:text-primary transition-colors" href="#">Store Locator</a>
+</div>
+</div>
+</footer>
+</body></html>

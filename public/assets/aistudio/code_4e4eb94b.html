@@ -1,0 +1,414 @@
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Add / Edit Product - YOUR STORE</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter,+Noto+Naskh+Arabic,+sans-serif:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#d8dadd",
+            "on-secondary-container": "#007153",
+            "tertiary-fixed-dim": "#ffb869",
+            "inverse-on-surface": "#eff1f4",
+            "surface-bright": "#f7f9fc",
+            "surface": "#f7f9fc",
+            "tertiary": "#1c0d00",
+            "surface-container-high": "#e6e8eb",
+            "on-surface-variant": "#44474d",
+            "surface-variant": "#e0e3e6",
+            "on-surface": "#191c1e",
+            "on-primary-fixed-variant": "#374860",
+            "primary-fixed-dim": "#b6c8e5",
+            "secondary-fixed": "#8bf7cc",
+            "on-primary-fixed": "#091c33",
+            "secondary-fixed-dim": "#6edab1",
+            "on-background": "#191c1e",
+            "primary-container": "#14263d",
+            "on-tertiary-fixed": "#2b1700",
+            "tertiary-container": "#391f00",
+            "secondary": "#006c4f",
+            "on-secondary-fixed-variant": "#00513b",
+            "surface-tint": "#4e5f79",
+            "on-primary": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-low": "#f2f4f7",
+            "on-tertiary-fixed-variant": "#673d00",
+            "secondary-container": "#88f4c9",
+            "primary": "#001126",
+            "on-tertiary": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface-container-highest": "#e0e3e6",
+            "inverse-primary": "#b6c8e5",
+            "on-secondary": "#ffffff",
+            "outline": "#74777e",
+            "on-primary-container": "#7c8da9",
+            "surface-container": "#eceef1",
+            "surface-container-lowest": "#ffffff",
+            "error": "#ba1a1a",
+            "on-secondary-fixed": "#002116",
+            "inverse-surface": "#2d3133",
+            "outline-variant": "#c4c6cd",
+            "background": "#f7f9fc",
+            "tertiary-fixed": "#ffdcbb",
+            "on-error": "#ffffff",
+            "primary-fixed": "#d4e3ff",
+            "on-tertiary-container": "#c57c18"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "24px",
+            "margin": "32px",
+            "space-md": "16px",
+            "gutter": "24px",
+            "space-sm": "8px",
+            "space-xs": "4px",
+            "space-xl": "32px"
+          },
+          "fontFamily": {
+            "headline-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-xl": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-lg": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "headline-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "label-sm": ["\"Inter, Noto Naskh Arabic, sans-serif\""],
+            "body-md": ["\"Inter, Noto Naskh Arabic, sans-serif\""]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["12px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "headline-lg": ["32px", { "lineHeight": "1.25", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+            "label-sm": ["12px", { "lineHeight": "1.4", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="h-full bg-background text-on-background font-body-md antialiased flex">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-surface-container-low border-r border-outline-variant flex flex-col justify-between shrink-0 hidden md:flex">
+<div>
+<div class="p-gutter border-b border-outline-variant flex items-center justify-between">
+<span class="text-headline-md font-headline-md font-extrabold text-primary">YOUR STORE</span>
+<span class="text-xs bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-label-sm">Admin</span>
+</div>
+<nav class="p-space-md space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors text-label-md" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+          Dashboard
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary-container text-on-primary transition-colors text-label-md font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+          Products
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors text-label-md" href="#">
+<span class="material-symbols-outlined">orders</span>
+          Orders
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors text-label-md" href="#">
+<span class="material-symbols-outlined">group</span>
+          Customers
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors text-label-md" href="#">
+<span class="material-symbols-outlined">analytics</span>
+          Analytics
+        </a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-on-surface-variant hover:bg-surface-container transition-colors text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+          Settings
+        </a>
+</nav>
+</div>
+<div class="p-gutter border-t border-outline-variant flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center font-bold text-primary">
+        AS
+      </div>
+<div>
+<div class="text-label-md font-bold text-on-surface">Admin Staff</div>
+<div class="text-body-sm text-on-surface-variant">admin@yourstore.pk</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Workspace -->
+<div class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- Top App Bar -->
+<header class="bg-surface border-b border-outline-variant px-gutter py-space-md flex items-center justify-between shrink-0 shadow-sm">
+<div class="flex items-center gap-4">
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<div>
+<nav class="flex text-body-sm text-on-surface-variant mb-1">
+<ol class="flex items-center space-x-2">
+<li><a class="hover:text-primary" href="#">Dashboard</a></li>
+<li>/</li>
+<li><a class="hover:text-primary" href="#">Products</a></li>
+<li>/</li>
+<li class="text-on-surface font-medium">Add New Product</li>
+</ol>
+</nav>
+<h1 class="text-headline-md font-headline-md text-on-surface">Add New Product</h1>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container transition-colors text-label-md font-label-md" type="button">
+          Cancel
+        </button>
+<button class="px-4 py-2 rounded-lg border border-primary text-primary hover:bg-surface-container transition-colors text-label-md font-label-md" type="button">
+          Save Draft
+        </button>
+<button class="px-4 py-2 rounded-lg bg-[#0B8F6B] text-white hover:bg-[#087456] transition-colors text-label-md font-label-md shadow-sm" type="button">
+          Publish Product
+        </button>
+</div>
+</header>
+<!-- Canvas Scrollable Area -->
+<main class="flex-1 overflow-y-auto p-margin">
+<div class="max-w-6xl mx-auto space-y-margin">
+<!-- Form Grid / Layout -->
+<form class="space-y-margin pb-24">
+<!-- Section 1: Basic Information -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-space-lg shadow-sm">
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-space-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">info</span>
+              1. Basic Information
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block text-label-md text-on-surface mb-1">Product Name <span class="text-error">*</span></label>
+<input class="w-full rounded-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" placeholder="e.g., Premium Lawn Embroidered Suit" type="text"/>
+<p class="text-body-sm text-on-surface-variant mt-1">A clear, descriptive name for Pakistani retail buyers.</p>
+</div>
+<div>
+<label class="block text-label-md text-on-surface mb-1">Slug <span class="text-error">*</span></label>
+<input class="w-full rounded-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" type="text" value="premium-lawn-embroidered-suit"/>
+<p class="text-body-sm text-on-surface-variant mt-1">URL-friendly version of the name.</p>
+</div>
+<div class="md:col-span-2">
+<label class="block text-label-md text-on-surface mb-1">Short Description</label>
+<textarea class="w-full rounded-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Brief summary of fabric, style, and seasonal collection..." rows="2"></textarea>
+</div>
+<div class="md:col-span-2">
+<label class="block text-label-md text-on-surface mb-1">Rich Text Description</label>
+<!-- Rich Text Toolbar Mock -->
+<div class="border border-outline-variant rounded-t-lg bg-surface-container-low p-2 flex gap-2 border-b-0">
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant" type="button"><span class="material-symbols-outlined text-sm">format_bold</span></button>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant" type="button"><span class="material-symbols-outlined text-sm">format_italic</span></button>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant" type="button"><span class="material-symbols-outlined text-sm">format_list_bulleted</span></button>
+<button class="p-1 rounded hover:bg-surface-container text-on-surface-variant" type="button"><span class="material-symbols-outlined text-sm">link</span></button>
+</div>
+<textarea class="w-full rounded-b-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Detailed product specifications, care instructions (e.g., Dry clean only), and fabric details..." rows="5"></textarea>
+</div>
+</div>
+</section>
+<!-- Section 2: Product Images -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-space-lg shadow-sm">
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-space-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">imagesmode</span>
+              2. Product Images
+            </h2>
+<!-- Drag and Drop Zone -->
+<div class="border-2 border-dashed border-outline-variant rounded-xl p-8 text-center bg-surface-container-low hover:border-primary transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-4xl text-primary mb-2">cloud_upload</span>
+<p class="text-headline-sm text-on-surface mb-1">Drag and drop product images here</p>
+<p class="text-body-sm text-on-surface-variant mb-4">Supports PNG, JPG, WEBP up to 10MB each. Recommended 1000x1000px.</p>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md font-label-md" type="button">Browse Files</button>
+</div>
+<!-- Thumbnails Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4 mt-4">
+<div class="relative group rounded-lg border border-outline-variant overflow-hidden bg-surface-container aspect-square">
+<img class="w-full h-full object-cover" data-alt="A professional product photography shot of a luxury Pakistani embroidered lawn suit laid out neatly on a neutral background, showcasing intricate threadwork and pastel color grading." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJNLF3noaytPixTkBw1zYfMsC4W6554aJrDOsXlvFaexTbjfJaiOPdjKllbReqEiTcaTs39ocEZU6u2wzP1IJOt_f27RicTZvzQFGsUOzMi2YzM87jZ-T17n-vYjGuKcBo4kKj9CwxUWekVsFYOBra9ZFk_j0spxrgxXT3bTkc49AfZatosMheULNDbuzJXoDyI6TVa0ZLbDLI_6KURip6HuJ_Ub7tpsagvAaRdglN"/>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="p-1.5 bg-surface text-on-surface rounded-full shadow" type="button"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+<span class="absolute bottom-1 left-1 bg-primary text-on-primary text-[10px] px-1.5 py-0.5 rounded">Cover</span>
+</div>
+<div class="relative group rounded-lg border border-outline-variant overflow-hidden bg-surface-container aspect-square">
+<img class="w-full h-full object-cover" data-alt="Close up product photography of detailed floral embroidery on sheer organza fabric for a Pakistani formal wear collection under bright studio lights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCM7rJczXbvotUXOvCXwBkDH8WvUeNjJ9uT1tpxEZ0J_k5jqaqVoywwey0xFDe06m-x7yZ3DVIY6EMisFPQq_XvP-k1_AI1sGPn7uEDRcSMV4q7iAdmSteBo4w-pFGzWABJD0DMfTjFS_QTz6Z2cY7mQYqoGgVrq-FTE0Gleit1MFLDxzFi2kvFLH3_Kbt1m9efSmiypdVqEFqgOp1ZjbS_wyrDFfRHEWNG5JtwU854"/>
+<div class="absolute inset-0 bg-primary/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+<button class="p-1.5 bg-surface text-on-surface rounded-full shadow" type="button"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Pricing -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-space-lg shadow-sm">
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-space-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">payments</span>
+              3. Pricing (PKR)
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div>
+<label class="block text-label-md text-on-surface mb-1">Regular Price (PKR) <span class="text-error">*</span></label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant">Rs</span>
+<input class="w-full rounded-lg border-outline-variant border pl-10 pr-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" placeholder="12500" type="number"/>
+</div>
+</div>
+<div>
+<label class="block text-label-md text-on-surface mb-1">Sale Price (PKR)</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant">Rs</span>
+<input class="w-full rounded-lg border-outline-variant border pl-10 pr-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" placeholder="9999" type="number"/>
+</div>
+</div>
+<div>
+<label class="block text-label-md text-on-surface mb-1">Cost Price (PKR)</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-on-surface-variant">Rs</span>
+<input class="w-full rounded-lg border-outline-variant border pl-10 pr-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" placeholder="6000" type="number"/>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Calculates your margin automatically.</p>
+</div>
+</div>
+</section>
+<!-- Section 4: Inventory & SKU -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-space-lg shadow-sm">
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-space-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">inventory</span>
+              4. Inventory & SKU
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md items-center">
+<div>
+<label class="block text-label-md text-on-surface mb-1">SKU Code <span class="text-error">*</span></label>
+<input class="w-full rounded-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" type="text" value="LAWN-2023-M01"/>
+</div>
+<div>
+<label class="block text-label-md text-on-surface mb-1">Stock Quantity</label>
+<input class="w-full rounded-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" type="number" value="45"/>
+</div>
+<div>
+<label class="block text-label-md text-on-surface mb-1">Low Stock Threshold</label>
+<input class="w-full rounded-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" type="number" value="5"/>
+</div>
+<div class="md:col-span-3 flex items-center gap-3 pt-2">
+<input checked="" class="w-4 h-4 rounded text-primary focus:ring-primary border-outline-variant" id="track-stock" type="checkbox"/>
+<label class="text-label-md text-on-surface" for="track-stock">Track stock quantity for this product</label>
+</div>
+</div>
+</section>
+<!-- Section 5: Category & Attributes -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-space-lg shadow-sm">
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-space-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">category</span>
+              5. Category & Attributes
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div>
+<label class="block text-label-md text-on-surface mb-1">Category <span class="text-error">*</span></label>
+<select class="w-full rounded-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+<option>Women's Fashion</option>
+<option>Men's Wear</option>
+<option>Home & Living</option>
+<option>Groceries</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md text-on-surface mb-1">Subcategory</label>
+<select class="w-full rounded-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+<option>Unstitched Lawn</option>
+<option>Ready to Wear</option>
+<option>Formal Kurti</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md text-on-surface mb-1">Tags</label>
+<input class="w-full rounded-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Eid Collection, Summer, Luxury" type="text" value="Eid Collection, Summer"/>
+</div>
+</div>
+</section>
+<!-- Section 6: Variants -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="text-headline-sm font-headline-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">tune</span>
+                6. Variants (Color & Size)
+              </h2>
+<button class="px-3 py-1.5 rounded-lg border border-primary text-primary hover:bg-surface-container text-label-md font-label-md flex items-center gap-1" type="button">
+<span class="material-symbols-outlined text-sm">add</span> Add Variant
+              </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant text-label-md text-on-surface-variant">
+<th class="py-2 px-3">Variant</th>
+<th class="py-2 px-3">Price (PKR)</th>
+<th class="py-2 px-3">Stock</th>
+<th class="py-2 px-3">SKU</th>
+<th class="py-2 px-3 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant text-body-md">
+<tr>
+<td class="py-3 px-3 text-on-surface font-medium">Mint Green / Small</td>
+<td class="py-3 px-3"><input class="w-28 rounded border-outline-variant border px-2 py-1" type="text" value="12,500"/></td>
+<td class="py-3 px-3"><input class="w-20 rounded border-outline-variant border px-2 py-1" type="text" value="15"/></td>
+<td class="py-3 px-3"><input class="w-36 rounded border-outline-variant border px-2 py-1" type="text" value="LAWN-MINT-S"/></td>
+<td class="py-3 px-3 text-right">
+<button class="text-error hover:opacity-80" type="button"><span class="material-symbols-outlined text-sm">delete</span></button>
+</td>
+</tr>
+<tr>
+<td class="py-3 px-3 text-on-surface font-medium">Mint Green / Medium</td>
+<td class="py-3 px-3"><input class="w-28 rounded border-outline-variant border px-2 py-1" type="text" value="12,500"/></td>
+<td class="py-3 px-3"><input class="w-20 rounded border-outline-variant border px-2 py-1" type="text" value="20"/></td>
+<td class="py-3 px-3"><input class="w-36 rounded border-outline-variant border px-2 py-1" type="text" value="LAWN-MINT-M"/></td>
+<td class="py-3 px-3 text-right">
+<button class="text-error hover:opacity-80" type="button"><span class="material-symbols-outlined text-sm">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Section 7: Visibility & Publish Status -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-space-lg shadow-sm">
+<h2 class="text-headline-sm font-headline-sm text-on-surface mb-space-md flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">visibility</span>
+              7. Visibility & Publish Status
+            </h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block text-label-md text-on-surface mb-1">Status</label>
+<select class="w-full rounded-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+<option>Published</option>
+<option>Draft</option>
+<option>Scheduled</option>
+<option>Hidden</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md text-on-surface mb-1">Visibility Channel</label>
+<select class="w-full rounded-lg border-outline-variant border px-3 py-2 text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+<option>Catalog & Search</option>
+<option>Catalog Only</option>
+<option>Search Only</option>
+<option>Hidden</option>
+</select>
+</div>
+</div>
+</section>
+</form>
+</div>
+</main>
+</div>
+</body></html>

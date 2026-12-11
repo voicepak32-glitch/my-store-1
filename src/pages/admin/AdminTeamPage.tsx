@@ -6,7 +6,7 @@ import { createUuid } from '../../services/supabase.service';
 import type { AppRole } from '../../types/database';
 
 export const AdminTeamPage: React.FC = () => {
-  const { db, currentAdmin, upsertTeamMember, toggleTeamMemberActive, showToast } = useStore();
+  const { db, currentAdmin, upsertTeamMember, toggleTeamMemberActive, showToast, supabaseEnabled } = useStore();
 
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
@@ -19,6 +19,10 @@ export const AdminTeamPage: React.FC = () => {
     e.preventDefault();
     if (!fullName.trim() || !email.trim()) {
       showToast('Name and email are required.', 'error');
+      return;
+    }
+    if (supabaseEnabled) {
+      showToast('Create the staff account in Supabase Auth first. This dashboard cannot create Auth users securely from browser code.', 'error');
       return;
     }
     const nowIso = new Date().toISOString();

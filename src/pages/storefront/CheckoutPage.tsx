@@ -11,6 +11,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { StorefrontShell } from '../../components/layout/StorefrontShell';
+import { buildWhatsAppLink } from '../../lib/commerce-rules';
 import { ResilientImage } from '../../components/common/ResilientImage';
 import { OrderStatusBadge } from '../../components/common/Badges';
 import { useStore } from '../../context/StoreContext';
@@ -47,7 +48,6 @@ export const CheckoutPage: React.FC = () => {
     currentCustomer,
     clearCart,
     placeOrder,
-    recordWhatsAppHandoffOpen,
     showToast,
   } = useStore();
 
@@ -83,7 +83,6 @@ export const CheckoutPage: React.FC = () => {
   const [savedOrderResult, setSavedOrderResult] = useState<{
     order: Order;
     whatsappUrl: string | null;
-    whatsappMessage: string;
   } | null>(null);
 
   const requestedLines: RequestedOrderLine[] = useMemo(() => {
@@ -144,13 +143,13 @@ export const CheckoutPage: React.FC = () => {
     showToast(`Coupon ${couponInput.trim().toUpperCase()} applied.`, 'success');
   };
 
-  const submitCheckoutOrder = async (source: 'website_checkout' | 'whatsapp_handoff') => {
+  const submitCheckoutOrder = async () => {
     if (submitting) return;
     setSubmitting(true);
     try {
       const res = await placeOrder({
         idempotencyKey,
-        source,
+        source: 'website_checkout',
         customerId: currentCustomer?.id ?? null,
         customerName: fullName,
         customerPhone: phone,
@@ -174,15 +173,9 @@ export const CheckoutPage: React.FC = () => {
       }
       setSavedOrderResult({
         order: res.order,
-        whatsappUrl: res.whatsappUrl ?? null,
-        whatsappMessage: res.whatsappMessage ?? '',
+        whatsappUrl: buildWhatsAppLink(db.settings.whatsapp_number, '').url,
       });
-      showToast(
-        source === 'whatsapp_handoff'
-          ? `Order ${res.order.order_number} saved — tap Confirm on WhatsApp.`
-          : `Order ${res.order.order_number} submitted!`,
-        'success',
-      );
+      showToast(`Order ${res.order.order_number} submitted and saved.`, 'success');
     } finally {
       setSubmitting(false);
     }
@@ -190,15 +183,10 @@ export const CheckoutPage: React.FC = () => {
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
     e.preventDefault();
-    await submitCheckoutOrder('website_checkout');
+    await submitCheckoutOrder();
   };
 
-  const handleOrderViaWhatsApp = async () => {
-    if (formRef.current && !formRef.current.reportValidity()) {
-      return;
-    }
-    await submitCheckoutOrder('whatsapp_handoff');
-  };
+
 
   // Saved Order Confirmation View
   if (savedOrderResult) {
@@ -236,15 +224,7 @@ export const CheckoutPage: React.FC = () => {
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
-                    recordWhatsAppHandoffOpen({
-                      orderId: order.id,
-                      handoffType: 'saved_order',
-                      messagePreview: whatsappMessage,
-                      notes: 'Customer clicked Confirm on WhatsApp after checkout.',
-                    })
-                  }
-                  className="bg-whatsapp hover:opacity-90 text-white font-semibold px-4 py-2.5 rounded-lg text-sm inline-flex items-center gap-2 shrink-0"
+                   className="bg-whatsapp hover:opacity-90 text-white font-semibold px-4 py-2.5 rounded-lg text-sm inline-flex items-center gap-2 shrink-0"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Confirm on WhatsApp</span>
@@ -598,15 +578,6 @@ export const CheckoutPage: React.FC = () => {
                   className="w-full bg-primary hover:bg-primary-container disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-lg shadow-md transition-colors text-base"
                 >
                   {submitting ? 'Submitting Order...' : 'Place Order'}
-                </button>
-                <button
-                  type="button"
-                  disabled={submitting}
-                  onClick={handleOrderViaWhatsApp}
-                  className="w-full bg-whatsapp hover:opacity-90 disabled:opacity-60 text-white font-bold py-3.5 px-6 rounded-lg shadow-sm transition-opacity text-sm inline-flex items-center justify-center gap-2"
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Order on WhatsApp</span>
                 </button>
               </div>
 

@@ -32,7 +32,6 @@ export const ProductDetailsPage: React.FC = () => {
     toggleCompare,
     isCompared,
     buildProductWhatsAppUrl,
-    recordWhatsAppHandoffOpen,
     submitReview,
     showToast,
   } = useStore();
@@ -139,12 +138,6 @@ export const ProductDetailsPage: React.FC = () => {
       showToast(whatsappResult.reason || 'WhatsApp ordering is unavailable.', 'error');
       return;
     }
-    recordWhatsAppHandoffOpen({
-      productId: product.id,
-      handoffType: 'product',
-      messagePreview: whatsappResult.messageText,
-      notes: `Product PDP WhatsApp inquiry (${quantity}x ${selectedVariant?.label || 'Default'})`,
-    });
   };
 
   const handleReviewSubmit = (e: React.FormEvent) => {

@@ -946,39 +946,33 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const adjustInventoryStock = useCallback(
-    (productId: string, variantId: string | null, newQty: number, reason: string) => {
-      const nowIso = new Date().toISOString();
+    async (productId: string, variantId: string | null, newQty: number, reason: string) => {
       const safeQty = Math.max(0, Math.floor(newQty));
+      if (supabaseEnabled) {
+        const result = await adjustInventoryViaSupabase(productId, variantId, safeQty, reason);
+        if (!result.ok) {
+          showToast(result.error || 'Inventory could not be updated.', 'error');
+          return;
+        }
+      }
+      const nowIso = new Date().toISOString();
       setDb((prev) => {
         const nextProducts = prev.products.map((p) => {
           if (p.id !== productId) return p;
           if (variantId) {
-            const nextVariants = p.variants.map((v) =>
-              v.id === variantId ? { ...v, stock_quantity: safeQty, updated_at: nowIso } : v,
-            );
-            const sumVariants = nextVariants.reduce((s, v) => s + v.stock_quantity, 0);
-            return { ...p, variants: nextVariants, stock_quantity: sumVariants, updated_at: nowIso };
+            const nextVariants = p.variants.map((v) => v.id === variantId ? { ...v, stock_quantity: safeQty, updated_at: nowIso } : v);
+            return { ...p, variants: nextVariants, stock_quantity: nextVariants.reduce((sum, v) => sum + v.stock_quantity, 0), updated_at: nowIso };
           }
           return { ...p, stock_quantity: safeQty, updated_at: nowIso };
         });
-
         const audit = {
-          id: createUuid(),
-          actor_id: currentAdmin?.id ?? null,
-          actor_name: currentAdmin?.full_name || 'Admin',
-          action: 'inventory_adjusted',
-          entity_type: variantId ? 'product_variant' : 'product',
-          entity_id: variantId || productId,
-          before_data: null,
-          after_data: { stock_quantity: safeQty },
-          reason,
-          created_at: nowIso,
+          id: createUuid(), actor_id: currentAdmin?.id ?? null, actor_name: currentAdmin?.full_name || 'Admin',
+          action: 'inventory_adjusted', entity_type: variantId ? 'product_variant' : 'product',
+          entity_id: variantId || productId, before_data: null, after_data: { stock_quantity: safeQty },
+          reason, created_at: nowIso,
         };
         return { ...prev, products: nextProducts, auditLogs: [audit, ...prev.auditLogs] };
       });
-      if (supabaseEnabled) {
-        void adjustInventoryViaSupabase(productId, variantId, safeQty, reason);
-      }
       showToast('Inventory updated.', 'success');
     },
     [supabaseEnabled, currentAdmin, showToast],
@@ -1109,7 +1103,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const submitReview = useCallback(
-    (data: {
+    async (data: {
       productId: string;
       rating: number;
       title: string;
@@ -1119,95 +1113,88 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }) => {
       const nowIso = new Date().toISOString();
       const review: Review = {
-        id: createUuid(),
-        product_id: data.productId,
-        customer_id: session.customerId ?? 'guest',
-        customer_name: data.customerName.trim(),
-        customer_city: data.customerCity?.trim() || 'Pakistan',
-        order_item_id: null,
-        rating: Math.min(5, Math.max(1, data.rating)),
-        title: data.title.trim(),
-        body: data.body.trim(),
-        status: 'pending',
-        created_at: nowIso,
-        updated_at: nowIso,
+        id: createUuid(), product_id: data.productId, customer_id: session.customerId ?? 'guest',
+        customer_name: data.customerName.trim(), customer_city: data.customerCity?.trim() || 'Pakistan',
+        order_item_id: null, rating: Math.min(5, Math.max(1, data.rating)),
+        title: data.title.trim(), body: data.body.trim(), status: 'pending',
+        created_at: nowIso, updated_at: nowIso,
       };
-      const notif: AdminNotification = {
-        id: createUuid(),
-        type: 'review',
-        title: 'New Product Review Submitted',
-        body: `${review.customer_name} left a ${review.rating}-star review pending moderation.`,
-        related_order_id: null,
-        recipient_id: null,
-        is_read: false,
-        created_at: nowIso,
-      };
-      setDb((prev) => ({
-        ...prev,
-        reviews: [review, ...prev.reviews],
-        notifications: [notif, ...prev.notifications],
-      }));
       if (supabaseEnabled) {
-        void submitReviewToSupabase(review);
+        const result = await submitReviewToSupabase(review);
+        if (!result.ok) {
+          showToast(result.error || 'Review could not be submitted.', 'error');
+          return;
+        }
       }
+      const notif: AdminNotification = {
+        id: createUuid(), type: 'review', title: 'New Product Review Submitted',
+        body: `${review.customer_name} left a ${review.rating}-star review pending moderation.`,
+        related_order_id: null, recipient_id: null, is_read: false, created_at: nowIso,
+      };
+      setDb((prev) => ({ ...prev, reviews: [review, ...prev.reviews], notifications: [notif, ...prev.notifications] }));
       showToast('Thank you! Your review has been submitted for moderation.', 'success');
     },
     [supabaseEnabled, session.customerId, showToast],
   );
 
   const moderateReview = useCallback(
-    (reviewId: string, status: ReviewStatus, adminReply?: string) => {
+    async (reviewId: string, status: ReviewStatus, adminReply?: string) => {
+      if (supabaseEnabled) {
+        const result = await moderateReviewInSupabase(reviewId, status, adminReply);
+        if (!result.ok) {
+          showToast(result.error || 'Review moderation failed.', 'error');
+          return;
+        }
+      }
       const nowIso = new Date().toISOString();
       setDb((prev) => ({
         ...prev,
-        reviews: prev.reviews.map((r) =>
-          r.id === reviewId
-            ? {
-                ...r,
-                status,
-                admin_reply: adminReply !== undefined ? adminReply : r.admin_reply,
-                updated_at: nowIso,
-              }
-            : r,
-        ),
+        reviews: prev.reviews.map((r) => r.id === reviewId ? {
+          ...r, status, admin_reply: adminReply !== undefined ? adminReply : r.admin_reply, updated_at: nowIso,
+        } : r),
       }));
-      if (supabaseEnabled) {
-        void moderateReviewInSupabase(reviewId, status, adminReply);
-      }
       showToast(`Review marked as ${status}.`, 'success');
     },
     [supabaseEnabled, showToast],
   );
 
   const upsertTeamMember = useCallback(
-    (profile: Profile) => {
-      const nowIso = new Date().toISOString();
-      setDb((prev) => {
-        const exists = prev.profiles.some((p) => p.id === profile.id);
-        const updated = { ...profile, updated_at: nowIso };
-        return {
-          ...prev,
-          profiles: exists
-            ? prev.profiles.map((p) => (p.id === profile.id ? updated : p))
-            : [...prev.profiles, updated],
-        };
-      });
+    async (profile: Profile) => {
+      const updated = { ...profile, updated_at: new Date().toISOString() };
+      if (supabaseEnabled) {
+        const result = await saveTeamMemberProfileToSupabase(updated);
+        if (!result.ok) {
+          showToast(result.error || 'Team profile could not be saved. Create the Auth user first.', 'error');
+          return;
+        }
+      }
+      setDb((prev) => ({
+        ...prev,
+        profiles: prev.profiles.some((p) => p.id === updated.id)
+          ? prev.profiles.map((p) => (p.id === updated.id ? updated : p))
+          : [...prev.profiles, updated],
+      }));
       showToast(`Saved team member "${profile.full_name}".`, 'success');
     },
-    [showToast],
+    [supabaseEnabled, showToast],
   );
 
   const toggleTeamMemberActive = useCallback(
-    (profileId: string) => {
-      setDb((prev) => ({
-        ...prev,
-        profiles: prev.profiles.map((p) =>
-          p.id === profileId ? { ...p, is_active: !p.is_active, updated_at: new Date().toISOString() } : p,
-        ),
-      }));
+    async (profileId: string) => {
+      const member = db.profiles.find((p) => p.id === profileId);
+      if (!member || member.id === currentAdmin?.id) return;
+      const updated = { ...member, is_active: !member.is_active, updated_at: new Date().toISOString() };
+      if (supabaseEnabled) {
+        const result = await saveTeamMemberProfileToSupabase(updated);
+        if (!result.ok) {
+          showToast(result.error || 'Team access could not be updated.', 'error');
+          return;
+        }
+      }
+      setDb((prev) => ({ ...prev, profiles: prev.profiles.map((p) => p.id === profileId ? updated : p) }));
       showToast('Team member access updated.', 'info');
     },
-    [showToast],
+    [db.profiles, currentAdmin?.id, supabaseEnabled, showToast],
   );
 
   const markNotificationRead = useCallback(

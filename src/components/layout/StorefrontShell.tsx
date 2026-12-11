@@ -442,7 +442,7 @@ export const StorefrontShell: React.FC<StorefrontShellProps> = ({ children }) =>
           <div className="mx-auto max-w-md md:max-w-none bg-surface-container-lowest/95 backdrop-blur border border-outline-variant rounded-xl shadow-xl p-2 flex items-center gap-2">
             <Link
               to="/search"
-              className="store-cta flex-1 md:flex-none bg-secondary hover:bg-[#00553e] text-on-secondary font-semibold text-sm px-4 py-3 rounded-lg text-center transition-colors whitespace-nowrap"
+              className="store-cta flex-1 md:flex-none bg-secondary hover:bg-[#095A49] text-on-secondary font-semibold text-sm px-4 py-3 rounded-lg text-center transition-colors whitespace-nowrap"
             >
               {t.shopNow}
             </Link>

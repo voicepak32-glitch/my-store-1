@@ -1,57 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  --color-surface: #F7F8F4;
-  --color-surface-dim: #D9E1DA;
-  --color-surface-bright: #F7F8F4;
+  --color-surface: #F5F7FA;
+  --color-surface-dim: #DCE4EC;
+  --color-surface-bright: #F8FAFC;
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #F0F4EF;
-  --color-surface-container: #E8EEE8;
-  --color-surface-container-high: #E1E9E2;
-  --color-surface-container-highest: #DCE5DE;
-  --color-surface-variant: #DCE5DE;
-  --color-surface-tint: #42645A;
-  --color-on-surface: #17251F;
-  --color-on-surface-variant: #46554D;
-  --color-inverse-surface: #263A32;
+  --color-surface-container-low: #EEF2F7;
+  --color-surface-container: #E5EBF2;
+  --color-surface-container-high: #DCE5EF;
+  --color-surface-container-highest: #D4DFEA;
+  --color-surface-variant: #D4DFEA;
+  --color-surface-tint: #3C657D;
+  --color-on-surface: #172B3D;
+  --color-on-surface-variant: #536579;
+  --color-inverse-surface: #1B344A;
   --color-inverse-on-surface: #F3F6F2;
-  --color-outline: #718078;
-  --color-outline-variant: #C7D2C8;
+  --color-outline: #71869A;
+  --color-outline-variant: #C9D5E1;
 
-  --color-primary: #163A32;
+  --color-primary: #17324D;
   --color-on-primary: #ffffff;
-  --color-primary-container: #214B40;
-  --color-on-primary-container: #B6D0C3;
-  --color-inverse-primary: #C7DED2;
-  --color-primary-fixed: #E0EEE6;
-  --color-primary-fixed-dim: #C7DED2;
-  --color-on-primary-fixed: #102D26;
-  --color-on-primary-fixed-variant: #35594C;
+  --color-primary-container: #214766;
+  --color-on-primary-container: #C7DCEB;
+  --color-inverse-primary: #C9DFED;
+  --color-primary-fixed: #E1EDF5;
+  --color-primary-fixed-dim: #C9DFED;
+  --color-on-primary-fixed: #122B40;
+  --color-on-primary-fixed-variant: #365A76;
 
-  --color-secondary: #0B765E;
+  --color-secondary: #087F8C;
   --color-on-secondary: #ffffff;
-  --color-secondary-container: #D5F2E6;
-  --color-on-secondary-container: #0A5F4B;
-  --color-secondary-fixed: #BFEAD8;
-  --color-secondary-fixed-dim: #9DDBC2;
-  --color-on-secondary-fixed: #073D30;
-  --color-on-secondary-fixed-variant: #0B5A46;
+  --color-secondary-container: #D5F0F0;
+  --color-on-secondary-container: #075B65;
+  --color-secondary-fixed: #BDE8E8;
+  --color-secondary-fixed-dim: #99D7D8;
+  --color-on-secondary-fixed: #063E43;
+  --color-on-secondary-fixed-variant: #075B65;
 
-  --color-tertiary: #5B3B12;
+  --color-tertiary: #B96C35;
   --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #F7E8C8;
-  --color-on-tertiary-container: #6C4815;
-  --color-tertiary-fixed: #F8E9C9;
-  --color-tertiary-fixed-dim: #E6C27A;
-  --color-on-tertiary-fixed: #4B3211;
-  --color-on-tertiary-fixed-variant: #78531C;
+  --color-tertiary-container: #FBE8D8;
+  --color-on-tertiary-container: #75401F;
+  --color-tertiary-fixed: #FBE8D8;
+  --color-tertiary-fixed-dim: #E9B58F;
+  --color-on-tertiary-fixed: #63371B;
+  --color-on-tertiary-fixed-variant: #75401F;
 
   --color-error: #ba1a1a;
   --color-on-error: #ffffff;
   --color-error-container: #ffdad6;
   --color-on-error-container: #93000a;
 
-  --color-background: #F7F8F4;
+  --color-background: #F5F7FA;
   --color-on-background: #17251F;
   --color-whatsapp: #25d366;
 
@@ -158,12 +158,12 @@ html[dir="rtl"] .rtl-flip {
 .storefront-list-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 12px 28px rgb(15 23 42 / 8%);
-  border-color: rgb(11 118 94 / 24%);
+  border-color: rgb(8 127 140 / 24%);
 }
 .store-product-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 16px 32px rgb(15 23 42 / 10%);
-  border-color: rgb(11 118 94 / 28%);
+  border-color: rgb(8 127 140 / 28%);
 }
 .store-cta {
   transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, opacity .18s ease;
@@ -175,7 +175,7 @@ html[dir="rtl"] .rtl-flip {
 .store-cta:active:not(:disabled) { transform: translateY(0) scale(.985); }
 .storefront-shopping-actions-enter { animation: storefront-bar-in .35s ease-out both; }
 :where(a, button, input, select, textarea):focus-visible {
-  outline: 3px solid rgb(11 118 94 / 38%);
+  outline: 3px solid rgb(8 127 140 / 38%);
   outline-offset: 2px;
 }
 @media (prefers-reduced-motion: reduce) {

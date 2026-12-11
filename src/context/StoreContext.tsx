@@ -869,78 +869,77 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const upsertProduct = useCallback(
-    (product: Product) => {
-      const nowIso = new Date().toISOString();
-      const updated = { ...product, updated_at: nowIso };
-      setDb((prev) => {
-        const exists = prev.products.some((p) => p.id === updated.id);
-        return {
-          ...prev,
-          products: exists
-            ? prev.products.map((p) => (p.id === updated.id ? updated : p))
-            : [updated, ...prev.products],
-        };
-      });
+    async (product: Product) => {
+      const updated = { ...product, updated_at: new Date().toISOString() };
       if (supabaseEnabled) {
-        void saveProductToSupabase(updated).then((res) => {
-          if (!res.ok && res.error) {
-            showToast(`Supabase product save error: ${res.error}`, 'error');
-          }
-        });
+        const result = await saveProductToSupabase(updated);
+        if (!result.ok) {
+          showToast(`Product save failed: ${result.error || 'Database error'}`, 'error');
+          return;
+        }
       }
+      setDb((prev) => ({
+        ...prev,
+        products: prev.products.some((p) => p.id === updated.id)
+          ? prev.products.map((p) => (p.id === updated.id ? updated : p))
+          : [updated, ...prev.products],
+      }));
       showToast(`Saved product "${product.name}".`, 'success');
     },
     [supabaseEnabled, showToast],
   );
 
   const deleteProduct = useCallback(
-    (productId: string) => {
-      setDb((prev) => ({
-        ...prev,
-        products: prev.products.filter((p) => p.id !== productId),
-      }));
+    async (productId: string) => {
       if (supabaseEnabled) {
-        void deleteProductFromSupabase(productId);
+        const result = await deleteProductFromSupabase(productId);
+        if (!result.ok) {
+          showToast(result.error || 'Product could not be deleted.', 'error');
+          return;
+        }
+        if (result.archivedInstead) {
+          setDb((prev) => ({ ...prev, products: prev.products.map((p) => p.id === productId ? { ...p, is_active: false } : p) }));
+          showToast('Product has order history, so it was safely archived.', 'info');
+          return;
+        }
       }
+      setDb((prev) => ({ ...prev, products: prev.products.filter((p) => p.id !== productId) }));
       showToast('Product deleted.', 'info');
     },
     [supabaseEnabled, showToast],
   );
 
   const upsertCategory = useCallback(
-    (category: Category) => {
-      const nowIso = new Date().toISOString();
-      const updated = { ...category, updated_at: nowIso };
-      setDb((prev) => {
-        const exists = prev.categories.some((c) => c.id === updated.id);
-        return {
-          ...prev,
-          categories: exists
-            ? prev.categories.map((c) => (c.id === updated.id ? updated : c))
-            : [...prev.categories, updated],
-        };
-      });
+    async (category: Category) => {
+      const updated = { ...category, updated_at: new Date().toISOString() };
       if (supabaseEnabled) {
-        void saveCategoryToSupabase(updated).then((res) => {
-          if (!res.ok && res.error) {
-            showToast(`Supabase category save error: ${res.error}`, 'error');
-          }
-        });
+        const result = await saveCategoryToSupabase(updated);
+        if (!result.ok) {
+          showToast(`Category save failed: ${result.error || 'Database error'}`, 'error');
+          return;
+        }
       }
+      setDb((prev) => ({
+        ...prev,
+        categories: prev.categories.some((c) => c.id === updated.id)
+          ? prev.categories.map((c) => (c.id === updated.id ? updated : c))
+          : [...prev.categories, updated],
+      }));
       showToast(`Saved category "${category.name}".`, 'success');
     },
     [supabaseEnabled, showToast],
   );
 
   const deleteCategory = useCallback(
-    (categoryId: string) => {
-      setDb((prev) => ({
-        ...prev,
-        categories: prev.categories.filter((c) => c.id !== categoryId),
-      }));
+    async (categoryId: string) => {
       if (supabaseEnabled) {
-        void deleteCategoryFromSupabase(categoryId);
+        const result = await deleteCategoryFromSupabase(categoryId);
+        if (!result.ok) {
+          showToast(result.error || 'Category could not be deleted.', 'error');
+          return;
+        }
       }
+      setDb((prev) => ({ ...prev, categories: prev.categories.filter((c) => c.id !== categoryId) }));
       showToast('Category deleted.', 'info');
     },
     [supabaseEnabled, showToast],
@@ -986,116 +985,127 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const upsertCoupon = useCallback(
-    (coupon: Coupon) => {
-      const nowIso = new Date().toISOString();
-      const updated = { ...coupon, code: coupon.code.trim().toUpperCase(), updated_at: nowIso };
-      setDb((prev) => {
-        const exists = prev.coupons.some((c) => c.id === updated.id);
-        return {
-          ...prev,
-          coupons: exists
-            ? prev.coupons.map((c) => (c.id === updated.id ? updated : c))
-            : [updated, ...prev.coupons],
-        };
-      });
+    async (coupon: Coupon) => {
+      const updated = { ...coupon, code: coupon.code.trim().toUpperCase(), updated_at: new Date().toISOString() };
       if (supabaseEnabled) {
-        void saveCouponToSupabase(updated);
+        const result = await saveCouponToSupabase(updated);
+        if (!result.ok) {
+          showToast(result.error || 'Coupon could not be saved.', 'error');
+          return;
+        }
       }
-      showToast(`Saved coupon "${coupon.code.toUpperCase()}".`, 'success');
+      setDb((prev) => ({
+        ...prev,
+        coupons: prev.coupons.some((c) => c.id === updated.id)
+          ? prev.coupons.map((c) => (c.id === updated.id ? updated : c))
+          : [updated, ...prev.coupons],
+      }));
+      showToast(`Saved coupon "${updated.code}".`, 'success');
     },
     [supabaseEnabled, showToast],
   );
 
   const deleteCoupon = useCallback(
-    (couponId: string) => {
-      setDb((prev) => ({ ...prev, coupons: prev.coupons.filter((c) => c.id !== couponId) }));
+    async (couponId: string) => {
       if (supabaseEnabled) {
-        void deleteCouponFromSupabase(couponId);
+        const result = await deleteCouponFromSupabase(couponId);
+        if (!result.ok) {
+          showToast(result.error || 'Coupon could not be removed.', 'error');
+          return;
+        }
       }
+      setDb((prev) => ({ ...prev, coupons: prev.coupons.filter((c) => c.id !== couponId) }));
       showToast('Coupon removed.', 'info');
     },
     [supabaseEnabled, showToast],
   );
 
   const upsertShippingZone = useCallback(
-    (zone: ShippingZone) => {
-      const nowIso = new Date().toISOString();
-      const updated = { ...zone, updated_at: nowIso };
-      setDb((prev) => {
-        const exists = prev.shippingZones.some((z) => z.id === updated.id);
-        return {
-          ...prev,
-          shippingZones: exists
-            ? prev.shippingZones.map((z) => (z.id === updated.id ? updated : z))
-            : [...prev.shippingZones, updated],
-        };
-      });
+    async (zone: ShippingZone) => {
+      const updated = { ...zone, updated_at: new Date().toISOString() };
       if (supabaseEnabled) {
-        void saveShippingZoneToSupabase(updated);
+        const result = await saveShippingZoneToSupabase(updated);
+        if (!result.ok) {
+          showToast(result.error || 'Shipping zone could not be saved.', 'error');
+          return;
+        }
       }
+      setDb((prev) => ({
+        ...prev,
+        shippingZones: prev.shippingZones.some((z) => z.id === updated.id)
+          ? prev.shippingZones.map((z) => (z.id === updated.id ? updated : z))
+          : [...prev.shippingZones, updated],
+      }));
       showToast(`Saved shipping zone "${zone.name}".`, 'success');
     },
     [supabaseEnabled, showToast],
   );
 
   const deleteShippingZone = useCallback(
-    (zoneId: string) => {
-      setDb((prev) => ({
-        ...prev,
-        shippingZones: prev.shippingZones.filter((z) => z.id !== zoneId),
-      }));
+    async (zoneId: string) => {
       if (supabaseEnabled) {
-        void deleteShippingZoneFromSupabase(zoneId);
+        const result = await deleteShippingZoneFromSupabase(zoneId);
+        if (!result.ok) {
+          showToast(result.error || 'Shipping zone could not be deleted.', 'error');
+          return;
+        }
       }
+      setDb((prev) => ({ ...prev, shippingZones: prev.shippingZones.filter((z) => z.id !== zoneId) }));
       showToast('Shipping zone deleted.', 'info');
     },
     [supabaseEnabled, showToast],
   );
 
   const upsertBanner = useCallback(
-    (banner: HomepageBanner) => {
-      const nowIso = new Date().toISOString();
-      const updated = { ...banner, updated_at: nowIso };
-      setDb((prev) => {
-        const exists = prev.banners.some((b) => b.id === updated.id);
-        return {
-          ...prev,
-          banners: exists
-            ? prev.banners.map((b) => (b.id === updated.id ? updated : b))
-            : [...prev.banners, updated],
-        };
-      });
+    async (banner: HomepageBanner) => {
+      const updated = { ...banner, updated_at: new Date().toISOString() };
       if (supabaseEnabled) {
-        void saveBannerToSupabase(updated);
+        const result = await saveBannerToSupabase(updated);
+        if (!result.ok) {
+          showToast(result.error || 'Banner could not be saved.', 'error');
+          return;
+        }
       }
+      setDb((prev) => ({
+        ...prev,
+        banners: prev.banners.some((b) => b.id === updated.id)
+          ? prev.banners.map((b) => (b.id === updated.id ? updated : b))
+          : [...prev.banners, updated],
+      }));
       showToast('Homepage banner saved.', 'success');
     },
     [supabaseEnabled, showToast],
   );
 
   const deleteBanner = useCallback(
-    (bannerId: string) => {
-      setDb((prev) => ({ ...prev, banners: prev.banners.filter((b) => b.id !== bannerId) }));
+    async (bannerId: string) => {
       if (supabaseEnabled) {
-        void deleteBannerFromSupabase(bannerId);
+        const result = await deleteBannerFromSupabase(bannerId);
+        if (!result.ok) {
+          showToast(result.error || 'Banner could not be deleted.', 'error');
+          return;
+        }
       }
+      setDb((prev) => ({ ...prev, banners: prev.banners.filter((b) => b.id !== bannerId) }));
       showToast('Banner deleted.', 'info');
     },
     [supabaseEnabled, showToast],
   );
 
   const updateSettings = useCallback(
-    (partial: Partial<StoreSettings>) => {
-      setDb((prev) => {
-        const nextSettings = { ...prev.settings, ...partial };
-        if (supabaseEnabled) {
-          void saveStoreSettingsToSupabase(nextSettings);
+    async (partial: Partial<StoreSettings>) => {
+      const nextSettings = { ...db.settings, ...partial };
+      if (supabaseEnabled) {
+        const result = await saveStoreSettingsToSupabase(nextSettings);
+        if (!result.ok) {
+          showToast(result.error || 'Store settings could not be saved.', 'error');
+          return;
         }
-        return { ...prev, settings: nextSettings };
-      });
-      showToast('Store settings updated.', 'success');
+      }
+      setDb((prev) => ({ ...prev, settings: nextSettings }));
+      showToast('Store settings saved.', 'success');
     },
-    [supabaseEnabled, showToast],
+    [db.settings, supabaseEnabled, showToast],
   );
 
   const submitReview = useCallback(

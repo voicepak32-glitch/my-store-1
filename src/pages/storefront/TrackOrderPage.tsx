@@ -10,6 +10,7 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import { StorefrontShell } from '../../components/layout/StorefrontShell';
+import { SEO } from '../../components/common/SEO';
 import { OrderSourceBadge, OrderStatusBadge, WhatsAppStatusBadge } from '../../components/common/Badges';
 import { useStore } from '../../context/StoreContext';
 import { buildWhatsAppLink } from '../../lib/commerce-rules';

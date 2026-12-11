@@ -16,6 +16,7 @@ import {
 import { StorefrontShell } from '../../components/layout/StorefrontShell';
 import { ProductCard } from '../../components/common/ProductCard';
 import { ResilientImage } from '../../components/common/ResilientImage';
+import { SEO } from '../../components/common/SEO';
 import { useStore } from '../../context/StoreContext';
 import { calculateDiscountPercent, formatPKR } from '../../lib/currency';
 
@@ -163,6 +164,7 @@ export const ProductDetailsPage: React.FC = () => {
 
   return (
     <StorefrontShell>
+      <SEO title={product.seo_title || `${product.name} | ${db.settings.store_name}`} description={product.seo_description || product.short_description || product.description || product.name} canonicalPath={`/product/${product.slug}`} type="product" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 pb-24 md:pb-12 flex flex-col gap-12">
         {/* Breadcrumbs */}
         <nav className="flex items-center gap-1.5 text-xs text-on-surface-variant flex-wrap">

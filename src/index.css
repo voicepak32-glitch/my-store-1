@@ -190,3 +190,24 @@ html[dir="rtl"] .rtl-flip {
   .store-product-card:hover,
   .store-cta:hover:not(:disabled) { transform: none; }
 }
+
+
+/* Refined storefront motion and staggered content entrance. */
+@keyframes storefront-card-reveal {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.storefront-page-enter > section,
+.storefront-page-enter > div {
+  animation: storefront-card-reveal .58s cubic-bezier(.2,.7,.2,1) both;
+}
+.storefront-page-enter > :nth-child(2) { animation-delay: .08s; }
+.storefront-page-enter > :nth-child(3) { animation-delay: .14s; }
+.storefront-page-enter > :nth-child(4) { animation-delay: .20s; }
+.storefront-page-enter > :nth-child(5) { animation-delay: .26s; }
+.storefront-page-enter > :nth-child(6) { animation-delay: .32s; }
+.storefront-page-enter > :nth-child(7) { animation-delay: .38s; }
+.storefront-hero-media img {
+  transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .4s ease;
+}
+.storefront-hero-media:hover img { transform: scale(1.035); }

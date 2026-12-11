@@ -5,7 +5,6 @@ import {
   Package,
   FolderTree,
   ShoppingBag,
-  MessageCircle,
   Warehouse,
   Users,
   Tag,
@@ -44,13 +43,6 @@ export const AdminShell: React.FC<AdminShellProps> = ({ title, children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [quickSearch, setQuickSearch] = useState('');
 
-  const pendingWhatsAppCount = db.orders.filter(
-    (o) =>
-      o.status === 'pending_confirmation' ||
-      o.whatsapp_confirmation_status === 'pending' ||
-      o.whatsapp_confirmation_status === 'link_opened',
-  ).length;
-
   const unreadNotifs = db.notifications.filter((n) => !n.is_read).length;
 
   const navItems = [
@@ -58,12 +50,6 @@ export const AdminShell: React.FC<AdminShellProps> = ({ title, children }) => {
     { to: '/admin/products', label: 'Products', icon: Package },
     { to: '/admin/categories', label: 'Categories', icon: FolderTree },
     { to: '/admin/orders', label: 'Orders', icon: ShoppingBag },
-    {
-      to: '/admin/whatsapp-orders',
-      label: 'WhatsApp Orders',
-      icon: MessageCircle,
-      badge: pendingWhatsAppCount,
-    },
     { to: '/admin/inventory', label: 'Inventory', icon: Warehouse },
     { to: '/admin/customers', label: 'Customers', icon: Users },
     { to: '/admin/marketing/coupons', label: 'Coupons', icon: Tag },

@@ -22,10 +22,7 @@ export const HomePage: React.FC = () => {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [consentChecked, setConsentChecked] = useState(false);
 
-  const heroWhatsApp = buildWhatsAppLink(
-    db.settings.whatsapp_number,
-    `Hello ${db.settings.store_name}, I would like to place an order on WhatsApp.`,
-  );
+  const heroWhatsApp = buildWhatsAppLink(db.settings.whatsapp_number, '');
 
   const activeBanner =
     db.banners

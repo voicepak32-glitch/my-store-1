@@ -13,6 +13,7 @@ import {
 import { StorefrontShell } from '../../components/layout/StorefrontShell';
 import { ProductCard } from '../../components/common/ProductCard';
 import { ResilientImage } from '../../components/common/ResilientImage';
+import { SEO } from '../../components/common/SEO';
 import { useStore } from '../../context/StoreContext';
 import { buildWhatsAppLink } from '../../lib/commerce-rules';
 import { formatPKR } from '../../lib/currency';
@@ -49,6 +50,7 @@ export const HomePage: React.FC = () => {
 
   return (
     <StorefrontShell>
+      <SEO title={`${db.settings.store_name} | ${db.settings.tagline}`} description={db.settings.tagline} canonicalPath="/" />
       <div className="storefront-page-enter max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-12">
         {/* Hero Banner */}
         <section className="storefront-hero-enter grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-primary-container text-on-primary-container rounded-xl p-6 sm:p-8 lg:p-12 relative overflow-hidden shadow-sm">

@@ -438,11 +438,11 @@ export const StorefrontShell: React.FC<StorefrontShellProps> = ({ children }) =>
 
       {/* Persistent, dismiss-free shopping shortcuts on browsing pages only. */}
       {showStickyShoppingActions && (
-        <div className="fixed bottom-3 inset-x-3 z-40 md:bottom-6 md:right-6 md:left-auto md:w-auto no-print">
+        <div className="storefront-shopping-actions-enter fixed bottom-3 inset-x-3 z-40 md:bottom-6 md:right-6 md:left-auto md:w-auto no-print">
           <div className="mx-auto max-w-md md:max-w-none bg-surface-container-lowest/95 backdrop-blur border border-outline-variant rounded-xl shadow-xl p-2 flex items-center gap-2">
             <Link
               to="/search"
-              className="flex-1 md:flex-none bg-secondary hover:bg-[#00553e] text-on-secondary font-semibold text-sm px-4 py-3 rounded-lg text-center transition-colors whitespace-nowrap"
+              className="store-cta flex-1 md:flex-none bg-secondary hover:bg-[#00553e] text-on-secondary font-semibold text-sm px-4 py-3 rounded-lg text-center transition-colors whitespace-nowrap"
             >
               {t.shopNow}
             </Link>
@@ -452,7 +452,7 @@ export const StorefrontShell: React.FC<StorefrontShellProps> = ({ children }) =>
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t.orderOnWhatsApp}
-                className="flex-1 md:flex-none bg-whatsapp hover:opacity-90 text-white font-semibold text-sm px-4 py-3 rounded-lg inline-flex items-center justify-center gap-2 transition-opacity whitespace-nowrap"
+                className="store-cta flex-1 md:flex-none bg-whatsapp hover:opacity-90 text-white font-semibold text-sm px-4 py-3 rounded-lg inline-flex items-center justify-center gap-2 transition-opacity whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>{t.orderOnWhatsApp}</span>

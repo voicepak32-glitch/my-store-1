@@ -28,7 +28,6 @@ import { HelpPage } from './pages/storefront/HelpPage';
 import { AdminLoginPage } from './pages/admin/AdminLoginPage';
 import { AdminDashboardPage } from './pages/admin/AdminDashboardPage';
 import { AdminOrdersPage } from './pages/admin/AdminOrdersPage';
-import { AdminWhatsAppOrdersPage } from './pages/admin/AdminWhatsAppOrdersPage';
 import { AdminOrderDetailsPage } from './pages/admin/AdminOrderDetailsPage';
 import { AdminProductsPage } from './pages/admin/AdminProductsPage';
 import { AdminProductEditorPage } from './pages/admin/AdminProductEditorPage';
@@ -125,14 +124,6 @@ export default function App() {
             element={
               <RequireAdmin>
                 <AdminOrderDetailsPage />
-              </RequireAdmin>
-            }
-          />
-          <Route
-            path="/admin/whatsapp-orders"
-            element={
-              <RequireAdmin>
-                <AdminWhatsAppOrdersPage />
               </RequireAdmin>
             }
           />

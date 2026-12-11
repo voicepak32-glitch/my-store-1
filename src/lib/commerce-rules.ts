@@ -482,7 +482,7 @@ export function buildWhatsAppCartMessage(params: {
     .join('\n');
 }
 
-export function buildWhatsAppLink(whatsappNumberRaw: string, messageText: string): WhatsAppLinkResult {
+export function buildWhatsAppLink(whatsappNumberRaw: string, messageText = ''): WhatsAppLinkResult {
   const digits = normalizePakistaniPhone(whatsappNumberRaw);
   if (!digits || digits.length < 10) {
     return {
@@ -494,7 +494,9 @@ export function buildWhatsAppLink(whatsappNumberRaw: string, messageText: string
   }
   return {
     ok: true,
-    url: `https://wa.me/${digits}?text=${encodeURIComponent(messageText)}`,
+    url: messageText.trim()
+      ? `https://wa.me/${digits}?text=${encodeURIComponent(messageText)}`
+      : `https://wa.me/${digits}`,
     messageText,
   };
 }

@@ -16,7 +16,6 @@ import { CatalogListPage } from './pages/storefront/CatalogListPage';
 import { ProductDetailsPage } from './pages/storefront/ProductDetailsPage';
 import { CartPage } from './pages/storefront/CartPage';
 import { CheckoutPage } from './pages/storefront/CheckoutPage';
-import { WhatsAppHandoffPage } from './pages/storefront/WhatsAppHandoffPage';
 import { TrackOrderPage } from './pages/storefront/TrackOrderPage';
 import { CustomerAuthPage } from './pages/storefront/CustomerAuthPage';
 import { CustomerDashboardPage } from './pages/storefront/CustomerDashboardPage';
@@ -93,7 +92,6 @@ export default function App() {
           <Route path="/product/:slug" element={<ProductDetailsPage />} />
           <Route path="/cart" element={<CartPage />} />
           <Route path="/checkout" element={<CheckoutPage />} />
-          <Route path="/order/whatsapp-handoff" element={<WhatsAppHandoffPage />} />
           <Route path="/track-order" element={<TrackOrderPage />} />
           <Route path="/account" element={<CustomerAuthPage />} />
           <Route path="/account/dashboard" element={<CustomerDashboardPage />} />

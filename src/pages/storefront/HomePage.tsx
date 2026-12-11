@@ -43,9 +43,11 @@ export const HomePage: React.FC = () => {
   const handleNewsletter = (e: React.FormEvent) => {
     e.preventDefault();
     if (!consentChecked) return;
-    subscribeNewsletter(newsletterEmail);
-    setNewsletterEmail('');
-    setConsentChecked(false);
+    const saved = subscribeNewsletter(newsletterEmail);
+    if (saved) {
+      setNewsletterEmail('');
+      setConsentChecked(false);
+    }
   };
 
   return (

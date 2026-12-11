@@ -12,7 +12,7 @@ import {
 import { StorefrontShell } from '../../components/layout/StorefrontShell';
 import { OrderSourceBadge, OrderStatusBadge, WhatsAppStatusBadge } from '../../components/common/Badges';
 import { useStore } from '../../context/StoreContext';
-import { buildWhatsAppLink, buildWhatsAppOrderMessage } from '../../lib/commerce-rules';
+import { buildWhatsAppLink } from '../../lib/commerce-rules';
 import { formatPKR } from '../../lib/currency';
 import type { Order, OrderStatus } from '../../types/database';
 
@@ -27,7 +27,7 @@ const PROGRESS_STEPS: Array<{ status: OrderStatus; label: string }> = [
 
 export const TrackOrderPage: React.FC = () => {
   const [searchParams] = useSearchParams();
-  const { db, t, recordWhatsAppHandoffOpen, trackOrderLookup } = useStore();
+  const { db, t, trackOrderLookup } = useStore();
 
   const [orderNumber, setOrderNumber] = useState(searchParams.get('order') || '');
   const [phone, setPhone] = useState(searchParams.get('phone') || '');
@@ -67,29 +67,7 @@ export const TrackOrderPage: React.FC = () => {
     }
   };
 
-  const whatsappRes = matchedOrder
-    ? buildWhatsAppLink(
-        db.settings.whatsapp_number,
-        buildWhatsAppOrderMessage({
-          storeName: db.settings.store_name,
-          orderNumber: matchedOrder.order_number,
-          customerName: matchedOrder.customer_name,
-          customerPhone: matchedOrder.customer_phone,
-          city: matchedOrder.shipping_city,
-          address: matchedOrder.shipping_address,
-          itemsSummary: matchedOrder.items.map((it) => ({
-            name: it.product_name_snapshot,
-            productIdOrSku: it.sku_snapshot || it.product_id,
-            variant: Object.values(it.variant_snapshot).join(', ') || undefined,
-            quantity: it.quantity,
-            unitPrice: it.unit_price,
-            lineTotal: it.line_total,
-          })),
-          grandTotal: matchedOrder.grand_total,
-          paymentMethodLabel: 'Cash on Delivery (PKR)',
-        }),
-      )
-    : null;
+  const whatsappRes = matchedOrder ? buildWhatsAppLink(db.settings.whatsapp_number, '') : null;
 
   const activeStepIdx = matchedOrder
     ? PROGRESS_STEPS.findIndex((s) => s.status === matchedOrder.status)

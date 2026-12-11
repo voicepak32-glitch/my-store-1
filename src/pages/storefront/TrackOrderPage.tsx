@@ -157,25 +157,17 @@ export const TrackOrderPage: React.FC = () => {
                 <div className="flex items-start gap-2.5">
                   <Clock className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
                   <p className="text-xs text-amber-900">
-                    This order is still waiting for confirmation on WhatsApp. Tap below to send your confirmation message.
+                    This order is awaiting store confirmation. You can open our WhatsApp chat if you need assistance.
                   </p>
                 </div>
                 <a
                   href={whatsappRes.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() =>
-                    recordWhatsAppHandoffOpen({
-                      orderId: matchedOrder.id,
-                      handoffType: 'saved_order',
-                      messagePreview: whatsappRes.messageText,
-                      notes: 'Opened WhatsApp link from Track Order page.',
-                    })
-                  }
                   className="bg-whatsapp text-white px-4 py-2 rounded-lg text-xs font-semibold inline-flex items-center gap-1.5 shrink-0"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  Confirm on WhatsApp
+                  Open WhatsApp Chat
                 </a>
               </div>
             )}

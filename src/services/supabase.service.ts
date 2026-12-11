@@ -380,27 +380,64 @@ export async function fetchAdminStoreData(): Promise<{
 export async function fetchCustomerOwnData(customerId: string): Promise<{
   orders: Order[];
   addresses: Address[];
+  wishlist: string[];
 }> {
   const client = getSupabaseClient();
-  if (!client) return { orders: [], addresses: [] };
+  if (!client) return { orders: [], addresses: [], wishlist: [] };
 
-  const [ordRes, addrRes] = await Promise.all([
-    client
-      .from('orders')
-      .select('*, order_items(*), order_status_history(*)')
-      .eq('customer_id', customerId)
-      .order('created_at', { ascending: false }),
-    client
-      .from('addresses')
-      .select('*')
-      .eq('customer_id', customerId)
-      .order('is_default', { ascending: false }),
+  const [ordRes, addrRes, wishlistRes] = await Promise.all([
+    client.from('orders').select('*, order_items(*), order_status_history(*)').eq('customer_id', customerId).order('created_at', { ascending: false }),
+    client.from('addresses').select('*').eq('customer_id', customerId).order('is_default', { ascending: false }),
+    client.from('wishlists').select('id, wishlist_items(product_id)').eq('customer_id', customerId).maybeSingle(),
   ]);
 
   return {
     orders: ordRes.data ? (ordRes.data as Record<string, unknown>[]).map(mapOrderRow) : [],
     addresses: (addrRes.data as Address[] | null) ?? [],
+    wishlist: Array.isArray(wishlistRes.data?.wishlist_items)
+      ? (wishlistRes.data.wishlist_items as Array<{ product_id: string }>).map((item) => item.product_id)
+      : [],
   };
+}
+
+export async function saveCustomerAddressToSupabase(address: Address): Promise<{ ok: boolean; error?: string }> {
+  const client = getSupabaseClient();
+  if (!client || !isUuid(address.customer_id)) return { ok: false, error: 'Customer session is unavailable.' };
+  if (address.is_default) {
+    const { error: defaultError } = await client.from('addresses').update({ is_default: false }).eq('customer_id', address.customer_id);
+    if (defaultError) return { ok: false, error: defaultError.message };
+  }
+  const { error } = await client.from('addresses').upsert({
+    id: address.id, customer_id: address.customer_id, label: address.label,
+    recipient_name: address.recipient_name, phone: normalizePakistaniPhone(address.phone),
+    city: address.city, area: address.area, address_line: address.address_line,
+    postal_code: address.postal_code, delivery_instructions: address.delivery_instructions,
+    is_default: address.is_default, updated_at: address.updated_at,
+  });
+  return error ? { ok: false, error: error.message } : { ok: true };
+}
+
+export async function deleteCustomerAddressFromSupabase(addressId: string): Promise<{ ok: boolean; error?: string }> {
+  const client = getSupabaseClient();
+  if (!client || !isUuid(addressId)) return { ok: false, error: 'Invalid address.' };
+  const { error } = await client.from('addresses').delete().eq('id', addressId);
+  return error ? { ok: false, error: error.message } : { ok: true };
+}
+
+export async function saveCustomerWishlistToSupabase(customerId: string, productIds: string[]): Promise<{ ok: boolean; error?: string }> {
+  const client = getSupabaseClient();
+  if (!client || !isUuid(customerId)) return { ok: false, error: 'Customer session is unavailable.' };
+  const { data: wishlist, error: wishlistError } = await client
+    .from('wishlists').upsert({ customer_id: customerId }, { onConflict: 'customer_id' }).select('id').single();
+  if (wishlistError || !wishlist) return { ok: false, error: wishlistError?.message || 'Could not save wishlist.' };
+  const { error: deleteError } = await client.from('wishlist_items').delete().eq('wishlist_id', wishlist.id);
+  if (deleteError) return { ok: false, error: deleteError.message };
+  const uniqueIds = [...new Set(productIds)].filter((id) => isUuid(id));
+  if (uniqueIds.length) {
+    const { error: insertError } = await client.from('wishlist_items').insert(uniqueIds.map((product_id) => ({ wishlist_id: wishlist.id, product_id })));
+    if (insertError) return { ok: false, error: insertError.message };
+  }
+  return { ok: true };
 }
 
 export async function signInSupabaseAccount(
@@ -481,6 +518,16 @@ export async function signUpSupabaseCustomer(params: {
   return { ok: true, profile: (profileRow as Profile | null) ?? fallbackProfile };
 }
 
+export async function saveTeamMemberProfileToSupabase(profile: Profile): Promise<{ ok: boolean; error?: string }> {
+  const client = getSupabaseClient();
+  if (!client || !isUuid(profile.id)) return { ok: false, error: 'A valid existing Supabase Auth user is required.' };
+  const { error } = await client.from('profiles').upsert({
+    id: profile.id, full_name: profile.full_name, email: profile.email, phone: profile.phone,
+    role: profile.role, is_active: profile.is_active, permissions: profile.permissions ?? [],
+  });
+  return error ? { ok: false, error: error.message } : { ok: true };
+}
+
 export async function signOutSupabaseAccount(): Promise<void> {
   const client = getSupabaseClient();
   if (!client) return;
@@ -537,7 +584,8 @@ export async function saveProductToSupabase(product: Product): Promise<{ ok: boo
   const { error: prodErr } = await client.from('products').upsert(payload);
   if (prodErr) return { ok: false, error: prodErr.message };
 
-  await client.from('product_images').delete().eq('product_id', productId);
+  const { error: imageDeleteError } = await client.from('product_images').delete().eq('product_id', productId);
+  if (imageDeleteError) return { ok: false, error: imageDeleteError.message };
   if (product.images.length > 0) {
     const imgRows = product.images.map((im, idx) => ({
       id: isUuid(im.id) ? im.id : createUuid(),
@@ -551,7 +599,8 @@ export async function saveProductToSupabase(product: Product): Promise<{ ok: boo
     if (imgErr) return { ok: false, error: imgErr.message };
   }
 
-  await client.from('product_variants').delete().eq('product_id', productId);
+  const { error: variantDeleteError } = await client.from('product_variants').delete().eq('product_id', productId);
+  if (variantDeleteError) return { ok: false, error: variantDeleteError.message };
   if (product.variants.length > 0) {
     const varRows = product.variants.map((v) => ({
       id: isUuid(v.id) ? v.id : createUuid(),
@@ -881,106 +930,86 @@ export async function adjustInventoryViaSupabase(
   return error ? { ok: false, error: error.message } : { ok: true };
 }
 
-export async function saveCouponToSupabase(coupon: Coupon): Promise<void> {
+export async function saveCouponToSupabase(coupon: Coupon): Promise<{ ok: boolean; error?: string }> {
   const client = getSupabaseClient();
-  if (!client) return;
-  await client.from('coupons').upsert({
-    id: isUuid(coupon.id) ? coupon.id : createUuid(),
-    code: coupon.code.trim().toUpperCase(),
-    description: coupon.description,
-    discount_type: coupon.discount_type,
-    discount_value: coupon.discount_value,
-    minimum_order_amount: coupon.minimum_order_amount,
-    maximum_discount_amount: coupon.maximum_discount_amount,
-    starts_at: coupon.starts_at,
-    ends_at: coupon.ends_at,
-    usage_limit: coupon.usage_limit,
-    per_customer_limit: coupon.per_customer_limit,
-    usage_count: coupon.usage_count,
-    is_active: coupon.is_active,
+  if (!client) return { ok: false, error: 'Supabase not configured.' };
+  const { error } = await client.from('coupons').upsert({
+    id: isUuid(coupon.id) ? coupon.id : createUuid(), code: coupon.code.trim().toUpperCase(),
+    description: coupon.description, discount_type: coupon.discount_type, discount_value: coupon.discount_value,
+    minimum_order_amount: coupon.minimum_order_amount, maximum_discount_amount: coupon.maximum_discount_amount,
+    starts_at: coupon.starts_at, ends_at: coupon.ends_at, usage_limit: coupon.usage_limit,
+    per_customer_limit: coupon.per_customer_limit, usage_count: coupon.usage_count, is_active: coupon.is_active,
   });
+  return error ? { ok: false, error: error.message } : { ok: true };
 }
 
-export async function deleteCouponFromSupabase(couponId: string): Promise<void> {
+export async function deleteCouponFromSupabase(couponId: string): Promise<{ ok: boolean; error?: string }> {
   const client = getSupabaseClient();
-  if (!client || !isUuid(couponId)) return;
-  await client.from('coupons').delete().eq('id', couponId);
+  if (!client || !isUuid(couponId)) return { ok: false, error: 'Invalid coupon ID.' };
+  const { error } = await client.from('coupons').delete().eq('id', couponId);
+  return error ? { ok: false, error: error.message } : { ok: true };
 }
 
-export async function saveShippingZoneToSupabase(zone: ShippingZone): Promise<void> {
+export async function saveShippingZoneToSupabase(zone: ShippingZone): Promise<{ ok: boolean; error?: string }> {
   const client = getSupabaseClient();
-  if (!client) return;
-  await client.from('shipping_zones').upsert({
-    id: isUuid(zone.id) ? zone.id : createUuid(),
-    name: zone.name,
-    cities: zone.cities,
-    fee: zone.fee,
-    free_shipping_threshold: zone.free_shipping_threshold,
-    estimated_days: zone.estimated_days ?? null,
-    is_active: zone.is_active,
+  if (!client) return { ok: false, error: 'Supabase not configured.' };
+  const { error } = await client.from('shipping_zones').upsert({
+    id: isUuid(zone.id) ? zone.id : createUuid(), name: zone.name, cities: zone.cities,
+    fee: zone.fee, free_shipping_threshold: zone.free_shipping_threshold,
+    estimated_days: zone.estimated_days ?? null, is_active: zone.is_active,
   });
+  return error ? { ok: false, error: error.message } : { ok: true };
 }
 
-export async function deleteShippingZoneFromSupabase(zoneId: string): Promise<void> {
+export async function deleteShippingZoneFromSupabase(zoneId: string): Promise<{ ok: boolean; error?: string }> {
   const client = getSupabaseClient();
-  if (!client || !isUuid(zoneId)) return;
-  await client.from('shipping_zones').delete().eq('id', zoneId);
+  if (!client || !isUuid(zoneId)) return { ok: false, error: 'Invalid shipping zone ID.' };
+  const { error } = await client.from('shipping_zones').delete().eq('id', zoneId);
+  return error ? { ok: false, error: error.message } : { ok: true };
 }
 
-export async function saveBannerToSupabase(banner: HomepageBanner): Promise<void> {
+export async function saveBannerToSupabase(banner: HomepageBanner): Promise<{ ok: boolean; error?: string }> {
   const client = getSupabaseClient();
-  if (!client) return;
-  await client.from('homepage_banners').upsert({
-    id: isUuid(banner.id) ? banner.id : createUuid(),
-    title: banner.title,
-    subtitle: banner.subtitle,
-    badge_text: banner.badge_text ?? null,
-    image_path: banner.image_path,
-    mobile_image_path: banner.mobile_image_path,
-    cta_label: banner.cta_label,
-    cta_url: banner.cta_url,
-    secondary_cta_label: banner.secondary_cta_label ?? null,
-    secondary_cta_url: banner.secondary_cta_url ?? null,
-    sort_order: banner.sort_order,
-    is_active: banner.is_active,
+  if (!client) return { ok: false, error: 'Supabase not configured.' };
+  const { error } = await client.from('homepage_banners').upsert({
+    id: isUuid(banner.id) ? banner.id : createUuid(), title: banner.title, subtitle: banner.subtitle,
+    badge_text: banner.badge_text ?? null, image_path: banner.image_path, mobile_image_path: banner.mobile_image_path,
+    cta_label: banner.cta_label, cta_url: banner.cta_url,
+    secondary_cta_label: banner.secondary_cta_label ?? null, secondary_cta_url: banner.secondary_cta_url ?? null,
+    sort_order: banner.sort_order, is_active: banner.is_active,
   });
+  return error ? { ok: false, error: error.message } : { ok: true };
 }
 
-export async function deleteBannerFromSupabase(bannerId: string): Promise<void> {
+export async function deleteBannerFromSupabase(bannerId: string): Promise<{ ok: boolean; error?: string }> {
   const client = getSupabaseClient();
-  if (!client || !isUuid(bannerId)) return;
-  await client.from('homepage_banners').delete().eq('id', bannerId);
+  if (!client || !isUuid(bannerId)) return { ok: false, error: 'Invalid banner ID.' };
+  const { error } = await client.from('homepage_banners').delete().eq('id', bannerId);
+  return error ? { ok: false, error: error.message } : { ok: true };
 }
 
-export async function submitReviewToSupabase(review: Review): Promise<void> {
+export async function submitReviewToSupabase(review: Review): Promise<{ ok: boolean; error?: string }> {
   const client = getSupabaseClient();
-  if (!client || !isUuid(review.product_id)) return;
-  await client.from('reviews').insert({
-    product_id: review.product_id,
-    customer_id: isUuid(review.customer_id) ? review.customer_id : null,
-    customer_name: review.customer_name ?? null,
-    customer_city: review.customer_city ?? null,
-    rating: review.rating,
-    title: review.title,
-    body: review.body,
-    status: 'pending',
+  if (!client || !isUuid(review.product_id)) return { ok: false, error: 'Review product is unavailable.' };
+  const { error } = await client.from('reviews').insert({
+    product_id: review.product_id, customer_id: isUuid(review.customer_id) ? review.customer_id : null,
+    customer_name: review.customer_name ?? null, customer_city: review.customer_city ?? null,
+    rating: review.rating, title: review.title, body: review.body, status: 'pending',
   });
+  return error ? { ok: false, error: error.message } : { ok: true };
 }
 
 export async function moderateReviewInSupabase(
   reviewId: string,
   status: ReviewStatus,
   adminReply?: string,
-): Promise<void> {
+): Promise<{ ok: boolean; error?: string }> {
   const client = getSupabaseClient();
-  if (!client || !isUuid(reviewId)) return;
-  await client
-    .from('reviews')
-    .update({
-      status,
-      ...(adminReply !== undefined ? { admin_reply: adminReply } : {}),
-    })
-    .eq('id', reviewId);
+  if (!client || !isUuid(reviewId)) return { ok: false, error: 'Invalid review ID.' };
+  const { error } = await client.from('reviews').update({
+    status, ...(adminReply !== undefined ? { admin_reply: adminReply } : {}),
+  }).eq('id', reviewId);
+  return error ? { ok: false, error: error.message } : { ok: true };
 }
 
 export async function updateOrderWhatsAppStatusInSupabase(

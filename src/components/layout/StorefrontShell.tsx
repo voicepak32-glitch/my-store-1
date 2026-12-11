@@ -51,8 +51,6 @@ export const StorefrontShell: React.FC<StorefrontShellProps> = ({ children }) =>
     setMobileMenuOpen(false);
   };
 
-  const isTransactionalRoute = /^\/(cart|checkout|order-confirmation|order|account|admin|whatsapp-handoff)(\/|$)/.test(location.pathname);
-  const isProductDetailsRoute = location.pathname.startsWith('/product/');
   const supportWhatsApp = buildWhatsAppLink(db.settings.whatsapp_number, '');
 
   return (

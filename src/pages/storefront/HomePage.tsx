@@ -97,8 +97,9 @@ export const HomePage: React.FC = () => {
             <div className="rounded-xl overflow-hidden shadow-lg h-64 sm:h-80 lg:h-96 w-full bg-surface-container">
               <ResilientImage
                 src={activeBanner?.image_path}
-                alt={activeBanner?.title || 'YOUR STORE Hero Showcase'}
-                className="w-full h-full object-cover object-bottom scale-[1.22] origin-bottom"
+                fallbackSrc="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1400&q=90"
+                alt={activeBanner?.title || 'Store collection showcase'}
+                className="w-full h-full object-cover object-center"
               />
             </div>
           </div>

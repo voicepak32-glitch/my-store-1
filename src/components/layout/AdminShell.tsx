@@ -83,8 +83,8 @@ export const AdminShell: React.FC<AdminShellProps> = ({ title, children }) => {
   };
 
   const renderSidebarContent = () => (
-    <div className="flex flex-col h-full bg-[#14263D] text-white">
-      <div className="p-5 border-b border-[#1f3552] flex items-center justify-between">
+    <div className="flex flex-col h-full bg-[#163A32] text-white">
+      <div className="p-5 border-b border-[#214B40] flex items-center justify-between">
         <Link to="/admin" className="font-extrabold tracking-tight text-lg text-white">
           {db.settings.store_name}
         </Link>
@@ -132,7 +132,7 @@ export const AdminShell: React.FC<AdminShellProps> = ({ title, children }) => {
         })}
       </nav>
 
-      <div className="p-4 border-t border-[#1f3552] flex items-center gap-3">
+      <div className="p-4 border-t border-[#214B40] flex items-center gap-3">
         <ResilientImage
           src={IMG.managerAvatar}
           alt={currentAdmin?.full_name || 'Admin'}

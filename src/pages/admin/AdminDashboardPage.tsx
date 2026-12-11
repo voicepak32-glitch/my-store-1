@@ -56,7 +56,7 @@ export const AdminDashboardPage: React.FC = () => {
           <div className="flex flex-wrap gap-2.5">
             <Link
               to="/admin/products/new"
-              className="bg-secondary hover:bg-[#00553e] text-white px-4 py-2 rounded-lg text-sm font-medium inline-flex items-center gap-1.5"
+              className="bg-secondary hover:bg-[#095A49] text-white px-4 py-2 rounded-lg text-sm font-medium inline-flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" />
               Add Product

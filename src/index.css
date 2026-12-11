@@ -129,3 +129,64 @@ html[dir="rtl"] .rtl-flip {
     display: none !important;
   }
 }
+
+
+/* Subtle storefront motion: fast, lightweight and respectful of reduced-motion settings. */
+@keyframes storefront-rise-in {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes storefront-soft-zoom {
+  from { opacity: .75; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes storefront-bar-in {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.storefront-page-enter { animation: storefront-rise-in .55s cubic-bezier(.2,.7,.2,1) both; }
+.storefront-hero-enter { animation: storefront-rise-in .65s cubic-bezier(.2,.7,.2,1) both; }
+.storefront-hero-copy { animation: storefront-rise-in .7s .08s cubic-bezier(.2,.7,.2,1) both; }
+.storefront-hero-media { animation: storefront-soft-zoom .8s .12s cubic-bezier(.2,.7,.2,1) both; }
+.storefront-section-enter { animation: storefront-rise-in .55s .08s cubic-bezier(.2,.7,.2,1) both; }
+.storefront-category-card,
+.store-product-card,
+.storefront-list-card {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.storefront-category-card:hover,
+.storefront-list-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgb(15 23 42 / 8%);
+  border-color: rgb(0 108 79 / 24%);
+}
+.store-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgb(15 23 42 / 10%);
+  border-color: rgb(0 108 79 / 28%);
+}
+.store-cta {
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, opacity .18s ease;
+}
+.store-cta:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 7px 16px rgb(0 17 38 / 14%);
+}
+.store-cta:active:not(:disabled) { transform: translateY(0) scale(.985); }
+.storefront-shopping-actions-enter { animation: storefront-bar-in .35s ease-out both; }
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 3px solid rgb(0 108 79 / 38%);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+  .storefront-category-card:hover,
+  .storefront-list-card:hover,
+  .store-product-card:hover,
+  .store-cta:hover:not(:disabled) { transform: none; }
+}

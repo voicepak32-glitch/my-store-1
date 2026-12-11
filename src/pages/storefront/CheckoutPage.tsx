@@ -190,7 +190,7 @@ export const CheckoutPage: React.FC = () => {
 
   // Saved Order Confirmation View
   if (savedOrderResult) {
-    const { order, whatsappUrl, whatsappMessage } = savedOrderResult;
+    const { order, whatsappUrl } = savedOrderResult;
     return (
       <StorefrontShell>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 flex flex-col gap-6">

@@ -78,7 +78,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   };
 
   return (
-    <div className="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between hover:shadow-lg transition-all duration-200 group">
+    <div className="store-product-card bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col justify-between hover:shadow-lg transition-all duration-200 group">
       <div className="relative h-56 bg-surface-container overflow-hidden">
         {discountPct ? (
           <span className="absolute top-3 start-3 bg-error text-on-error px-2.5 py-0.5 rounded text-[11px] font-bold z-10">
@@ -175,7 +175,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               type="button"
               disabled={isOut}
               onClick={handleOrderNow}
-              className="flex-1 bg-primary hover:bg-primary-container disabled:bg-surface-container-high disabled:text-on-surface-variant text-on-primary text-label-sm font-semibold py-2 px-3 rounded-lg transition-colors text-center"
+              className="store-cta flex-1 bg-primary hover:bg-primary-container disabled:bg-surface-container-high disabled:text-on-surface-variant text-on-primary text-label-sm font-semibold py-2 px-3 rounded-lg transition-colors text-center"
             >
               {t.orderNow}
             </button>
@@ -196,7 +196,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             rel="noopener noreferrer"
             onClick={handleWhatsAppClick}
             aria-label={`Order ${product.name} on WhatsApp`}
-            className="w-full bg-whatsapp hover:opacity-90 text-white text-label-sm font-semibold py-2 px-3 rounded-lg transition-opacity flex items-center justify-center gap-1.5"
+            className="store-cta w-full bg-whatsapp hover:opacity-90 text-white text-label-sm font-semibold py-2 px-3 rounded-lg transition-opacity flex items-center justify-center gap-1.5"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             <span>{t.orderOnWhatsApp}</span>

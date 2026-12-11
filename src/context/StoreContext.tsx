@@ -176,7 +176,7 @@ interface StoreContextValue {
     trackingReference?: string | null;
     markStoreConfirmed?: boolean;
     paymentStatus?: PaymentStatus;
-  }) => { ok: boolean; error?: string };
+  }) => Promise<{ ok: boolean; error?: string }>;
   updateOrderWhatsAppStatus: (
     orderId: string,
     waStatus: WhatsAppConfirmationStatus,
@@ -804,7 +804,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const updateOrderStatus = useCallback(
-    (params: {
+    async (params: {
       orderId: string;
       toStatus: OrderStatus;
       note?: string;
@@ -812,25 +812,23 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       trackingReference?: string | null;
       markStoreConfirmed?: boolean;
       paymentStatus?: PaymentStatus;
-    }) => {
-      if (!currentAdmin) {
-        return { ok: false, error: 'Admin authentication required.' };
-      }
+    }): Promise<{ ok: boolean; error?: string }> => {
+      if (!currentAdmin) return { ok: false, error: 'Admin authentication required.' };
       const res = transitionOrderStatusInState(db, { ...params, actor: currentAdmin });
-      if (res.ok && res.nextState) {
-        setDb(res.nextState);
-        if (supabaseEnabled) {
-          void updateOrderStatusViaSupabase(params).then((remote) => {
-            if (!remote.ok && remote.error) {
-              showToast(`Supabase order sync warning: ${remote.error}`, 'error');
-            }
-          });
-        }
-        showToast(`Order updated to ${params.toStatus.replace(/_/g, ' ')}.`, 'success');
-      } else if (res.error) {
-        showToast(res.error, 'error');
+      if (!res.ok || !res.nextState) {
+        if (res.error) showToast(res.error, 'error');
+        return { ok: false, error: res.error };
       }
-      return { ok: res.ok, error: res.error };
+      if (supabaseEnabled) {
+        const remote = await updateOrderStatusViaSupabase(params);
+        if (!remote.ok) {
+          showToast(remote.error || 'Order could not be updated in the database.', 'error');
+          return { ok: false, error: remote.error };
+        }
+      }
+      setDb(res.nextState);
+      showToast(`Order updated to ${params.toStatus.replace(/_/g, ' ')}.`, 'success');
+      return { ok: true };
     },
     [supabaseEnabled, db, currentAdmin, showToast],
   );

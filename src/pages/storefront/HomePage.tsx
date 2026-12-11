@@ -68,7 +68,7 @@ export const HomePage: React.FC = () => {
             <div className="flex flex-wrap gap-3 items-center pt-1">
               <Link
                 to={activeBanner?.cta_url || '/search'}
-                className="store-cta bg-secondary hover:bg-[#00553e] text-on-secondary font-label-md px-6 py-3 rounded-lg transition-colors shadow-sm"
+                className="store-cta bg-secondary hover:bg-[#095A49] text-on-secondary font-label-md px-6 py-3 rounded-lg transition-colors shadow-sm"
               >
                 {language === 'ur' ? t.shopNow : activeBanner?.cta_label || t.shopNow}
               </Link>
@@ -184,7 +184,7 @@ export const HomePage: React.FC = () => {
               </div>
               <Link
                 to="/search"
-                className="store-cta bg-secondary hover:bg-[#00553e] text-on-secondary font-label-md px-6 py-3 rounded-lg transition-colors whitespace-nowrap shadow-sm"
+                className="store-cta bg-secondary hover:bg-[#095A49] text-on-secondary font-label-md px-6 py-3 rounded-lg transition-colors whitespace-nowrap shadow-sm"
               >
                 {t.shopNow}
               </Link>
@@ -370,7 +370,7 @@ export const HomePage: React.FC = () => {
                 />
                 <button
                   type="submit"
-                  className="bg-secondary hover:bg-[#00553e] text-on-secondary px-6 py-2.5 rounded-lg font-label-md transition-colors whitespace-nowrap"
+                  className="bg-secondary hover:bg-[#095A49] text-on-secondary px-6 py-2.5 rounded-lg font-label-md transition-colors whitespace-nowrap"
                 >
                   {t.subscribe}
                 </button>

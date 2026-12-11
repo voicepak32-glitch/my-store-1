@@ -3,6 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, X, ChevronRight, SearchX } from 'lucide-react';
 import { StorefrontShell } from '../../components/layout/StorefrontShell';
 import { ProductCard } from '../../components/common/ProductCard';
+import { SEO } from '../../components/common/SEO';
 import { useStore } from '../../context/StoreContext';
 
 type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'bestsellers' | 'newest';
@@ -161,6 +162,7 @@ export const CatalogListPage: React.FC = () => {
 
   return (
     <StorefrontShell>
+      <SEO title={activeCategory ? (activeCategory.seo_title || `${activeCategory.name} | ${db.settings.store_name}`) : query ? `Search: ${query} | ${db.settings.store_name}` : `Shop All Products | ${db.settings.store_name}`} description={activeCategory?.seo_description || (activeCategory ? `Shop ${activeCategory.name} products with Cash on Delivery across Pakistan.` : `Browse products across categories with Cash on Delivery across Pakistan.`)} canonicalPath={activeCategory ? `/category/${activeCategory.slug}` : '/search'} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
         {/* Breadcrumb */}
         <nav className="flex items-center gap-1.5 text-xs text-on-surface-variant mb-4">

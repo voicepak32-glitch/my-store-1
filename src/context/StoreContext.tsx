@@ -1,9 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { TRANSLATIONS, type LanguageCode } from '../i18n/translations';
 import {
-  buildWhatsAppCartMessage,
   buildWhatsAppLink,
-  buildWhatsAppProductMessage,
   normalizePakistaniPhone,
 } from '../lib/commerce-rules';
 import { INITIAL_SETTINGS } from '../data/seed';
@@ -37,7 +35,10 @@ import {
   fetchPublicStoreData,
   getActiveSupabaseProfile,
   isSupabaseConfigured,
-  logWhatsAppHandoffToSupabase,
+  saveCustomerAddressToSupabase,
+  deleteCustomerAddressFromSupabase,
+  saveCustomerWishlistToSupabase,
+  saveTeamMemberProfileToSupabase,
   markNotificationReadInSupabase,
   moderateReviewInSupabase,
   placeOrderViaSupabase,
@@ -129,8 +130,8 @@ interface StoreContextValue {
     password?: string;
   }) => Promise<{ ok: boolean; needsEmailVerification?: boolean; error?: string }>;
   signOutCustomer: () => void;
-  saveCustomerAddress: (addr: Omit<Address, 'id' | 'customer_id' | 'created_at' | 'updated_at'>) => void;
-  deleteCustomerAddress: (id: string) => void;
+  saveCustomerAddress: (addr: Omit<Address, 'id' | 'customer_id' | 'created_at' | 'updated_at'>) => Promise<boolean>;
+  deleteCustomerAddress: (id: string) => Promise<boolean>;
 
   // Admin auth
   signInAdmin: (email: string, password?: string) => Promise<{ ok: boolean; error?: string }>;
@@ -283,9 +284,10 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           profiles: prev.profiles.some((p) => p.id === activeProfile.id)
             ? prev.profiles.map((p) => (p.id === activeProfile.id ? activeProfile : p))
             : [activeProfile, ...prev.profiles],
-          orders: custRes.orders.length > 0 ? custRes.orders : prev.orders,
-          addresses: custRes.addresses.length > 0 ? custRes.addresses : prev.addresses,
+          orders: custRes.orders,
+          addresses: custRes.addresses,
         }));
+        setSession((prev) => ({ ...prev, customerId: activeProfile.id, wishlist: custRes.wishlist }));
       }
     })();
 
@@ -448,17 +450,20 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const toggleWishlist = useCallback(
-    (productId: string) => {
-      setSession((prev) => {
-        const exists = prev.wishlist.includes(productId);
-        const next = exists
-          ? prev.wishlist.filter((id) => id !== productId)
-          : [...prev.wishlist, productId];
-        showToast(exists ? 'Removed from wishlist.' : 'Saved to wishlist.', 'info');
-        return { ...prev, wishlist: next };
-      });
+    async (productId: string) => {
+      const exists = session.wishlist.includes(productId);
+      const next = exists ? session.wishlist.filter((id) => id !== productId) : [...session.wishlist, productId];
+      if (supabaseEnabled && session.customerId) {
+        const result = await saveCustomerWishlistToSupabase(session.customerId, next);
+        if (!result.ok) {
+          showToast(result.error || 'Wishlist could not be saved.', 'error');
+          return;
+        }
+      }
+      setSession((prev) => ({ ...prev, wishlist: next }));
+      showToast(exists ? 'Removed from wishlist.' : 'Saved to wishlist.', 'info');
     },
-    [showToast],
+    [session.wishlist, session.customerId, supabaseEnabled, showToast],
   );
 
   const isWishlisted = useCallback(
@@ -511,7 +516,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           orders: custRes.orders,
           addresses: custRes.addresses,
         }));
-        setSession((prev) => ({ ...prev, customerId: profile.id }));
+        setSession((prev) => ({ ...prev, customerId: profile.id, wishlist: custRes.wishlist }));
         showToast(`Welcome back, ${profile.full_name || 'Customer'}!`, 'success');
         return { ok: true };
       }
@@ -617,36 +622,47 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [supabaseEnabled, showToast]);
 
   const saveCustomerAddress = useCallback(
-    (addr: Omit<Address, 'id' | 'customer_id' | 'created_at' | 'updated_at'>) => {
-      if (!session.customerId) return;
+    async (addr: Omit<Address, 'id' | 'customer_id' | 'created_at' | 'updated_at'>): Promise<boolean> => {
+      if (!session.customerId) {
+        showToast('Please sign in before saving an address.', 'error');
+        return false;
+      }
       const nowIso = new Date().toISOString();
-      const entry: Address = {
-        ...addr,
-        id: createUuid(),
-        customer_id: session.customerId,
-        created_at: nowIso,
-        updated_at: nowIso,
-      };
+      const entry: Address = { ...addr, id: createUuid(), customer_id: session.customerId, created_at: nowIso, updated_at: nowIso };
+      if (supabaseEnabled) {
+        const result = await saveCustomerAddressToSupabase(entry);
+        if (!result.ok) {
+          showToast(result.error || 'Address could not be saved.', 'error');
+          return false;
+        }
+      }
       setDb((prev) => ({
         ...prev,
         addresses: [
-          ...prev.addresses.map((a) =>
-            a.customer_id === session.customerId && addr.is_default ? { ...a, is_default: false } : a,
-          ),
+          ...prev.addresses.map((a) => a.customer_id === session.customerId && addr.is_default ? { ...a, is_default: false } : a),
           entry,
         ],
       }));
       showToast('Delivery address saved.', 'success');
+      return true;
     },
-    [session.customerId, showToast],
+    [session.customerId, supabaseEnabled, showToast],
   );
 
   const deleteCustomerAddress = useCallback(
-    (id: string) => {
+    async (id: string): Promise<boolean> => {
+      if (supabaseEnabled) {
+        const result = await deleteCustomerAddressFromSupabase(id);
+        if (!result.ok) {
+          showToast(result.error || 'Address could not be removed.', 'error');
+          return false;
+        }
+      }
       setDb((prev) => ({ ...prev, addresses: prev.addresses.filter((a) => a.id !== id) }));
       showToast('Address removed.', 'info');
+      return true;
     },
-    [showToast],
+    [supabaseEnabled, showToast],
   );
 
   const signInAdmin = useCallback(
@@ -756,70 +772,26 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 
   const recordWhatsAppHandoffOpen = useCallback(
-    (params: {
+    (_params: {
       orderId?: string | null;
       productId?: string | null;
       handoffType: WhatsAppHandoffLog['handoff_type'];
       messagePreview: string;
       notes?: string;
     }) => {
-      const nowIso = new Date().toISOString();
-      const targetPhone = normalizePakistaniPhone(db.settings.whatsapp_number);
-      const log: WhatsAppHandoffLog = {
-        id: createUuid(),
-        order_id: params.orderId ?? null,
-        product_id: params.productId ?? null,
-        handoff_type: params.handoffType,
-        target_phone: targetPhone,
-        message_preview: params.messagePreview,
-        created_at: nowIso,
-        link_opened_at: nowIso,
-        notes: params.notes ?? null,
-      };
-      setDb((prev) => ({
-        ...prev,
-        handoffLogs: [log, ...prev.handoffLogs],
-        orders: params.orderId
-          ? prev.orders.map((o) =>
-              o.id === params.orderId && o.whatsapp_confirmation_status === 'pending'
-                ? { ...o, whatsapp_confirmation_status: 'link_opened', updated_at: nowIso }
-                : o,
-            )
-          : prev.orders,
-      }));
-      if (supabaseEnabled) {
-        void logWhatsAppHandoffToSupabase({
-          orderId: params.orderId,
-          productId: params.productId,
-          handoffType: params.handoffType,
-          targetPhone,
-          messagePreview: params.messagePreview,
-          notes: params.notes,
-        });
-      }
+      // Opening WhatsApp does not mean a message was sent or an order was confirmed.
     },
-    [supabaseEnabled, db.settings.whatsapp_number],
+    [],
   );
 
   const buildProductWhatsAppUrl = useCallback(
-    (product: Product, variantLabel: string | null, qty: number, unitPrice: number) => {
-      const origin = typeof window !== 'undefined' ? window.location.origin : 'https://yourstore.pk';
-      const msg = buildWhatsAppProductMessage({
-        storeName: db.settings.store_name,
-        productName: product.name,
-        productIdOrSku: product.sku || product.id,
-        variantLabel,
-        quantity: qty,
-        unitPrice,
-        productUrl: `${origin}/product/${product.slug}`,
-      });
-      return buildWhatsAppLink(db.settings.whatsapp_number, msg);
-    },
-    [db.settings.store_name, db.settings.whatsapp_number],
+    (_product: Product, _variantLabel: string | null, _qty: number, _unitPrice: number) =>
+      buildWhatsAppLink(db.settings.whatsapp_number, ''),
+    [db.settings.whatsapp_number],
   );
 
   const buildCartWhatsAppUrl = useCallback(
-    (opts?: {
+    (_opts?: {
       orderNumber?: string;
       shippingFee?: number;
       discountTotal?: number;
@@ -827,46 +799,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       customerPhone?: string;
       city?: string;
       address?: string;
-    }) => {
-      const items = session.cart
-        .map((entry) => {
-          const prod = db.products.find((p) => p.id === entry.product_id);
-          if (!prod) return null;
-          const variant = entry.variant_id
-            ? prod.variants.find((v) => v.id === entry.variant_id) ?? null
-            : null;
-          const unitPrice = Math.max(0, prod.price + (variant?.price_adjustment ?? 0));
-          return {
-            name: prod.name,
-            productIdOrSku: variant?.sku || prod.sku || prod.id,
-            variantLabel: variant?.label ?? null,
-            quantity: entry.quantity,
-            unitPrice,
-            lineTotal: unitPrice * entry.quantity,
-          };
-        })
-        .filter((x): x is NonNullable<typeof x> => x !== null);
-
-      const itemsSubtotal = items.reduce((s, it) => s + it.lineTotal, 0);
-      const cartTotal = Math.max(
-        0,
-        itemsSubtotal - (opts?.discountTotal ?? 0) + (opts?.shippingFee ?? 0),
-      );
-      const msg = buildWhatsAppCartMessage({
-        storeName: db.settings.store_name,
-        items,
-        cartTotal,
-        shippingFee: opts?.shippingFee,
-        discountTotal: opts?.discountTotal,
-        orderNumber: opts?.orderNumber,
-        customerName: opts?.customerName,
-        customerPhone: opts?.customerPhone,
-        city: opts?.city,
-        address: opts?.address,
-      });
-      return buildWhatsAppLink(db.settings.whatsapp_number, msg);
-    },
-    [session.cart, db.products, db.settings.store_name, db.settings.whatsapp_number],
+    }) => buildWhatsAppLink(db.settings.whatsapp_number, ''),
+    [db.settings.whatsapp_number],
   );
 
   const updateOrderStatus = useCallback(

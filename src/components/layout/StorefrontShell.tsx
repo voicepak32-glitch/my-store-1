@@ -431,10 +431,6 @@ export const StorefrontShell: React.FC<StorefrontShellProps> = ({ children }) =>
         </div>
       </footer>
 
-
-          </div>
-        </div>
-      )}
     </div>
   );
 };

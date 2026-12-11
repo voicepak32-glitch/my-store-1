@@ -52,10 +52,10 @@ export const HomePage: React.FC = () => {
 
   return (
     <StorefrontShell>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-12">
+      <div className="storefront-page-enter max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col gap-12">
         {/* Hero Banner */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-primary-container text-on-primary-container rounded-xl p-6 sm:p-8 lg:p-12 relative overflow-hidden shadow-sm">
-          <div className="lg:col-span-7 z-10 flex flex-col items-start gap-5">
+        <section className="storefront-hero-enter grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-primary-container text-on-primary-container rounded-xl p-6 sm:p-8 lg:p-12 relative overflow-hidden shadow-sm">
+          <div className="storefront-hero-copy lg:col-span-7 z-10 flex flex-col items-start gap-5">
             <span className="bg-secondary text-on-secondary px-3 py-1 rounded-full text-label-sm tracking-wide uppercase font-semibold">
               {language === 'ur' ? t.heroBadge : activeBanner?.badge_text || t.heroBadge}
             </span>
@@ -68,7 +68,7 @@ export const HomePage: React.FC = () => {
             <div className="flex flex-wrap gap-3 items-center pt-1">
               <Link
                 to={activeBanner?.cta_url || '/search'}
-                className="bg-secondary hover:bg-[#00553e] text-on-secondary font-label-md px-6 py-3 rounded-lg transition-colors shadow-sm"
+                className="store-cta bg-secondary hover:bg-[#00553e] text-on-secondary font-label-md px-6 py-3 rounded-lg transition-colors shadow-sm"
               >
                 {language === 'ur' ? t.shopNow : activeBanner?.cta_label || t.shopNow}
               </Link>
@@ -83,7 +83,7 @@ export const HomePage: React.FC = () => {
                   href={heroWhatsApp.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-whatsapp hover:opacity-90 text-white font-label-md px-5 py-3 rounded-lg transition-opacity inline-flex items-center gap-2 shadow-sm"
+                  className="store-cta bg-whatsapp hover:opacity-90 text-white font-label-md px-5 py-3 rounded-lg transition-opacity inline-flex items-center gap-2 shadow-sm"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>{t.orderOnWhatsApp}</span>
@@ -92,7 +92,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="storefront-hero-media lg:col-span-5">
             <div className="rounded-xl overflow-hidden shadow-lg h-64 sm:h-80 lg:h-96 w-full bg-surface-container">
               <ResilientImage
                 src={activeBanner?.image_path}
@@ -120,7 +120,7 @@ export const HomePage: React.FC = () => {
               <Link
                 key={cat.id}
                 to={`/category/${cat.slug}`}
-                className="bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-3 hover:shadow-md transition-all duration-200 group"
+                className="storefront-category-card bg-surface-container-lowest border border-outline-variant rounded-xl p-4 flex flex-col items-center text-center gap-3 hover:shadow-md transition-all duration-200 group"
               >
                 <div className="w-20 h-20 rounded-full bg-surface-container overflow-hidden group-hover:scale-105 transition-transform">
                   <ResilientImage
@@ -184,7 +184,7 @@ export const HomePage: React.FC = () => {
               </div>
               <Link
                 to="/search"
-                className="bg-secondary hover:bg-[#00553e] text-on-secondary font-label-md px-6 py-3 rounded-lg transition-colors whitespace-nowrap shadow-sm"
+                className="store-cta bg-secondary hover:bg-[#00553e] text-on-secondary font-label-md px-6 py-3 rounded-lg transition-colors whitespace-nowrap shadow-sm"
               >
                 {t.shopNow}
               </Link>
@@ -220,7 +220,7 @@ export const HomePage: React.FC = () => {
                 return (
                   <div
                     key={prod.id}
-                    className="bg-surface-container-lowest border border-outline-variant p-3 rounded-xl flex items-center gap-4 hover:shadow-sm transition-shadow"
+                    className="storefront-list-card bg-surface-container-lowest border border-outline-variant p-3 rounded-xl flex items-center gap-4 hover:shadow-sm transition-shadow"
                   >
                     <Link to={`/product/${prod.slug}`} className="w-16 h-16 rounded-lg bg-surface-container overflow-hidden shrink-0">
                       <ResilientImage src={img} alt={prod.name} className="w-full h-full object-cover" />

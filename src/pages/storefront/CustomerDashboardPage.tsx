@@ -52,23 +52,19 @@ export const CustomerDashboardPage: React.FC = () => {
     [db.addresses, currentCustomer.id],
   );
 
-  const handleSaveAddress = (e: React.FormEvent) => {
+  const handleSaveAddress = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!addressLine.trim() || !addrPhone.trim()) return;
-    saveCustomerAddress({
-      label,
-      recipient_name: currentCustomer.full_name,
-      phone: addrPhone,
-      city,
-      area: area || null,
-      address_line: addressLine,
-      postal_code: null,
-      delivery_instructions: null,
-      is_default: myAddresses.length === 0,
+    const saved = await saveCustomerAddress({
+      label, recipient_name: currentCustomer.full_name, phone: addrPhone, city,
+      area: area || null, address_line: addressLine, postal_code: null,
+      delivery_instructions: null, is_default: myAddresses.length === 0,
     });
-    setAddressLine('');
-    setArea('');
-    setShowAddAddress(false);
+    if (saved) {
+      setAddressLine('');
+      setArea('');
+      setShowAddAddress(false);
+    }
   };
 
   return (

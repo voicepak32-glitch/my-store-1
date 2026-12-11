@@ -185,7 +185,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               onClick={() => addToCart(product.id, firstActiveVariant?.id ?? null, 1)}
               aria-label={t.addToCart}
               title={t.addToCart}
-              className="bg-secondary hover:bg-[#00553e] disabled:bg-surface-container-high disabled:text-on-surface-variant text-on-secondary p-2 rounded-lg transition-colors flex items-center justify-center shrink-0"
+              className="bg-secondary hover:bg-[#095A49] disabled:bg-surface-container-high disabled:text-on-surface-variant text-on-secondary p-2 rounded-lg transition-colors flex items-center justify-center shrink-0"
             >
               <ShoppingCart className="w-4 h-4" />
             </button>

@@ -31,10 +31,7 @@ export const HelpPage: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [message, setMessage] = useState('');
 
-  const waSupport = buildWhatsAppLink(
-    db.settings.whatsapp_number,
-    `Hello ${db.settings.store_name} Support, I need assistance with an order or product.`,
-  );
+  const waSupport = buildWhatsAppLink(db.settings.whatsapp_number, '');
 
   const handleContactSubmit = (e: React.FormEvent) => {
     e.preventDefault();

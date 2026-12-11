@@ -12,13 +12,13 @@ import { StorefrontShell } from '../../components/layout/StorefrontShell';
 import { OrderSourceBadge, OrderStatusBadge } from '../../components/common/Badges';
 import { ResilientImage } from '../../components/common/ResilientImage';
 import { useStore } from '../../context/StoreContext';
-import { buildWhatsAppLink, buildWhatsAppOrderMessage } from '../../lib/commerce-rules';
+import { buildWhatsAppLink } from '../../lib/commerce-rules';
 import { formatPKR } from '../../lib/currency';
 
 export const CustomerOrderDetailsPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const { db, addToCart, recordWhatsAppHandoffOpen, showToast } = useStore();
+  const { db, addToCart, showToast } = useStore();
 
   const order = db.orders.find((o) => o.id === id || o.order_number === id) ?? null;
 
@@ -35,25 +35,7 @@ export const CustomerOrderDetailsPage: React.FC = () => {
     );
   }
 
-  const whatsappRes = buildWhatsAppLink(
-    db.settings.whatsapp_number,
-    buildWhatsAppOrderMessage({
-      storeName: db.settings.store_name,
-      orderNumber: order.order_number,
-      customerName: order.customer_name,
-      customerPhone: order.customer_phone,
-      city: order.shipping_city,
-      address: order.shipping_address,
-      itemsSummary: order.items.map((it) => ({
-        name: it.product_name_snapshot,
-        variant: Object.values(it.variant_snapshot).join(', ') || undefined,
-        quantity: it.quantity,
-        lineTotal: it.line_total,
-      })),
-      grandTotal: order.grand_total,
-      paymentMethodLabel: 'Cash on Delivery (PKR)',
-    }),
-  );
+  const whatsappRes = buildWhatsAppLink(db.settings.whatsapp_number, '');
 
   const handleReorder = () => {
     let added = 0;
@@ -135,14 +117,6 @@ export const CustomerOrderDetailsPage: React.FC = () => {
                 href={whatsappRes.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={() =>
-                  recordWhatsAppHandoffOpen({
-                    orderId: order.id,
-                    handoffType: 'saved_order',
-                    messagePreview: whatsappRes.messageText,
-                    notes: 'Customer clicked Continue on WhatsApp from Order Details.',
-                  })
-                }
                 className="bg-whatsapp text-white font-semibold px-4 py-2.5 rounded-lg text-sm inline-flex items-center gap-2 shrink-0"
               >
                 <MessageCircle className="w-4 h-4" />

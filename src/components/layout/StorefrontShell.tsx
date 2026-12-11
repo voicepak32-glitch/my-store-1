@@ -55,10 +55,7 @@ export const StorefrontShell: React.FC<StorefrontShellProps> = ({ children }) =>
   const isProductDetailsRoute = location.pathname.startsWith('/product/');
   const showStickyShoppingActions = !isTransactionalRoute && !isProductDetailsRoute;
 
-  const supportWhatsApp = buildWhatsAppLink(
-    db.settings.whatsapp_number,
-    `Hello ${db.settings.store_name}, I have a question regarding an item or order.`,
-  );
+  const supportWhatsApp = buildWhatsAppLink(db.settings.whatsapp_number, '');
 
   return (
     <div className="min-h-screen flex flex-col bg-background text-on-background">

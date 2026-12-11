@@ -219,7 +219,7 @@ interface StoreContextValue {
   toggleTeamMemberActive: (profileId: string) => void;
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: () => void;
-  subscribeNewsletter: (email: string) => void;
+  subscribeNewsletter: (email: string) => boolean;
   resetDemoData: () => void;
 
   // UI feedback
@@ -1220,27 +1220,27 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [supabaseEnabled, showToast]);
 
   const subscribeNewsletter = useCallback(
-    (email: string) => {
+    (email: string): boolean => {
       const clean = email.trim().toLowerCase();
       if (!clean || !clean.includes('@')) {
         showToast('Please enter a valid email address.', 'error');
-        return;
+        return false;
+      }
+      if (supabaseEnabled) {
+        showToast('Newsletter sign-up is not connected to the store database yet.', 'info');
+        return false;
       }
       setDb((prev) => {
-        if (prev.newsletterSubscribers.some((s) => s.email === clean)) {
-          return prev;
-        }
+        if (prev.newsletterSubscribers.some((s) => s.email === clean)) return prev;
         return {
           ...prev,
-          newsletterSubscribers: [
-            ...prev.newsletterSubscribers,
-            { email: clean, subscribedAt: new Date().toISOString() },
-          ],
+          newsletterSubscribers: [...prev.newsletterSubscribers, { email: clean, subscribedAt: new Date().toISOString() }],
         };
       });
-      showToast('Subscribed to YOUR STORE newsletter!', 'success');
+      showToast('Newsletter sign-up saved in this demo session only.', 'info');
+      return true;
     },
-    [showToast],
+    [supabaseEnabled, showToast],
   );
 
   const resetDemoData = useCallback(() => {

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { MessageCircle, Mail, MapPin, Clock, ChevronDown, Send } from 'lucide-react';
 import { StorefrontShell } from '../../components/layout/StorefrontShell';
+import { SEO } from '../../components/common/SEO';
 import { useStore } from '../../context/StoreContext';
 import { buildWhatsAppLink } from '../../lib/commerce-rules';
 import { formatPKR } from '../../lib/currency';
@@ -44,6 +45,7 @@ export const HelpPage: React.FC = () => {
 
   return (
     <StorefrontShell>
+      <SEO title={`Help & Support | ${db.settings.store_name}`} description="Store help, delivery information, returns, Cash on Delivery and customer support." canonicalPath="/help" />
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-10">
         <div className="text-center max-w-2xl mx-auto">
           <h1 className="text-headline-lg text-primary">{t.helpCenterTitle}</h1>

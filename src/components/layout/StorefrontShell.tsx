@@ -53,7 +53,8 @@ export const StorefrontShell: React.FC<StorefrontShellProps> = ({ children }) =>
 
   const isTransactionalRoute = /^\/(cart|checkout|order-confirmation|order|account|admin|whatsapp-handoff)(\/|$)/.test(location.pathname);
   const isProductDetailsRoute = location.pathname.startsWith('/product/');
-  const showStickyShoppingActions = !isTransactionalRoute && !isProductDetailsRoute;
+  const showStickyShoppingActions =
+    !isTransactionalRoute && !isProductDetailsRoute && location.pathname !== '/';
 
   const supportWhatsApp = buildWhatsAppLink(db.settings.whatsapp_number, '');
 
@@ -160,12 +161,12 @@ export const StorefrontShell: React.FC<StorefrontShellProps> = ({ children }) =>
 
               <Link
                 to="/wishlist"
-                className="flex items-center gap-1 text-on-surface-variant hover:text-primary transition-colors text-label-md relative"
+                className="inline-flex items-center gap-1.5 text-on-surface-variant hover:text-primary transition-colors text-label-md"
               >
                 <Heart className="w-5 h-5" />
                 <span className="hidden sm:inline">{t.wishlist}</span>
                 {session.wishlist.length > 0 && (
-                  <span className="absolute -top-1.5 -end-2 bg-secondary text-on-secondary rounded-full min-w-[17px] h-[17px] px-1 flex items-center justify-center text-[10px] font-bold">
+                  <span className="bg-secondary-container text-on-secondary-container rounded-full min-w-[18px] h-[18px] px-1 flex items-center justify-center text-[10px] font-bold leading-none">
                     {session.wishlist.length}
                   </span>
                 )}
